@@ -47,7 +47,7 @@ async function initGPU() {
 }
 
 function problem() {
-  const vf = Math.min(0.95, Math.max(0.05, +$('vf').value || 0.4));
+  const vf = Math.min(0.95, Math.max(0.05, +$('vf').value.replace(',', '.') || 0.4));
   return topVoxelProblem(parseTopVoxel(text), { v0Active: vf });
 }
 

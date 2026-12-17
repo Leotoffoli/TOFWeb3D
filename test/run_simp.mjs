@@ -1,5 +1,5 @@
 // Usage: node test/run_simp.mjs <part.TopVoxel> <iterations> [out_prefix]
-// Environment: EMIN (default 1e-4), TOL (1e-3), DIRETA=1 (direct-form operator), MG=redisc (rediscretized multigrid)
+// Environment: VF (volume fraction of the active voxels, default 0.40), EMIN (default 1e-4), TOL (1e-3), DIRETA=1 (direct-form operator), MG=redisc (rediscretized multigrid)
 import { create, globals } from 'webgpu';
 import fs from 'node:fs';
 import { parseTopVoxel, topVoxelProblem, designTopVoxel } from '../src/topvoxel.js';
@@ -9,7 +9,7 @@ const [file, itS, outp] = process.argv.slice(2);
 const iters = +(itS || 60);
 const t0 = performance.now();
 const text = fs.readFileSync(file, 'utf8');
-const prob = topVoxelProblem(parseTopVoxel(text));
+const prob = topVoxelProblem(parseTopVoxel(text), { v0Active: +(process.env.VF || 0.40) });
 const tParse = performance.now() - t0;
 const gpu = create([]); globalThis.__keep = gpu; const ad = await gpu.requestAdapter();
 const device = await ad.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: ad.limits.maxStorageBufferBindingSize, maxBufferSize: ad.limits.maxBufferSize } });
