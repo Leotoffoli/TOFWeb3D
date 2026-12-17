@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparação 3D com o TOP3D_XL</title>
+<style>
+  body { margin: 0; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2430; background: #fff; }
+  main { max-width: 1200px; margin: 0 auto; padding: 18px; }
+  .barra { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  select, button { font: inherit; padding: 5px 10px; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  figure { margin: 0; text-align: center; }
+  figcaption { font-weight: 600; margin-bottom: 6px; }
+  figcaption span { display: block; font-weight: 400; color: #5b6676; font-variant-numeric: tabular-nums; }
+  canvas { width: 100%; aspect-ratio: 1; border: 1px solid #d9dee6; border-radius: 6px; touch-action: none; }
+  #estado { color: #5b6676; }
+</style>
+</head>
+<body>
+<main>
+  <div class="barra">
+    <label>Peça <select id="peca"></select></label>
+    <button id="png">Salvar PNG</button>
+    <span id="estado"></span>
+  </div>
+  <div class="par">
+    <figure><figcaption>TOP3D_XL, 200 passos<span id="capA"></span></figcaption><canvas id="cA" width="900" height="900"></canvas></figure>
+    <figure><figcaption>Navegador (WebGPU), 60 iterações<span id="capB"></span></figcaption><canvas id="cB" width="900" height="900"></canvas></figure>
+  </div>
+</main>
+<script type="module" src="compara.js"></script>
+</body>
+</html>

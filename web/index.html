@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de otimização topológica no navegador</title>
+<style>
+  :root { --tinta: #1d2430; --fraco: #5b6676; --linha: #d9dee6; --fundo: #f6f7f9; --acento: #1f5fbf; --ok: #1d7a46; --erro: #b3261e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta); background: var(--fundo); }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 20px; color: var(--fraco); }
+  section { background: #fff; border: 1px solid var(--linha); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  h2 { font-size: 15px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--fraco); }
+  .linha { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  label { display: inline-flex; gap: 6px; align-items: center; }
+  select, input { font: inherit; padding: 5px 8px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; }
+  input[type=number] { width: 80px; }
+  button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 6px; border: 0; background: var(--acento); color: #fff; cursor: pointer; }
+  button:disabled { background: #9aa6b8; cursor: default; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+  dt { color: var(--fraco); } dd { margin: 0; font-variant-numeric: tabular-nums; word-break: break-word; }
+  .estado { font-weight: 600; } .ok { color: var(--ok); } .erro { color: var(--erro); }
+  pre { margin: 0; max-height: 260px; overflow: auto; font: 12.5px/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--fundo); padding: 10px; border-radius: 6px; }
+  .barra { height: 8px; background: var(--linha); border-radius: 4px; overflow: hidden; margin: 10px 0 4px; }
+  .barra > div { height: 100%; width: 0; background: var(--acento); transition: width .2s; }
+  .vistas { display: flex; flex-wrap: wrap; gap: 14px; }
+  figure { margin: 0; } figcaption { color: var(--fraco); font-size: 13px; text-align: center; }
+  canvas { image-rendering: pixelated; border: 1px solid var(--linha); border-radius: 4px; background: #fff; max-width: 100%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Otimização topológica 3D no navegador</h1>
+  <p class="sub">Teste de desempenho na GPU deste computador. Os resultados são enviados automaticamente ao computador de teste na rede local.</p>
+
+  <section>
+    <h2>Este computador</h2>
+    <dl id="info"><dt>WebGPU</dt><dd class="estado">verificando…</dd></dl>
+  </section>
+
+  <section>
+    <h2>Rodar</h2>
+    <div class="linha">
+      <label>Peça <select id="peca"></select></label>
+      <label>Iterações <input id="iters" type="number" value="60" min="1" max="500"></label>
+      <label><input id="todas" type="checkbox"> todas as peças, em sequência</label>
+      <button id="rodar" disabled>Rodar</button>
+    </div>
+    <div class="barra"><div id="prog"></div></div>
+    <div id="estado" class="estado"></div>
+  </section>
+
+  <section>
+    <h2>Estrutura obtida</h2>
+    <div class="vistas">
+      <figure><canvas id="vxy"></canvas><figcaption>vista frontal (x–y)</figcaption></figure>
+      <figure><canvas id="vxz"></canvas><figcaption>vista superior (x–z)</figcaption></figure>
+      <figure><canvas id="vzy"></canvas><figcaption>vista lateral (z–y)</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Registro</h2>
+    <pre id="log"></pre>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

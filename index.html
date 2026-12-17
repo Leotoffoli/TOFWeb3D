@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D topology optimization in the browser (WebGPU)</title>
+<style>
+  :root { --ink: #1d2430; --weak: #5b6676; --line: #d9dee6; --bg: #f6f7f9; --accent: #1f5fbf; --ok: #1d7a46; --err: #b3261e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 20px; color: var(--weak); }
+  section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  h2 { font-size: 14px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--weak); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  label { display: inline-flex; gap: 6px; align-items: center; }
+  select, input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  input[type=number] { width: 84px; }
+  button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 6px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button.sec { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  button:disabled { background: #9aa6b8; color: #fff; border-color: #9aa6b8; cursor: default; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+  dt { color: var(--weak); } dd { margin: 0; font-variant-numeric: tabular-nums; word-break: break-word; }
+  .state { font-weight: 600; } .ok { color: var(--ok); } .err { color: var(--err); }
+  pre { margin: 0; max-height: 220px; overflow: auto; font: 12.5px/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--bg); padding: 10px; border-radius: 6px; }
+  .bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 10px 0 4px; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  #view { width: 100%; height: min(70vh, 560px); touch-action: none; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  small { color: var(--weak); }
+</style>
+</head>
+<body>
+<main>
+  <h1>3D topology optimization in the browser</h1>
+  <p class="sub">Minimum-compliance SIMP on the graphics processor of this device, through WebGPU. Nothing is installed and nothing is sent to a server: the part, the computation and the result stay on this device.</p>
+
+  <section>
+    <h2>This device</h2>
+    <dl id="info"><dt>WebGPU</dt><dd class="state">checking…</dd></dl>
+  </section>
+
+  <section>
+    <h2>Problem</h2>
+    <div class="row">
+      <label>Example part <select id="part"></select></label>
+      <label>or your own <input id="file" type="file" accept=".TopVoxel,.topvoxel,.txt"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label>Volume fraction <input id="vf" type="number" value="0.40" min="0.05" max="0.95" step="0.05"></label>
+      <label>Iterations <input id="iters" type="number" value="60" min="1" max="500"></label>
+      <button id="run" disabled>Run</button>
+      <button id="stop" class="sec" disabled>Stop</button>
+      <button id="save" class="sec" disabled>Download design (.TopVoxel)</button>
+    </div>
+    <div id="size" style="margin-top:8px"><small></small></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div id="state" class="state"></div>
+  </section>
+
+  <section>
+    <h2>Design <small>(drag to rotate)</small></h2>
+    <canvas id="view"></canvas>
+  </section>
+
+  <section>
+    <h2>Log</h2>
+    <pre id="log"></pre>
+  </section>
+
+  <p><small>Example parts are voxelized models of the Thingi10K collection; see parts/CREDITS.md for each author and licence. Settings: penalization 3, density filter radius &radic;3 voxels, E<sub>min</sub> = 10<sup>&minus;4</sup>, optimality criteria with move limit 0.2, multigrid-preconditioned conjugate gradient in single precision.</small></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

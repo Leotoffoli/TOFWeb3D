@@ -1,0 +1,12 @@
+{
+  "title": "topopt-webgpu: three-dimensional topology optimization in the web browser",
+  "upload_type": "software",
+  "license": "MIT",
+  "description": "Minimum-compliance SIMP topology optimization of voxel parts, run entirely on the GPU of the user's device through WebGPU: matrix-free conjugate gradient in single precision with a Galerkin multigrid preconditioner, density filter and optimality criteria. Includes the web page, the Node.js test scripts, the 27 example parts with their credits, and the scripts that verify designs with TOP3D_XL.",
+  "creators": [
+    {"name": "Pedrini, Leonilson Toffoli", "affiliation": "Instituto Federal do Espírito Santo (IFES), Vitória, Brazil"},
+    {"name": "Andrade, Rodolfo G. M.", "affiliation": "Instituto Federal do Espírito Santo (IFES), Vitória, Brazil"},
+    {"name": "Ferro, Rafael M.", "affiliation": "Instituto Federal do Espírito Santo (IFES), Aracruz, Brazil"}
+  ],
+  "keywords": ["topology optimization", "WebGPU", "multigrid", "single precision", "education"]
+}

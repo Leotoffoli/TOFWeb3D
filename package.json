@@ -1,0 +1,19 @@
+{
+  "name": "topopt-webgpu",
+  "version": "0.1.0",
+  "description": "Three-dimensional topology optimization in the web browser with WebGPU",
+  "scripts": {
+    "test": "node test/run_simp.mjs parts/thingi_1179043.TopVoxel 10"
+  },
+  "keywords": [
+    "topology optimization",
+    "WebGPU",
+    "multigrid"
+  ],
+  "author": "Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "webgpu": "^0.6.2"
+  }
+}
