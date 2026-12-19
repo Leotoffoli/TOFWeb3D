@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f9fc"><meta name="robots" content="noindex,nofollow">
+<title>TOFWeb3D · Otimização 3D</title>
+<link rel="stylesheet" href="./style.css">
+<header><div class="wrap row"><strong class="brand"><svg viewBox="0 0 32 32" width="30" fill="none" stroke="#196bc1" stroke-width="3.5" stroke-linejoin="round"><path d="M3 27 16 4l13 23H3l18-12M16 4v23"/></svg>TOFWeb3D</strong><div class="row"><span id="gpu">Verificando GPU</span><button id="share" aria-label="Compartilhar link" title="Compartilhar link"><svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button></div></div></header>
+<main class="wrap">
+<section>
+<nav id="parts" aria-label="Escolher peça">
+<button data-part="ponte" aria-pressed="true"><svg viewBox="0 0 48 26" aria-hidden="true"><path d="M2 22V5H46V22H41Q24 3 7 22Z"/></svg>Ponte</button>
+<button data-part="biela" aria-pressed="false"><svg viewBox="0 0 48 26" aria-hidden="true"><path fill-rule="evenodd" d="M17 6Q29 10 36 7A7 7 0 1 1 36 19Q29 16 17 20A10 10 0 1 1 17 6ZM5 13a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M36.5 13a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>Biela</button>
+<button data-part="suporte" aria-pressed="false"><svg viewBox="0 0 48 26" aria-hidden="true"><path fill-rule="evenodd" d="M4 1H14V4L37 11H45V16H37L14 23V25H4ZM7 4H11V8H7ZM7 18H11V22H7ZM15 9V18L30 13Z"/></svg>Suporte</button>
+<button data-part="dtu" aria-pressed="false"><svg viewBox="0 0 48 26" aria-hidden="true"><path d="M4 3H18V15H44V23H4Z"/></svg>DTU</button>
+</nav>
+<nav id="dtu-parts" class="subnav" hidden aria-label="Benchmarks DTU TopOpt 3D">
+<button data-dtu="dtu-cantilever" aria-pressed="true">Cantilever</button>
+<button data-dtu="dtu-mbb" aria-pressed="false">Viga MBB</button>
+<button data-dtu="dtu-lbeam" aria-pressed="false">Viga em L</button>
+</nav>
+<div class="row heading"><h1 id="name">Ponte em arco</h1><button id="reset">Recentrar</button></div>
+<div id="scene">
+<canvas id="a" aria-label="Peça original em 3D"></canvas><canvas id="b" hidden aria-label="Peça otimizada em 3D"></canvas>
+<div id="line" hidden></div>
+<svg id="arrows" width="100%" height="100%" aria-hidden="true"><g id="load" fill="#d64834" stroke="white" stroke-width="1"><path d="M-4 -38H4V-17H11L0 0 -11 -17H-4Z"/></g><g fill="#007d6b" stroke="white" stroke-width="1"><path id="left" d="M0 0L-11 15H11ZM-12 16H12V20H-12Z"/><path id="right" d="M0 0L-11 15H11ZM-12 16H12V20H-12Z"/></g><g id="mounts" fill="#007d6b" stroke="white" stroke-width="1" style="display:none"><circle id="bolt0" r="5"/><circle id="bolt1" r="5"/><circle id="bolt2" r="5"/><circle id="bolt3" r="5"/></g></svg>
+<div id="no3d" hidden>Ative o WebGL 2 para ver a peça.</div>
+</div>
+<div id="compare" hidden><input id="split" aria-label="Divisão entre geometrias" type="range" value="50"><div class="group"><button data-view="0">Original</button><button data-view="2">Comparar</button><button data-view="1">Otimizada</button></div></div>
+<div class="row tools"><button id="markers" aria-pressed="true"><span class="red">▼</span> Carga <span class="green" id="symbol">▲</span> <span id="support">Apoios</span></button><div class="row"><button id="front">Frente</button><button id="minus" aria-label="Afastar">−</button><button id="plus" aria-label="Aproximar">+</button></div></div>
+<small class="hint" id="hint">Arraste a peça para girar.</small>
+</section>
+<aside>
+<h2 id="title">Configurar a ponte</h2>
+<fieldset id="controls">
+<label class="row" for="volume">Material a manter <output id="amount">35%</output></label>
+<input id="volume" type="range" min="15" max="65" step="5" value="35">
+<div class="row ends"><small>15%</small><small>65%</small></div>
+<div class="label" id="direction">Posição da carga</div>
+<div class="group" id="position"><button data-pos="24">Esquerda</button><button data-pos="48" aria-pressed="true">Centro</button><button data-pos="72">Direita</button></div>
+<div class="label">Etapas de otimização</div>
+<div class="group" id="steps"><button data-n="15">15</button><button data-n="30" aria-pressed="true">30</button><button data-n="60">60</button><button data-n="120">120</button><button data-n="240">240</button></div>
+</fieldset>
+<button id="extend" hidden></button>
+<button id="run" disabled>Otimizar neste aparelho</button>
+<div id="status" role="status">Preparando a peça…</div>
+<div id="result" hidden>
+<progress max="1" value="0" aria-label="Progresso"></progress>
+<div class="row stats"><div>Removido<b id="removed"></b></div><div>Tempo<b id="elapsed"></b></div><div>Etapas<b id="count"></b></div></div>
+<div class="row metric">Flexibilidade filtrada <b id="last"></b></div>
+<svg id="graph" viewBox="0 0 300 65" width="100%" height="65" preserveAspectRatio="none" aria-label="Evolução da flexibilidade"><path stroke="#dae5ef" d="M0 4H300M0 32H300M0 61H300"/><polyline id="curve" stroke="#1674c8" stroke-width="2.5" fill="none"/></svg>
+<div class="row metric" id="deltaRow" hidden>Variação máxima (Δx) <b id="delta"></b></div>
+<div id="warning"></div>
+<button id="save" hidden>Baixar peça .TopVoxel</button>
+</div>
+<button id="demo" disabled>Ver exemplo calculado no Mac</button>
+<details><summary>Sobre o cálculo</summary>
+<p id="about">A ponte tem 38.880 voxels em uma malha de 96 × 32 × 16. A força vertical unitária atua no tabuleiro. O tabuleiro e as bases dos dois apoios fixos são preservados.</p>
+<p>O método SIMP usa WebGPU no seu dispositivo. A cada cinco etapas, a tela mostra uma prévia binária. O tempo inclui a visualização. O gráfico acompanha o campo filtrado. A superfície é suavizada só para exibição.</p>
+<p>Δx é a maior mudança de uma variável de projeto na última etapa. Um valor de 0,20 indica que a atualização atingiu o limite permitido. Observe se a variação se mantém pequena ao longo das etapas. Atingir o número escolhido de etapas não garante convergência.</p>
+<p>Você pode continuar até 240 etapas enquanto a página estiver aberta, sem alterar a peça ou os parâmetros. O tempo acumulado exclui as pausas entre execuções.</p>
+<p>Demonstração didática sem verificação de segurança estrutural. Nenhum resultado é enviado pelo aplicativo.</p>
+<small id="hardware"></small> · <a href="./LICENSE.txt">Direitos e uso</a></details>
+</aside></main>
+<div id="notice" hidden role="status"></div>
+<script type="module" src="./bundle.js"></script>
+</html>

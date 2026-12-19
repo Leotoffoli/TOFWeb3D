@@ -3,3 +3,6 @@ out/
 ladder/
 web/cert/
 *.bin
+site/node_modules/
+site/dist/
+site/.vercel/

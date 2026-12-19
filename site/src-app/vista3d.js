@@ -1,0 +1,114 @@
+// Minimal WebGL2 viewer for a triangle mesh: Blinn-Phong, two lights, orbit with the mouse.
+// The camera frames the bounding box of the design domain, so two designs of the same part
+// shown with the same `caixa` and angles are directly comparable.
+
+const VS = `#version 300 es
+in vec3 aPos; in vec3 aNrm;
+uniform mat4 uMVP; uniform mat4 uM;
+out vec3 vN; out vec3 vP;
+void main() { vN = mat3(uM) * aNrm; vP = (uM * vec4(aPos, 1.0)).xyz; gl_Position = uMVP * vec4(aPos, 1.0); }`;
+const FS = `#version 300 es
+precision highp float;
+in vec3 vN; in vec3 vP;
+uniform vec3 uCor; uniform vec3 uOlho;
+out vec4 o;
+void main() {
+  vec3 n = normalize(vN);
+  vec3 vv = normalize(uOlho - vP);
+  if (dot(n, vv) < 0.0) n = -n;                       // two-sided
+  vec3 L1 = normalize(vec3(0.45, 0.85, 0.35)), L2 = normalize(vec3(-0.6, 0.2, -0.5));
+  float d = 0.70 * max(dot(n, L1), 0.0) + 0.28 * max(dot(n, L2), 0.0);
+  float amb = 0.40 + 0.10 * n.y;
+  float s = pow(max(dot(n, normalize(L1 + vv)), 0.0), 40.0);
+  float rim = pow(1.0 - max(dot(n, vv), 0.0), 3.0);
+  o = vec4(uCor * (amb + d) + vec3(0.30) * s + vec3(0.10) * rim, 1.0);
+}`;
+
+function mat4mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
+function perspective(fovy, asp, n, f) { const t = 1 / Math.tan(fovy / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); }
+function lookAt(e, c, u) {
+  const z = norm(sub(e, c)), x = norm(cross(u, z)), y = cross(z, x);
+  return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]);
+}
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+export class Vista3D {
+  constructor(canvas, { fundo = [0.95, 0.96, 0.975] } = {}) {
+    this.cv = canvas;
+    const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
+    if (!gl) throw new Error('WebGL2 not available');
+    this.gl = gl; this.fundo = fundo;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
+    this.p = p; this.u = Object.fromEntries(['uMVP', 'uM', 'uCor', 'uOlho'].map((n) => [n, gl.getUniformLocation(p, n)]));
+    this.az = -0.65; this.el = 0.42; this.dist = 2.9; this.n = 0; this.cor = [0.17, 0.42, 0.72];
+    let arr = null;
+    canvas.addEventListener('pointerdown', (e) => { arr = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointercancel',()=>{arr=null});
+    canvas.addEventListener('pointerup', () => { arr = null; });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!arr) return;
+      this.az -= (e.clientX - arr[0]) * 0.008; this.el = Math.max(-1.4, Math.min(1.4, this.el + (e.clientY - arr[1]) * 0.008));
+      arr = [e.clientX, e.clientY]; this.desenha(); this.onOrbit?.(this.az, this.el);
+    });
+    canvas.addEventListener('wheel', (e) => { e.preventDefault(); this.dist = Math.max(1.2, Math.min(8, this.dist * Math.exp(e.deltaY * 0.001))); this.desenha(); this.onOrbit?.(this.az, this.el); }, { passive: false });
+  }
+
+  // quadro = [[xmin, ymin, zmin], [xmax, ymax, zmax]] framed by the camera (voxel units);
+  // pass the same quadro to two viewers to make them directly comparable
+  malha(m, quadro, cor) {
+    const gl = this.gl;
+    if (cor) this.cor = cor;
+    this.quadro = quadro;
+    if(this.vao) gl.deleteVertexArray(this.vao);
+    for(const b of this.buffers||[]) gl.deleteBuffer(b);
+    this.buffers=[];
+    this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
+    const buf = (dados, loc) => { const b = gl.createBuffer(); this.buffers.push(b); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, dados, gl.STATIC_DRAW); const l = gl.getAttribLocation(this.p, loc); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 0, 0); };
+    buf(m.pos, 'aPos'); buf(m.nrm, 'aNrm');
+    const ib = gl.createBuffer(); this.buffers.push(ib); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
+    this.n = m.idx.length;
+    this.desenha();
+  }
+
+  angulos(az, el, dist) { this.az = az; this.el = el; if (dist) this.dist = dist; this.desenha(); }
+
+  desenha() {
+    const gl = this.gl, cv = this.cv;
+    const w = cv.width, h = cv.height;
+    gl.viewport(0, 0, w, h);
+    gl.clearColor(...this.fundo, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (!this.n) return;
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
+    const [lo, hi] = this.quadro;
+    const c = [0, 1, 2].map((i) => (lo[i] + hi[i]) / 2);
+    const R = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2;
+    // model: centre the frame and scale it to unit radius
+    const s = 1 / R;
+    const M = new Float32Array([s, 0, 0, 0, 0, s, 0, 0, 0, 0, s, 0, -c[0] * s, -c[1] * s, -c[2] * s, 1]);
+    const e = [this.dist * Math.cos(this.el) * Math.sin(this.az), this.dist * Math.sin(this.el), this.dist * Math.cos(this.el) * Math.cos(this.az)];
+    const V = lookAt(e, [0, 0, 0], [0, 1, 0]);
+    const P = perspective(0.62, w / h, 0.05, 20);
+    const mvp=mat4mul(P,mat4mul(V,M));
+    this.project=(x,y,z)=>{
+      const q=i=>x*mvp[i]+y*mvp[4+i]+z*mvp[8+i]+mvp[12+i];
+      return [(1+q(0)/q(3))*cv.clientWidth/2,(1-q(1)/q(3))*cv.clientHeight/2];
+    };
+    gl.useProgram(this.p);
+    gl.uniformMatrix4fv(this.u.uMVP, false, mat4mul(P, mat4mul(V, M)));
+    gl.uniformMatrix4fv(this.u.uM, false, M);
+    gl.uniform3fv(this.u.uCor, this.cor); gl.uniform3fv(this.u.uOlho, e);
+    gl.bindVertexArray(this.vao);
+    gl.drawElements(gl.TRIANGLES, this.n, gl.UNSIGNED_INT, 0);
+  }
+}
+
+// bounding box of the vertices of one or more meshes
+export function quadroDe(...malhas) {
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const m of malhas) for (let q = 0; q < m.pos.length; q += 3) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], m.pos[q + i]); hi[i] = Math.max(hi[i], m.pos[q + i]); }
+  return [lo, hi];
+}

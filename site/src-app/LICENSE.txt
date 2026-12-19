@@ -1,0 +1,12 @@
+TOFWeb3D — Aviso de Direitos Autorais e Uso Restrito
+Copyright (c) 2026 Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro.
+Todos os direitos reservados. / All rights reserved.
+
+Este aplicativo web é uma demonstração técnica restrita para avaliação científica e didática.
+É proibida a cópia, reprodução, redistribuição, modificação, engenharia reversa ou uso
+comercial/acadêmico do código-fonte, shaders WebGPU ou algoritmos sem autorização prévia
+por escrito dos autores.
+
+Os modelos de referência da aba DTU (Cantilever, Viga MBB e Viga em L) são formulações
+clássicas de benchmark da literatura de otimização topológica estrutural (Bendsøe & Sigmund;
+TopOpt group, DTU) implementadas de forma independente para fins de comparação científica.

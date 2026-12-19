@@ -1,0 +1,14 @@
+{
+  "name": "tofweb3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.5"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
