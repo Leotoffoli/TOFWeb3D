@@ -21,7 +21,7 @@
 <div id="scene">
 <canvas id="a" aria-label="Original 3D part"></canvas><canvas id="b" hidden aria-label="Optimized 3D part"></canvas>
 <div id="line" hidden></div>
-<svg id="arrows" width="100%" height="100%" aria-hidden="true"><g id="load" class="arrow-load" fill="#d64834" stroke="white" stroke-width="1"><path d="M-4 -38H4V-17H11L0 0 -11 -17H-4Z"/></g><g class="arrow-sup" fill="#007d6b" stroke="white" stroke-width="1"><path id="left" d="M0 0L-11 15H11ZM-12 16H12V20H-12Z"/><path id="right" d="M0 0L-11 15H11ZM-12 16H12V20H-12Z"/></g><g id="mounts" class="arrow-sup" fill="#007d6b" stroke="white" stroke-width="1" style="display:none"><circle id="bolt0" r="5"/><circle id="bolt1" r="5"/><circle id="bolt2" r="5"/><circle id="bolt3" r="5"/></g></svg>
+<svg id="arrows" width="100%" height="100%" aria-hidden="true"><g id="load" class="arrow-load" fill="#d64834" stroke="white" stroke-width="1"><path d="M-4 -38H4V-17H11L0 0 -11 -17H-4Z"/></g><g class="arrow-sup" fill="#007d6b" stroke="white" stroke-width="1"><path id="sup0" d="M0 0L-11 15H11ZM-12 16H12V20H-12Z"/></g><g id="mounts" class="arrow-sup" fill="#007d6b" stroke="white" stroke-width="1" style="display:none"><circle id="bolt0" r="5"/><circle id="bolt1" r="5"/><circle id="bolt2" r="5"/><circle id="bolt3" r="5"/><circle id="bolt4" r="5"/></g></svg>
 <div id="no3d" hidden>Enable WebGL 2 to view the 3D part.</div>
 </div>
 <div id="compare" hidden><input id="split" aria-label="Split between geometries" type="range" value="50"><div class="group"><button data-view="0">Original</button><button data-view="2">Compare</button><button data-view="1">Optimized</button></div></div>
@@ -34,9 +34,12 @@
 <label class="row" for="volume"><span id="vollbl">Material to keep</span> <output id="amount">35%</output></label>
 <input id="volume" type="range" min="15" max="65" step="5" value="35">
 <div class="row ends"><small>15%</small><small>65%</small></div>
-<div class="label" id="direction">Load position</div>
+<div class="label" id="direction">Load position (1–3)</div>
 <div class="group" id="position"><button data-pos="24">Left</button><button data-pos="48" aria-pressed="true">Center</button><button data-pos="72">Right</button></div>
-<p class="note" id="loadnote">Tap another position to add a 2nd or 3rd load.</p>
+<p class="note" id="loadnote">Pick 1, 2, or 3 loads. Unit total force is split equally.</p>
+<div class="label" id="supdir">Supports (1–3)</div>
+<div class="group" id="supports"><button data-sup="left" aria-pressed="true">Left</button><button data-sup="center" aria-pressed="false">Center</button><button data-sup="right" aria-pressed="true">Right</button></div>
+<p class="note" id="supnote">Pick 1, 2, or 3 supports freely.</p>
 <div class="label" id="stepslbl">Optimization steps</div>
 <div class="group" id="steps"><button data-n="15">15</button><button data-n="30" aria-pressed="true">30</button><button data-n="60">60</button><button data-n="120">120</button><button data-n="240">240</button></div>
 </fieldset>

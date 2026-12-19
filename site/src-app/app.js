@@ -1,7 +1,7 @@
-import {bracket,bolts,offsets,grid,padX,padY} from './bracket.mjs';
-import {rod,angles} from './rod.mjs';
-import {bridge} from './bridge.mjs';
-import {dtuCantilever,cantileverGrid,cantileverLoads,dtuMbb,mbbGrid,mbbLoads,dtuLbeam,lbeamGrid,lbeamLoads} from './dtu.mjs';
+import {bracket,bolts,offsets,grid,padX,padY,bracketSupports} from './bracket.mjs';
+import {rod,angles,rodSupports} from './rod.mjs';
+import {bridge,bridgeSupports} from './bridge.mjs';
+import {dtuCantilever,cantileverGrid,cantileverLoads,cantileverSupports,dtuMbb,mbbGrid,mbbLoads,mbbSupports,dtuLbeam,lbeamGrid,lbeamLoads,lbeamSupports} from './dtu.mjs';
 import {parseTopVoxel,topVoxelProblem,designTopVoxel,occupancyFrom} from './src/topvoxel.js';
 import {SimpGPU} from './src/simp.js';
 import {surfaceNets} from './src/malha.js';
@@ -19,10 +19,13 @@ const I18N={
     load:'Load',support1:'Support',supports:'Supports',
     hint:'Drag to rotate the part.',hintCmp:'Drag the slider to compare and the part to rotate.',
     vol:'Material to keep',steps:'Optimization steps',
-    dir_pos:'Load position',dir_rod:'Load direction',dir_tip:'Tip load',dir_vert:'Vertical load position',
+    dir_pos:'Load position (1–3)',dir_rod:'Load direction',dir_tip:'Tip load (1–3)',dir_vert:'Vertical load (1–3)',
+    sup_lbl:'Supports (1–3)',
     note_single:'One direction at a time.',
-    note_add:'Tap another position to add a 2nd or 3rd load.',
-    note_multi:k=>k+' loads in the same load case. The unit total force is split equally.',
+    note_add:'1 load active. Tap another position to add a 2nd or 3rd load.',
+    note_multi:k=>k+' loads active. Unit total force is split equally.',
+    sup_one:'1 support active. Tap another to add a 2nd or 3rd support.',
+    sup_multi:k=>k+' supports active. Tap any active support to toggle it off.',
     run:'Optimize on this device',stop:'Stop',stopping:'Stopping…',change:'Change parameters',
     extend:n=>'Continue to '+n+' steps',
     titleOpt:'Optimizing…',titleRes:'Optimization result',
@@ -43,6 +46,7 @@ const I18N={
     stCalc:'Computed on this device · ',stMac:'Saved Apple M4 example · ',
     stKept:(a,b)=>a+' of '+b+' voxels kept · ',
     stLoad1:'load ',stLoadN:n=>n+' loads: ',
+    stSup1:' · 1 support: ',stSupN:n=>' · '+n+' supports: ',
     and:' and ',
     warnMiss:n=>'Equilibrium tolerance not met in '+n+' step(s). Result for inspection.',
     warnMac:'Timings measured on Apple M4 with Node.js/Dawn. This example does not run on this device.',
@@ -57,22 +61,28 @@ const I18N={
     parts:{
       ponte:{label:'Arch bridge',title:'Configure the bridge',labels:['Left','Center','Right'],
         desc:['on the left','at the center','on the right'],
-        about:'The bridge has 38,880 voxels on a 96 × 32 × 16 grid. A unit downward force acts on the deck. The deck and both fixed abutment bases are preserved.'},
+        supLabels:['Left','Center','Right'],supDesc:['left','center','right'],
+        about:'The bridge has 38,880 voxels on a 96 × 32 × 16 grid. A unit downward force acts on the deck. The deck and active fixed abutment bases are preserved.'},
       biela:{label:'Connecting rod',title:'Configure the conrod',labels:['Axial','Angled','Vertical'],
         desc:['axial','angled 30°','vertical'],
-        about:'The connecting rod has 25,368 voxels on a 96 × 32 × 16 grid. The large bore is fixed; the small bore receives a unit distributed load on its inner wall. Both bearing rings are preserved. Pin contact is not modeled.'},
+        supLabels:['Large bore','Top','Bottom'],supDesc:['large bore','top shaft','bottom shaft'],
+        about:'The connecting rod has 25,368 voxels on a 96 × 32 × 16 grid. The small bore receives a unit distributed load on its inner wall. Both bearing rings are preserved. Pin contact is not modeled.'},
       suporte:{label:'Cantilever bracket',title:'Configure the bracket',labels:['Edge A','Center','Edge B'],
         desc:['at edge A','at the tip center','at edge B'],
-        about:'The bracket has 48,870 voxels on a 64 × 48 × 48 grid. The four mounting bore rings are fixed on the back face. A unit vertical load acts on 25 tip nodes; shifting it toward an edge introduces torsion. Bolt preload and contact are not modeled.'},
+        supLabels:['Top','Center','Bottom'],supDesc:['top bolts','center flange','bottom bolts'],
+        about:'The bracket has 48,870 voxels on a 64 × 48 × 48 grid. Mounting regions are fixed on the back face. A unit vertical load acts on 25 tip nodes; shifting it toward an edge introduces torsion. Bolt preload and contact are not modeled.'},
       'dtu-cantilever':{label:'DTU · Cantilever',title:'Configure DTU Cantilever',labels:['Bottom','Center','Top'],
         desc:['at the bottom edge (DTU default)','at the tip center','at the top edge'],
-        about:'Standard DTU TopOpt 3D benchmark (2:1:1 aspect): 64 × 32 × 32 grid (65,536 voxels) clamped on the entire left face with a unit downward load on the right end. The loaded strip is preserved.'},
+        supLabels:['Left','Bottom','Top'],supDesc:['left wall','bottom center','top center'],
+        about:'Standard DTU TopOpt 3D benchmark (2:1:1 aspect): 64 × 32 × 32 grid (65,536 voxels) clamped on the left face by default, with optional mid-span supports and 1–3 downward loads on the right end.'},
       'dtu-mbb':{label:'DTU · MBB beam',title:'Configure DTU MBB beam',labels:['Top','Middle','Bottom'],
         desc:['at the top symmetry edge (DTU default)','at mid-height on the symmetry face','at the bottom symmetry edge'],
-        about:'DTU TopOpt 3D half MBB beam with symmetry (3:1 aspect): 96 × 32 × 16 grid (49,152 voxels), sliding symmetry plane on the right face (ux = 0), bottom-left roller support, and unit downward load on the symmetry face.'},
+        supLabels:['Left','Center','Right sym.'],supDesc:['bottom-left','bottom-center','right symmetry'],
+        about:'DTU TopOpt 3D half MBB beam (3:1 aspect): 96 × 32 × 16 grid (49,152 voxels), with selectable bottom-left, bottom-center, and right symmetry supports plus 1–3 downward loads on the right face.'},
       'dtu-lbeam':{label:'DTU · L-beam',title:'Configure DTU L-beam',labels:['Top','Center','Bottom'],
         desc:['at the top of the free tip','at the center of the free tip (DTU default)','at the bottom of the free tip'],
-        about:'DTU TopOpt 3D L-beam benchmark (4:4:1 aspect): 42,432 active voxels on a 64 × 64 × 16 grid with an upper-right void cutout, clamped top arm face, and unit downward load at the free tip.'}
+        supLabels:['Top','Left','Bottom'],supDesc:['top arm','left wall','bottom arm'],
+        about:'DTU TopOpt 3D L-beam benchmark (4:4:1 aspect): 42,432 active voxels on a 64 × 64 × 16 grid with an upper-right void cutout, selectable top/left/bottom supports, and 1–3 downward loads at the free tip.'}
     }
   },
   pt:{
@@ -84,10 +94,13 @@ const I18N={
     load:'Carga',support1:'Apoio',supports:'Apoios',
     hint:'Arraste a peça para girar.',hintCmp:'Arraste a barra para comparar e a peça para girar.',
     vol:'Material a manter',steps:'Etapas de otimização',
-    dir_pos:'Posição da carga',dir_rod:'Direção da carga',dir_tip:'Carga na ponta',dir_vert:'Posição vertical da carga',
+    dir_pos:'Posição da carga (1–3)',dir_rod:'Direção da carga',dir_tip:'Carga na ponta (1–3)',dir_vert:'Posição vertical (1–3)',
+    sup_lbl:'Apoios (1–3)',
     note_single:'Uma direção por vez.',
-    note_add:'Toque em outra posição para somar uma 2ª ou 3ª carga.',
-    note_multi:k=>k+' cargas no mesmo carregamento. A força total unitária é dividida igualmente entre elas.',
+    note_add:'1 carga ativa. Toque em outra posição para somar uma 2ª ou 3ª carga.',
+    note_multi:k=>k+' cargas ativas. A força total unitária é dividida igualmente entre elas.',
+    sup_one:'1 apoio ativo. Toque em outro para somar um 2º ou 3º apoio.',
+    sup_multi:k=>k+' apoios ativos. Toque em um apoio ativo para remover.',
     run:'Otimizar neste aparelho',stop:'Interromper',stopping:'Interrompendo…',change:'Alterar parâmetros',
     extend:n=>'Continuar até '+n+' etapas',
     titleOpt:'Otimizando…',titleRes:'Resultado da otimização',
@@ -108,6 +121,7 @@ const I18N={
     stCalc:'Calculado neste aparelho · ',stMac:'Exemplo salvo no Mac · ',
     stKept:(a,b)=>a+' de '+b+' voxels mantidos · ',
     stLoad1:'carga ',stLoadN:n=>n+' cargas: ',
+    stSup1:' · 1 apoio: ',stSupN:n=>' · '+n+' apoios: ',
     and:' e ',
     warnMiss:n=>'Tolerância do equilíbrio não atingida em '+n+' etapa(s). Resultado para inspeção.',
     warnMac:'Tempos do Apple M4 com Node.js e Dawn. O exemplo não executa um cálculo neste aparelho.',
@@ -122,22 +136,28 @@ const I18N={
     parts:{
       ponte:{label:'Ponte em arco',title:'Configurar a ponte',labels:['Esquerda','Centro','Direita'],
         desc:['à esquerda','no centro','à direita'],
-        about:'A ponte tem 38.880 voxels em uma malha de 96 × 32 × 16. A força vertical unitária atua no tabuleiro. O tabuleiro e as bases dos dois apoios fixos são preservados.'},
+        supLabels:['Esquerda','Centro','Direita'],supDesc:['esquerda','centro','direita'],
+        about:'A ponte tem 38.880 voxels em uma malha de 96 × 32 × 16. A força vertical unitária atua no tabuleiro. O tabuleiro e as bases dos apoios ativos são preservados.'},
       biela:{label:'Biela',title:'Configurar a biela',labels:['Axial','Inclinada','Vertical'],
         desc:['axial','inclinada a 30°','vertical'],
-        about:'A biela tem 25.368 voxels em uma malha de 96 × 32 × 16. O furo maior está fixo. O furo menor recebe uma força unitária distribuída em parte da parede interna. Os dois anéis são preservados. Este modelo simplificado não simula o contato com os pinos.'},
+        supLabels:['Furo maior','Topo','Base'],supDesc:['furo maior','topo da haste','base da haste'],
+        about:'A biela tem 25.368 voxels em uma malha de 96 × 32 × 16. O furo menor recebe uma força unitária distribuída em parte da parede interna. Os dois anéis são preservados. Este modelo simplificado não simula o contato com os pinos.'},
       suporte:{label:'Suporte em balanço',title:'Configurar o suporte',labels:['Borda A','Centro','Borda B'],
         desc:['na borda A','no centro da ponta','na borda B'],
-        about:'O suporte tem 48.870 voxels em uma malha de 64 × 48 × 48. As regiões em torno dos quatro furos ficam fixas na face traseira. A força vertical unitária atua em 25 nós da ponta. Desloque a carga do centro para uma das bordas para introduzir torção. O modelo não simula o contato ou a pré-carga dos parafusos.'},
+        supLabels:['Topo','Centro','Base'],supDesc:['furos superiores','centro da placa','furos inferiores'],
+        about:'O suporte tem 48.870 voxels em uma malha de 64 × 48 × 48. As regiões de fixação selecionadas ficam engastadas na face traseira. A força vertical unitária atua em 25 nós da ponta; deslocá-la para uma borda introduz torção. O modelo não simula o contato ou a pré-carga dos parafusos.'},
       'dtu-cantilever':{label:'DTU · Cantilever',title:'Configurar o Cantilever (DTU)',labels:['Base','Centro','Topo'],
         desc:['na borda inferior (padrão DTU)','no centro da ponta','na borda superior'],
-        about:'Benchmark padrão do DTU TopOpt 3D (razão 2:1:1): malha de 64 × 32 × 32 (65.536 voxels) engastada em toda a face esquerda, com carga vertical unitária na extremidade direita. A faixa de aplicação da carga é preservada.'},
+        supLabels:['Esquerda','Base','Topo'],supDesc:['face esquerda','base central','topo central'],
+        about:'Benchmark padrão do DTU TopOpt 3D (razão 2:1:1): malha de 64 × 32 × 32 (65.536 voxels) engastada na face esquerda por padrão, com apoios intermediários opcionais e 1 a 3 cargas verticais na extremidade direita.'},
       'dtu-mbb':{label:'DTU · Viga MBB',title:'Configurar a Viga MBB (DTU)',labels:['Topo','Meio','Base'],
         desc:['no topo do plano de simetria (padrão DTU)','no centro da face de simetria','na base da face de simetria'],
-        about:'Benchmark MBB com simetria do DTU TopOpt 3D (razão 3:1): meia viga em malha de 96 × 32 × 16 (49.152 voxels), plano de simetria deslizante na face direita (ux = 0), apoio na borda inferior esquerda e carga vertical unitária na face de simetria.'},
+        supLabels:['Esquerda','Centro','Simetria dir.'],supDesc:['base esquerda','base central','simetria direita'],
+        about:'Benchmark MBB do DTU TopOpt 3D (razão 3:1): meia viga em malha de 96 × 32 × 16 (49.152 voxels), com apoios selecionáveis na base esquerda, centro e simetria direita e 1 a 3 cargas verticais.'},
       'dtu-lbeam':{label:'DTU · Viga em L',title:'Configurar a Viga em L (DTU)',labels:['Topo','Centro','Base'],
         desc:['no topo da ponta livre','no centro da ponta livre (padrão DTU)','na base da ponta livre'],
-        about:'Benchmark L-Beam do DTU TopOpt 3D (razão 4:4:1): 42.432 voxels ativos em malha de 64 × 64 × 16 com recorte vazio superior direito, topo do braço vertical engastado e carga vertical unitária na extremidade livre.'}
+        supLabels:['Topo','Esquerda','Base'],supDesc:['topo do braço','parede esquerda','base do braço'],
+        about:'Benchmark L-Beam do DTU TopOpt 3D (razão 4:4:1): 42.432 voxels ativos em malha de 64 × 64 × 16 com recorte vazio superior direito, apoios selecionáveis (topo, esquerda e base) e 1 a 3 cargas verticais na ponta livre.'}
     }
   }
 };
@@ -165,20 +185,20 @@ function applyTheme(dark,save=true){
 $('theme').onclick=()=>applyTheme(!isDark());
 
 const parts={
-  ponte:{volume:35,values:[24,48,72],defaultPos:48,make:bridge,example:'exemplo',dims:[96,32,16],tag:'x'},
-  biela:{volume:40,values:angles,defaultPos:-30,make:rod,example:'biela',dims:[96,32,16],tag:'ang'},
-  suporte:{volume:35,values:offsets,defaultPos:24,make:bracket,example:'suporte',dims:grid,tag:'z'},
-  'dtu-cantilever':{volume:20,values:cantileverLoads,defaultPos:0,make:dtuCantilever,example:'dtu-cantilever',dims:cantileverGrid,tag:'y',dtu:true},
-  'dtu-mbb':{volume:25,values:mbbLoads,defaultPos:32,make:dtuMbb,example:'dtu-mbb',dims:mbbGrid,tag:'y',dtu:true},
-  'dtu-lbeam':{volume:25,values:lbeamLoads,defaultPos:13,make:dtuLbeam,example:'dtu-lbeam',dims:lbeamGrid,tag:'y',dtu:true}
+  ponte:{volume:35,values:[24,48,72],defaultPos:48,supports:bridgeSupports,defaultSups:['left','right'],make:bridge,example:'exemplo',dims:[96,32,16],tag:'x'},
+  biela:{volume:40,values:angles,defaultPos:-30,supports:rodSupports,defaultSups:['bore'],make:rod,example:'biela',dims:[96,32,16],tag:'ang'},
+  suporte:{volume:35,values:offsets,defaultPos:24,supports:bracketSupports,defaultSups:['top','bottom'],make:bracket,example:'suporte',dims:grid,tag:'z'},
+  'dtu-cantilever':{volume:20,values:cantileverLoads,defaultPos:0,supports:cantileverSupports,defaultSups:['left'],make:dtuCantilever,example:'dtu-cantilever',dims:cantileverGrid,tag:'y',dtu:true},
+  'dtu-mbb':{volume:25,values:mbbLoads,defaultPos:32,supports:mbbSupports,defaultSups:['left','right'],make:dtuMbb,example:'dtu-mbb',dims:mbbGrid,tag:'y',dtu:true},
+  'dtu-lbeam':{volume:25,values:lbeamLoads,defaultPos:13,supports:lbeamSupports,defaultSups:['top'],make:dtuLbeam,example:'dtu-lbeam',dims:lbeamGrid,tag:'y',dtu:true}
 };
 let part='ponte',lastDtu='dtu-cantilever',frame,viewMode=0;
 const current=()=>parts[part];
 const pText=(k=part)=>L().parts[k];
 
-function combine(model,list){
-  if(list.length===1)return model.make(list[0]);
-  const arr=list.map(c=>model.make(c).split('\n')),k=list.length;
+function combine(model,list,activeSups){
+  if(list.length===1)return model.make(list[0],activeSups);
+  const arr=list.map(c=>model.make(c,activeSups).split('\n')),k=list.length;
   const block=(lines,name)=>{
     const i=lines.findIndex(l=>l.startsWith(name+':'));
     return [i,+lines[i].split(':')[1]];
@@ -186,13 +206,22 @@ function combine(model,list){
   const first=arr[0],[pi]=block(first,'Passive elements');
   const passive=[...new Set(arr.flatMap(M=>{const [i,n]=block(M,'Passive elements');return M.slice(i+1,i+1+n)}))];
   const [fi,fn]=block(first,'Fixations');
-  const loads=arr.flatMap(M=>{const [i,n]=block(M,'Loads');
-    return M.slice(i+1,i+1+n).map(l=>{const [id,...f]=l.split(' ');return [id,...f.map(v=>+v/k)].join(' ')})});
+  const loadMap=new Map();
+  for(const M of arr){
+    const [i,n]=block(M,'Loads');
+    for(const l of M.slice(i+1,i+1+n)){
+      const [id,fx,fy,fz]=l.split(' ');
+      const cur=loadMap.get(id)||[0,0,0];
+      cur[0]+=+fx/k;cur[1]+=+fy/k;cur[2]+=+fz/k;
+      loadMap.set(id,cur);
+    }
+  }
+  const loads=[...loadMap.entries()].map(([id,f])=>[id,...f].join(' '));
   return [...first.slice(0,pi),'Passive elements: '+passive.length,...passive,
     ...first.slice(fi,fi+1+fn),'Loads: '+loads.length,...loads,''].join('\n');
 }
 const single=()=>part==='biela';
-const rawPart=()=>combine(current(),centers);
+const rawPart=()=>combine(current(),centers,sups);
 const problem=(raw=rawPart())=>topVoxelProblem(parseTopVoxel(raw),{v0Active:+$('volume').value/100});
 const buttonParts=[...document.querySelectorAll('[data-part]')];
 const buttonDtu=[...document.querySelectorAll('[data-dtu]')];
@@ -216,10 +245,11 @@ function applyLang(){
   set('name',pt.label);set('about',pt.about);
   const isRod=part==='biela',isDtu=!!current().dtu;
   set('direction',isRod?t.dir_rod:part==='suporte'?t.dir_tip:isDtu?t.dir_vert:t.dir_pos);
-  set('support',isRod?t.support1:t.supports);
+  set('supdir',t.sup_lbl);
   Array.from($('position').children).forEach((btn,i)=>{btn.textContent=pt.labels[i]});
+  Array.from($('supports').children).forEach((btn,i)=>{btn.textContent=pt.supLabels[i]});
   set('hint',viewMode===2?t.hintCmp:t.hint);
-  choosePos();
+  choosePos();chooseSups();
   document.title='TOFWeb3D · '+pt.label;
   if(device)set('gpu',t.gpuOk);
   else if(fail)set('gpu',t.gpuDemo);
@@ -233,8 +263,15 @@ $('lang').onclick=()=>{
 };
 
 function preset(){
-  centers=[current().defaultPos??current().values[1]];steps=30;$('volume').value=current().volume;
-  choosePos();choose('steps','n',steps);
+  centers=[current().defaultPos??current().values[1]];
+  sups=[...current().defaultSups];
+  steps=30;$('volume').value=current().volume;
+  choosePos();chooseSups();choose('steps','n',steps);
+}
+function refreshInput(){
+  const input=mesh(problem().type.map(t=>+!!t));
+  frame=quadroDe(input);
+  views[0].malha(input,frame,origColor());
 }
 function switchPart(key){
   if(busy)return;
@@ -250,11 +287,10 @@ function switchPart(key){
   $('scene').classList.toggle('bracket',part==='suporte');
   $('scene').classList.toggle('tall',part==='dtu-lbeam');
   Array.from($('position').children).forEach((btn,i)=>{btn.dataset.pos=model.values[i]});
+  Array.from($('supports').children).forEach((btn,i)=>{btn.dataset.sup=model.supports[i]});
   preset();
   applyLang();
-  const input=mesh(problem().type.map(t=>+!!t));
-  frame=quadroDe(input);
-  views[0].malha(input,frame,origColor());
+  refreshInput();
   clear();resize();
 }
 for(const btn of buttonParts)btn.onclick=()=>{
@@ -269,26 +305,19 @@ for(const btn of buttonDtu)btn.onclick=()=>{
   }
 };
 const mesh=occ=>surfaceNets(current().dims??[96,32,16],occ,{blur:1});
-let centers=[48],steps=30,device,fail='',busy=false,stop=false,file='',views=[],demo=false;
+let centers=[48],sups=['left','right'],steps=30,device,fail='',busy=false,stop=false,file='',views=[],demo=false;
 
 function markers(){
   if(!views[0]?.project)return;
   const project=views[0].project;
-  const pin=(id,[x,y],angle=0)=>$(id).setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
+  const setTf=(el,[x,y],angle=0)=>el.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
+  const pin=(id,pt,angle=0)=>setTf($(id),pt,angle);
   // Orient an SVG marker along a true 3D vector d3d projected from anchor p3d.
   const dirAngle=(p3d,d3d)=>{
     const a=project(p3d[0],p3d[1],p3d[2]),b=project(p3d[0]+d3d[0],p3d[1]+d3d[1],p3d[2]+d3d[2]);
     const dx=b[0]-a[0],dy=b[1]-a[1];
     return {a,angle:Math.atan2(dy,dx)*180/Math.PI-90,len:Math.hypot(dx,dy)};
   };
-  const supPin=(id,p3d,outDir)=>{
-    const {a,angle,len}=dirAngle(p3d,outDir);
-    $(id).style.visibility=len<.5?'hidden':'visible';
-    pin(id,a,angle);
-  };
-  $('left').style.display=part==='suporte'?'none':'';
-  $('right').style.display=(part==='ponte'||part==='dtu-mbb'||part==='dtu-cantilever'||part==='dtu-lbeam')?'':'none';
-  $('mounts').style.display=part==='suporte'?'':'none';
   const arrows=[$('load'),...document.querySelectorAll('.load-extra')];
   while(arrows.length<centers.length){
     const g=$('load').cloneNode(true);g.removeAttribute('id');g.classList.add('load-extra');
@@ -313,12 +342,51 @@ function markers(){
     else if(part==='dtu-lbeam')loadVec(i,[center===13?64:63,center,8],[0,-6,0],center===0);
     else loadVec(i,[center,32,8],[0,-6,0]);
   });
-  if(part==='suporte')bolts.forEach(([y,z],i)=>pin('bolt'+i,project(0,y,z)));
-  else if(part==='biela')supPin('left',[16,7,8],[0,-6,0]);
-  else if(part==='dtu-cantilever'){supPin('left',[0,3,16],[-6,0,0]);supPin('right',[0,29,16],[-6,0,0])}
-  else if(part==='dtu-mbb'){supPin('left',[1,0,8],[0,-6,0]);supPin('right',[96,16,8],[6,0,0])}
-  else if(part==='dtu-lbeam'){supPin('left',[13,64,2],[0,6,0]);supPin('right',[13,64,14],[0,6,0])}
-  else {supPin('left',[4.5,0,8],[0,-6,0]);supPin('right',[91.5,0,8],[0,-6,0])}
+  $('mounts').style.display=part==='suporte'?'':'none';
+  const supSpecs=[];
+  if(part==='suporte'){
+    const hasT=sups.includes('top'),hasC=sups.includes('center'),hasB=sups.includes('bottom');
+    bolts.forEach(([y,z],i)=>{
+      const on=(y>24&&hasT)||(y<24&&hasB);
+      $('bolt'+i).style.display=on?'':'none';
+      if(on)pin('bolt'+i,project(0,y,z));
+    });
+    $('bolt4').style.display=hasC?'':'none';
+    if(hasC)pin('bolt4',project(0,24,24));
+  }else if(part==='biela'){
+    if(sups.includes('bore'))supSpecs.push([[16,7,8],[0,-6,0]]);
+    if(sups.includes('top'))supSpecs.push([[50.5,27,8],[0,6,0]]);
+    if(sups.includes('bottom'))supSpecs.push([[50.5,5,8],[0,-6,0]]);
+  }else if(part==='dtu-cantilever'){
+    if(sups.includes('left'))supSpecs.push([[0,3,16],[-6,0,0]],[[0,29,16],[-6,0,0]]);
+    if(sups.includes('bottom'))supSpecs.push([[32,0,16],[0,-6,0]]);
+    if(sups.includes('top'))supSpecs.push([[32,32,16],[0,6,0]]);
+  }else if(part==='dtu-mbb'){
+    if(sups.includes('left'))supSpecs.push([[1,0,8],[0,-6,0]]);
+    if(sups.includes('center'))supSpecs.push([[48,0,8],[0,-6,0]]);
+    if(sups.includes('right'))supSpecs.push([[96,3,8],[6,0,0]],[[96,29,8],[6,0,0]]);
+  }else if(part==='dtu-lbeam'){
+    if(sups.includes('top'))supSpecs.push([[3,64,8],[0,6,0]],[[23,64,8],[0,6,0]]);
+    if(sups.includes('left'))supSpecs.push([[0,32,8],[-6,0,0]]);
+    if(sups.includes('bottom'))supSpecs.push([[13,0,8],[0,-6,0]]);
+  }else{
+    if(sups.includes('left'))supSpecs.push([[4.5,0,8],[0,-6,0]]);
+    if(sups.includes('center'))supSpecs.push([[48,0,8],[0,-6,0]]);
+    if(sups.includes('right'))supSpecs.push([[91.5,0,8],[0,-6,0]]);
+  }
+  const supEls=[$('sup0'),...document.querySelectorAll('.sup-extra')];
+  while(supEls.length<supSpecs.length){
+    const p=$('sup0').cloneNode(true);p.removeAttribute('id');p.classList.add('sup-extra');
+    $('sup0').after(p);supEls.push(p);
+  }
+  supEls.forEach((el,i)=>{
+    if(i<supSpecs.length){
+      el.style.display='';
+      const {a,angle,len}=dirAngle(supSpecs[i][0],supSpecs[i][1]);
+      el.style.visibility=len<.5?'hidden':'visible';
+      setTf(el,a,angle);
+    }else el.style.display='none';
+  });
 }
 function orbit(az,el,dist){views.forEach(v=>v.angulos(az,el,dist));markers()}
 function home(front=false){
@@ -359,6 +427,11 @@ function choose(id,key,x){for(const b of $(id).children)b.setAttribute('aria-pre
 function choosePos(){
   for(const b of $('position').children)b.setAttribute('aria-pressed',centers.includes(+b.dataset.pos));
   set('loadnote',single()?L().note_single:centers.length>1?L().note_multi(centers.length):L().note_add);
+}
+function chooseSups(){
+  for(const b of $('supports').children)b.setAttribute('aria-pressed',sups.includes(b.dataset.sup));
+  set('supnote',sups.length>1?L().sup_multi(sups.length):L().sup_one);
+  set('support',sups.length===1?L().support1:L().supports);
 }
 let paused=null;
 function release(){
@@ -402,6 +475,15 @@ for(const b of $('position').children)b.onclick=()=>{
   else centers=values.filter(x=>x===c||centers.includes(x));
   choosePos();clear();
 };
+for(const b of $('supports').children)b.onclick=()=>{
+  if(busy)return;
+  const s=b.dataset.sup,all=current().supports;
+  if(sups.includes(s)){if(sups.length>1)sups=sups.filter(x=>x!==s);else return}
+  else sups=all.filter(x=>x===s||sups.includes(x));
+  chooseSups();
+  if(part==='ponte')refreshInput();
+  clear();
+};
 for(const b of $('steps').children)b.onclick=()=>{steps=+b.dataset.n;choose('steps','n',steps);clear()};
 function paint(occ){
   $('b').hidden=false;
@@ -426,7 +508,8 @@ function display(text,p){
   paint(occupancyFrom(p,tv));file=text;
   $('save').hidden=$('compare').hidden=false;$('split').value=50;
   const desc=centers.map(c=>pText().desc[current().values.indexOf(c)]);
-  set('status',(demo?L().stMac:L().stCalc)+L().stKept(fmtInt(tv.solid.length),fmtInt(p.nAct))+(centers.length>1?L().stLoadN(centers.length):L().stLoad1)+joinList(desc)+'.');
+  const sdesc=sups.map(s=>pText().supDesc[current().supports.indexOf(s)]);
+  set('status',(demo?L().stMac:L().stCalc)+L().stKept(fmtInt(tv.solid.length),fmtInt(p.nAct))+(centers.length>1?L().stLoadN(centers.length):L().stLoad1)+joinList(desc)+(sups.length>1?L().stSupN(sups.length):L().stSup1)+joinList(sdesc)+'.');
 }
 function fallback(msg){
   release();
@@ -482,7 +565,9 @@ $('run').onclick=()=>run();
 $('extend').onclick=()=>run(true);
 $('demo').onclick=async()=>{
   if(busy)return;
+  const hadCustomBridge=part==='ponte'&&sups.includes('center');
   preset();
+  if(hadCustomBridge)refreshInput();
   clear();demo=true;lock(true);window.scrollTo(0,0);$('run').hidden=true;set('status',L().stDemo);
   try{
     const [raw,h]=await Promise.all([fetch('./'+current().example+'.txt').then(r=>r.text()),fetch('./'+current().example+'.json').then(r=>r.json())]);
@@ -493,7 +578,8 @@ $('demo').onclick=async()=>{
 $('save').onclick=()=>{
   if(!file||busy)return;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'text/plain'}));
-  a.download='TOFWeb3D-'+part+'-'+$('volume').value+'pct-'+current().tag+centers.join('+')+'-'+steps+(demo?'-example':'')+'.TopVoxel';
+  const supTag=sups.join('+')===current().defaultSups.join('+')?'':'-sup_'+sups.join('+');
+  a.download='TOFWeb3D-'+part+'-'+$('volume').value+'pct-'+current().tag+centers.join('+')+supTag+'-'+steps+(demo?'-example':'')+'.TopVoxel';
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 $('share').onclick=async()=>{
