@@ -88,14 +88,24 @@ function recordFailure(ip) {
 }
 
 function isSameOrigin(request, url) {
+  const sfs = (request.headers.get('sec-fetch-site') || '').toLowerCase();
+  if (sfs && sfs !== 'same-origin' && sfs !== 'none') return false;
+  const hosts = new Set(
+    [url.host, request.headers.get('host'), request.headers.get('x-forwarded-host')]
+      .filter(Boolean)
+      .map(h => h.split(',')[0].trim().toLowerCase())
+  );
   const origin = request.headers.get('origin');
-  if (origin) return origin === url.origin;
-  const referer = request.headers.get('referer');
-  if (referer) {
-    try { return new URL(referer).origin === url.origin; }
+  if (origin && origin !== 'null') {
+    try { return hosts.has(new URL(origin).host.toLowerCase()); }
     catch { return false; }
   }
-  return false;
+  const referer = request.headers.get('referer');
+  if (referer) {
+    try { return hosts.has(new URL(referer).host.toLowerCase()); }
+    catch { return false; }
+  }
+  return sfs === 'same-origin';
 }
 
 function safeNext(raw) {
