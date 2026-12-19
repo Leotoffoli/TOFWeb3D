@@ -1,8 +1,35 @@
 import crypto from 'node:crypto';
 import { next } from '@vercel/functions';
 
-const COOKIE_NAME = 'tof_auth';
-const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+const COOKIE_NAME = '__Host-tof_auth';
+const LEGACY_COOKIE = 'tof_auth';
+const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
+const RATE_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const RATE_MAX_FAILS = 8;
+const MAX_BODY_BYTES = 1024;
+
+// Per-isolate sliding-window login failure tracker to throttle brute-force attempts.
+const failLog = new Map();
+
+const ROBOTS_TXT = [
+  'User-agent: *',
+  'Disallow: /',
+  '',
+].join('\n');
+
+const BASE_SEC_HEADERS = {
+  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
+  'X-Frame-Options': 'DENY',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'no-referrer',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), interest-cohort=(), payment=(), usb=()',
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
+  'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noimageindex',
+  'Cache-Control': 'private, no-store',
+};
+
+const LOGIN_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests";
 
 function sha256(str) {
   return crypto.createHash('sha256').update(str, 'utf8').digest();
@@ -13,7 +40,7 @@ function safeEqualStr(a, b) {
 }
 
 function expectedToken(password, secret) {
-  return crypto.createHmac('sha256', secret).update('tofweb3d:v1:' + password, 'utf8').digest('hex');
+  return crypto.createHmac('sha256', secret).update('tofweb3d:v2:' + password, 'utf8').digest('hex');
 }
 
 function getCookie(request, name) {
@@ -22,9 +49,53 @@ function getCookie(request, name) {
     const idx = part.indexOf('=');
     if (idx < 0) continue;
     const k = part.slice(0, idx).trim();
-    if (k === name) return decodeURIComponent(part.slice(idx + 1).trim());
+    if (k === name) {
+      try { return decodeURIComponent(part.slice(idx + 1).trim()); }
+      catch { return ''; }
+    }
   }
   return '';
+}
+
+function clientKey(request) {
+  const xff = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
+  return xff.split(',')[0].trim().slice(0, 64);
+}
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const cutoff = now - RATE_WINDOW_MS;
+  const list = (failLog.get(ip) || []).filter(ts => ts > cutoff);
+  if (list.length) failLog.set(ip, list);
+  else failLog.delete(ip);
+  if (list.length >= RATE_MAX_FAILS) {
+    const retryAfter = Math.max(1, Math.ceil((list[0] + RATE_WINDOW_MS - now) / 1000));
+    return { blocked: true, retryAfter };
+  }
+  return { blocked: false, retryAfter: 0 };
+}
+
+function recordFailure(ip) {
+  const now = Date.now();
+  const cutoff = now - RATE_WINDOW_MS;
+  const list = (failLog.get(ip) || []).filter(ts => ts > cutoff);
+  list.push(now);
+  failLog.set(ip, list);
+  if (failLog.size > 2000) {
+    const oldest = failLog.keys().next().value;
+    if (oldest) failLog.delete(oldest);
+  }
+}
+
+function isSameOrigin(request, url) {
+  const origin = request.headers.get('origin');
+  if (origin) return origin === url.origin;
+  const referer = request.headers.get('referer');
+  if (referer) {
+    try { return new URL(referer).origin === url.origin; }
+    catch { return false; }
+  }
+  return false;
 }
 
 function safeNext(raw) {
@@ -34,14 +105,14 @@ function safeNext(raw) {
   return raw;
 }
 
-function loginPage(nextPath, hasError) {
+function loginPage(nextPath, errorMsg) {
   const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   return `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f9fc">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <title>TOFWeb3D · Restricted Access</title>
 <style>
 *{box-sizing:border-box}
@@ -56,68 +127,113 @@ input[type=password]{width:100%;height:46px;padding:0 14px;border:1px solid var(
 input[type=password]:focus{outline:2px solid var(--brand);border-color:var(--brand)}
 button{width:100%;height:46px;margin-top:14px;border:0;border-radius:10px;background:var(--btn);color:#fff;font:600 16px inherit;cursor:pointer}
 .err{margin:0 0 14px;padding:10px 12px;border-radius:10px;background:var(--err-bg);color:var(--err-fg);font-size:14px;font-weight:600}
-small{display:block;margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+small{display:block;margin-top:16px;color:var(--muted);font-size:12px;text-align:center;line-height:1.45}
 </style>
 <main>
 <div class="brand"><svg viewBox="0 0 32 32" width="30" fill="none" stroke="var(--brand)" stroke-width="3.5" stroke-linejoin="round"><path d="M3 27 16 4l13 23H3l18-12M16 4v23"/></svg>TOFWeb3D</div>
 <p>Interactive 3D topology optimization in WebGPU. Enter the access password to continue.</p>
-${hasError ? '<div class="err" role="alert">Incorrect password. Please try again.</div>' : ''}
+${errorMsg ? `<div class="err" role="alert">${esc(errorMsg)}</div>` : ''}
 <form method="POST" action="/__auth">
 <input type="hidden" name="next" value="${esc(nextPath)}">
 <label for="pw">Access password</label>
-<input id="pw" name="password" type="password" required autofocus autocomplete="current-password" placeholder="Enter password">
+<input id="pw" name="password" type="password" required autofocus autocomplete="current-password" placeholder="Enter password" maxlength="128">
 <button type="submit">Sign in</button>
 </form>
-<small>Restricted preview · All rights reserved</small>
+<small>Restricted scientific preview · © 2026 Pedrini, Andrade &amp; Ferro · All rights reserved</small>
 </main>
 </html>`;
+}
+
+function clearCookiesHeaders() {
+  const h = new Headers({ Location: '/', ...BASE_SEC_HEADERS });
+  h.append('Set-Cookie', `${COOKIE_NAME}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+  h.append('Set-Cookie', `${LEGACY_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+  return h;
 }
 
 export default async function proxy(request) {
   const password = process.env.APP_PASSWORD || '';
   const secret = process.env.AUTH_SECRET || '';
   if (!password || !secret) {
-    return new Response('Access configuration pending.', { status: 503 });
+    return new Response('Access configuration pending.', { status: 503, headers: BASE_SEC_HEADERS });
   }
 
   const url = new URL(request.url);
-  const validToken = expectedToken(password, secret);
+  const method = request.method.toUpperCase();
 
-  if (url.pathname === '/__logout') {
-    return new Response(null, {
-      status: 303,
-      headers: {
-        Location: '/',
-        'Set-Cookie': `${COOKIE_NAME}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
-        'Cache-Control': 'no-store',
-      },
+  if (url.pathname === '/robots.txt' && (method === 'GET' || method === 'HEAD')) {
+    return new Response(method === 'HEAD' ? null : ROBOTS_TXT, {
+      status: 200,
+      headers: { ...BASE_SEC_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' },
     });
   }
 
-  if (url.pathname === '/__auth' && request.method === 'POST') {
+  if (url.pathname === '/__logout') {
+    if (method === 'POST' && !isSameOrigin(request, url)) {
+      return new Response('Forbidden origin.', { status: 403, headers: BASE_SEC_HEADERS });
+    }
+    if (method !== 'POST' && method !== 'GET') {
+      return new Response('Method not allowed.', { status: 405, headers: { ...BASE_SEC_HEADERS, Allow: 'POST' } });
+    }
+    return new Response(null, { status: 303, headers: clearCookiesHeaders() });
+  }
+
+  const validToken = expectedToken(password, secret);
+
+  if (url.pathname === '/__auth') {
+    if (method !== 'POST') {
+      return new Response('Method not allowed.', { status: 405, headers: { ...BASE_SEC_HEADERS, Allow: 'POST' } });
+    }
+    if (!isSameOrigin(request, url)) {
+      return new Response('Forbidden origin.', { status: 403, headers: BASE_SEC_HEADERS });
+    }
+    const ip = clientKey(request);
+    const rl = checkRateLimit(ip);
+    if (rl.blocked) {
+      return new Response(loginPage('/', `Too many attempts. Try again in ${Math.ceil(rl.retryAfter / 60)} minute(s).`), {
+        status: 429,
+        headers: {
+          ...BASE_SEC_HEADERS,
+          'Content-Security-Policy': LOGIN_CSP,
+          'Content-Type': 'text/html; charset=utf-8',
+          'Retry-After': String(rl.retryAfter),
+        },
+      });
+    }
+    const cl = Number(request.headers.get('content-length') || 0);
+    if (cl > MAX_BODY_BYTES) {
+      return new Response('Payload too large.', { status: 413, headers: BASE_SEC_HEADERS });
+    }
     const body = await request.text();
+    if (body.length > MAX_BODY_BYTES) {
+      return new Response('Payload too large.', { status: 413, headers: BASE_SEC_HEADERS });
+    }
     const params = new URLSearchParams(body);
     const submitted = (params.get('password') || '').trim();
     const target = safeNext(params.get('next') || '/');
 
     if (safeEqualStr(submitted, password)) {
-      return new Response(null, {
-        status: 303,
-        headers: {
-          Location: target,
-          'Set-Cookie': `${COOKIE_NAME}=${encodeURIComponent(validToken)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${MAX_AGE}`,
-          'Cache-Control': 'no-store',
-        },
-      });
+      failLog.delete(ip);
+      const h = new Headers({ Location: target, ...BASE_SEC_HEADERS });
+      h.append('Set-Cookie', `${COOKIE_NAME}=${encodeURIComponent(validToken)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${MAX_AGE}`);
+      h.append('Set-Cookie', `${LEGACY_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+      return new Response(null, { status: 303, headers: h });
     }
 
-    return new Response(loginPage(target, true), {
+    recordFailure(ip);
+    await new Promise(r => setTimeout(r, 350));
+    return new Response(loginPage(target, 'Incorrect password. Please try again.'), {
       status: 401,
       headers: {
+        ...BASE_SEC_HEADERS,
+        'Content-Security-Policy': LOGIN_CSP,
         'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'no-store',
       },
     });
+  }
+
+  if (method !== 'GET' && method !== 'HEAD') {
+    return new Response('Method not allowed.', { status: 405, headers: { ...BASE_SEC_HEADERS, Allow: 'GET, HEAD' } });
   }
 
   const token = getCookie(request, COOKIE_NAME);
@@ -127,13 +243,14 @@ export default async function proxy(request) {
 
   const accept = request.headers.get('accept') || '';
   const isHtmlNav = url.pathname === '/' || url.pathname === '/index.html' || accept.includes('text/html');
-  if (isHtmlNav && request.method === 'GET') {
+  if (isHtmlNav && method === 'GET') {
     const nextPath = safeNext(url.pathname + url.search);
-    return new Response(loginPage(nextPath, false), {
+    return new Response(loginPage(nextPath, ''), {
       status: 401,
       headers: {
+        ...BASE_SEC_HEADERS,
+        'Content-Security-Policy': LOGIN_CSP,
         'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'no-store',
       },
     });
   }
@@ -141,8 +258,8 @@ export default async function proxy(request) {
   return new Response('Restricted access.', {
     status: 401,
     headers: {
+      ...BASE_SEC_HEADERS,
       'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'no-store',
     },
   });
 }

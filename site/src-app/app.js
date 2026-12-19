@@ -52,7 +52,8 @@ const I18N={
     warnMac:'Timings measured on Apple M4 with Node.js/Dawn. This example does not run on this device.',
     errVol:'Inconsistent volume.',errNan:'Solver returned invalid values.',errDens:'Invalid densities.',
     gpuUnknown:'Unidentified GPU',copied:'Link copied',copyPrompt:'Copy link',
-    aboutSum:'About the solver',lic:'Rights & usage',
+    aboutSum:'About the solver',lic:'Rights & usage',logout:'Lock / Sign out',
+    copy:'© 2026 Pedrini, Andrade & Ferro · All rights reserved.',
     about1:'The SIMP method runs directly in WebGPU on your device. Every five steps the viewport shows a binary preview. Elapsed time includes rendering. The curve tracks the filtered compliance; the surface is lightly smoothed for display only.',
     about2:'Δx is the largest design-variable change in the last step. A value of 0.20 means the move limit was reached. Check whether Δx stays small over steps; reaching the step budget does not guarantee full convergence.',
     about3:'You can continue up to 240 steps while the page remains open without changing the part or parameters. Cumulative time excludes pauses between runs.',
@@ -127,7 +128,8 @@ const I18N={
     warnMac:'Tempos do Apple M4 com Node.js e Dawn. O exemplo não executa um cálculo neste aparelho.',
     errVol:'Volume inconsistente.',errNan:'O cálculo retornou valores inválidos.',errDens:'Densidades inválidas.',
     gpuUnknown:'GPU não identificada',copied:'Link copiado',copyPrompt:'Copie o link',
-    aboutSum:'Sobre o cálculo',lic:'Direitos e uso',
+    aboutSum:'Sobre o cálculo',lic:'Direitos e uso',logout:'Bloquear / Sair',
+    copy:'© 2026 Pedrini, Andrade & Ferro · Todos os direitos reservados.',
     about1:'O método SIMP usa WebGPU no seu dispositivo. A cada cinco etapas, a tela mostra uma prévia binária. O tempo inclui a visualização. O gráfico acompanha o campo filtrado. A superfície é suavizada só para exibição.',
     about2:'Δx é a maior mudança de uma variável de projeto na última etapa. Um valor de 0,20 indica que a atualização atingiu o limite permitido. Observe se a variação se mantém pequena ao longo das etapas. Atingir o número escolhido de etapas não garante convergência.',
     about3:'Você pode continuar até 240 etapas enquanto a página estiver aberta, sem alterar a peça ou os parâmetros. O tempo acumulado exclui as pausas entre execuções.',
@@ -238,6 +240,7 @@ function applyLang(){
   set('demo',t.demo);set('save',t.save);
   set('aboutsum',t.aboutSum);set('about1',t.about1);set('about2',t.about2);
   set('about3',t.about3);set('about4',t.about4);set('liclink',t.lic);
+  set('logoutbtn',t.logout);set('copynote',t.copy);
   $('theme').title=t.themeTitle;$('theme').querySelector('span').textContent=t.themeBtn;
   set('lang',t.langBtn);$('lang').title=t.langTitle;
   const vb=document.querySelectorAll('[data-view]');

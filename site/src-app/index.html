@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f9fc" id="theme-color"><meta name="robots" content="noindex,nofollow">
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f9fc" id="theme-color"><meta name="robots" content="noindex,nofollow,noarchive">
 <title>TOFWeb3D · 3D Topology Optimization</title>
 <link rel="stylesheet" href="./style.css">
-<script>(function(){try{var t=localStorage.getItem('tof_theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.dataset.theme='dark';var m=document.getElementById('theme-color');if(m)m.content='#101c29'}}catch(e){}})()</script>
+<script src="./theme.js"></script>
 <header><div class="wrap row"><strong class="brand"><svg viewBox="0 0 32 32" width="30" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" class="logo"><path d="M3 27 16 4l13 23H3l18-12M16 4v23"/></svg>TOFWeb3D</strong><div class="row hdr-actions"><span id="gpu">Checking GPU</span><button id="lang" type="button" aria-label="Switch language" title="Switch language (EN / PT)">PT</button><button id="theme" type="button" aria-pressed="false" aria-label="Toggle night mode" title="Toggle night mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span>Night</span></button><button id="share" type="button" aria-label="Share link" title="Share link"><svg viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg></button></div></div></header>
 <main class="wrap">
 <section>
@@ -62,7 +62,7 @@
 <p id="about2"></p>
 <p id="about3"></p>
 <p id="about4"></p>
-<small id="hardware"></small> · <a href="./LICENSE.txt" id="liclink">Rights &amp; usage</a></details>
+<small id="hardware"></small> · <a href="./LICENSE.txt" id="liclink">Rights &amp; usage</a> · <form method="POST" action="/__logout" class="inline-form"><button type="submit" id="logoutbtn" class="linkbtn">Lock / Sign out</button></form><small class="copy" id="copynote">© 2026 Pedrini, Andrade &amp; Ferro · All rights reserved.</small></details>
 </aside></main>
 <div id="notice" hidden role="status"></div>
 <script type="module" src="./bundle.js"></script>

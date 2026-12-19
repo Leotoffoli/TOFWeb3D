@@ -13,14 +13,20 @@ await esbuild.build({
   entryPoints: ['src-app/app.js'],
   bundle: true,
   minify: true,
+  sourcemap: false,
+  drop: ['debugger'],
   format: 'esm',
   legalComments: 'none',
+  banner: {
+    js: '/*! TOFWeb3D | Copyright (c) 2026 Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro. All rights reserved. Unauthorized copying, reverse engineering, or redistribution prohibited. */',
+  },
   outfile: 'dist/bundle.js',
 });
 
 for (const f of [
   'index.html',
   'style.css',
+  'theme.js',
   'LICENSE.txt',
   'exemplo.json',
   'biela.json',

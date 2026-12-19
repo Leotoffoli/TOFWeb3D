@@ -1,12 +1,63 @@
-TOFWeb3D — Aviso de Direitos Autorais e Uso Restrito
+TOFWeb3D — Copyright, Proprietary License & Restricted Use Notice
 Copyright (c) 2026 Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro.
-Todos os direitos reservados. / All rights reserved.
+All rights reserved.
 
-Este aplicativo web é uma demonstração técnica restrita para avaliação científica e didática.
-É proibida a cópia, reprodução, redistribuição, modificação, engenharia reversa ou uso
-comercial/acadêmico do código-fonte, shaders WebGPU ou algoritmos sem autorização prévia
-por escrito dos autores.
+ENGLISH
+-------
+1. Ownership & Scope
+   TOFWeb3D, including its source code, WebGPU/WGSL compute shaders, multigrid
+   preconditioner, SIMP optimization routines, 3D visualization pipeline, and
+   precomputed datasets, is proprietary software owned exclusively by the authors.
+   This web application is provided strictly as a password-protected technical
+   demonstration for scientific peer evaluation and academic presentation.
 
-Os modelos de referência da aba DTU (Cantilever, Viga MBB e Viga em L) são formulações
-clássicas de benchmark da literatura de otimização topológica estrutural (Bendsøe & Sigmund;
-TopOpt group, DTU) implementadas de forma independente para fins de comparação científica.
+2. Prohibited Actions
+   Without prior written permission from the authors, you may NOT:
+   - copy, reproduce, mirror, host, or redistribute any part of this application;
+   - modify, adapt, translate, or create derivative works from its code or shaders;
+   - reverse engineer, decompile, disassemble, scrape, or harvest its code,
+     shaders, or precomputed data;
+   - use the software, its algorithms, or its outputs for commercial purposes
+     or unauthorized academic publication.
+
+3. Scientific Benchmarks Attribution
+   The reference models under the DTU tab (Cantilever, MBB beam, and L-beam) are
+   standard structural topology optimization benchmark formulations from the
+   literature (Bendsøe & Sigmund; TopOpt group, Technical University of Denmark),
+   implemented independently here for scientific comparison.
+
+4. Disclaimer
+   Provided "as is" for didactic and scientific demonstration only, without any
+   structural safety verification or warranty of any kind.
+
+--------------------------------------------------------------------------------
+
+PORTUGUÊS
+---------
+1. Titularidade e Escopo
+   O TOFWeb3D — incluindo código-fonte, shaders de computação WebGPU/WGSL,
+   pré-condicionador multigrid, rotinas SIMP, visualização 3D e conjuntos de
+   dados pré-calculados — é software proprietário de titularidade exclusiva dos
+   autores. Este aplicativo web é disponibilizado exclusivamente como
+   demonstração técnica restrita por senha para avaliação científica e
+   apresentação acadêmica.
+
+2. Usos Proibidos
+   Sem autorização prévia por escrito dos autores, é estritamente proibido:
+   - copiar, reproduzir, espelhar, hospedar ou redistribuir qualquer parte deste
+     aplicativo;
+   - modificar, adaptar, traduzir ou criar obras derivadas do código ou shaders;
+   - realizar engenharia reversa, descompilação, raspagem (scraping) ou extração
+     automatizada do código, shaders ou dados pré-calculados;
+   - utilizar o software, seus algoritmos ou resultados para fins comerciais ou
+     publicação acadêmica não autorizada.
+
+3. Atribuição dos Benchmarks Científicos
+   Os modelos de referência da aba DTU (Cantilever, Viga MBB e Viga em L) são
+   formulações clássicas de benchmark da literatura de otimização topológica
+   estrutural (Bendsøe & Sigmund; TopOpt group, DTU), implementadas de forma
+   independente para fins de comparação científica.
+
+4. Isenção de Responsabilidade
+   Fornecido "como está", apenas para demonstração didática e científica, sem
+   verificação de segurança estrutural ou garantia de qualquer natureza.
