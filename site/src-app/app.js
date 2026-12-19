@@ -30,14 +30,33 @@ const parts={
 };
 let part='ponte',lastDtu='dtu-cantilever',frame;
 const current=()=>parts[part];
-const rawPart=()=>current().make(center);
+// Several load positions in one load case: each generator gives a unit resultant,
+// so the loads of k positions are scaled by 1/k and the total stays unitary.
+// Solid voxels and fixations do not depend on the position; passive sets are joined.
+function combine(model,list){
+  if(list.length===1)return model.make(list[0]);
+  const parts=list.map(c=>model.make(c).split('\n')),k=list.length;
+  const block=(lines,name)=>{
+    const i=lines.findIndex(l=>l.startsWith(name+':'));
+    return [i,+lines[i].split(':')[1]];
+  };
+  const first=parts[0],[pi]=block(first,'Passive elements');
+  const passive=[...new Set(parts.flatMap(L=>{const [i,n]=block(L,'Passive elements');return L.slice(i+1,i+1+n)}))];
+  const [fi,fn]=block(first,'Fixations');
+  const loads=parts.flatMap(L=>{const [i,n]=block(L,'Loads');
+    return L.slice(i+1,i+1+n).map(l=>{const [id,...f]=l.split(' ');return [id,...f.map(v=>+v/k)].join(' ')})});
+  return [...first.slice(0,pi),'Passive elements: '+passive.length,...passive,
+    ...first.slice(fi,fi+1+fn),'Loads: '+loads.length,...loads,''].join('\n');
+}
+const single=()=>part==='biela';
+const rawPart=()=>combine(current(),centers);
 const problem=(raw=rawPart())=>topVoxelProblem(parseTopVoxel(raw),{v0Active:+$('volume').value/100});
 const buttonParts=[...document.querySelectorAll('[data-part]')];
 const buttonDtu=[...document.querySelectorAll('[data-dtu]')];
 const partURL=()=>location.origin+location.pathname+(part==='ponte'?'':'?peca='+part);
 function preset(){
-  center=current().defaultPos??current().values[1];steps=30;$('volume').value=current().volume;
-  choose('position','pos',center);choose('steps','n',steps);
+  centers=[current().defaultPos??current().values[1]];steps=30;$('volume').value=current().volume;
+  choosePos();choose('steps','n',steps);
 }
 function switchPart(key){
   if(busy)return;
@@ -77,7 +96,7 @@ for(const btn of buttonDtu)btn.onclick=()=>{
   }
 };
 const mesh=occ=>surfaceNets(current().dims??[96,32,16],occ,{blur:1});
-let center=48,steps=30,device,fail='',busy=false,stop=false,file='',views=[],demo=false;
+let centers=[48],steps=30,device,fail='',busy=false,stop=false,file='',views=[],demo=false;
 
 function markers(){
   if(!views[0]?.project)return;
@@ -86,30 +105,33 @@ function markers(){
   $('left').style.display=part==='suporte'?'none':'';
   $('right').style.display=(part==='ponte'||part==='dtu-mbb')?'':'none';
   $('mounts').style.display=part==='suporte'?'':'none';
-  $('load').style.visibility='visible';
-  if(part==='suporte'){
-    bolts.forEach(([y,z],i)=>pin('bolt'+i,project(0,y,z)));
-    pin('load',project(padX,padY,center));
-  }else if(part==='biela'){
-    const a=center*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);
-    const [x,y]=project(85,16,8),tip=project(85+5.5*dx,16+5.5*dy,8);
-    const angle=Math.atan2(tip[1]-y,tip[0]-x)*180/Math.PI-90;
-    pin('load',tip,angle);
-    $('load').style.visibility=Math.hypot(tip[1]-y,tip[0]-x)<1?'hidden':'visible';
-    pin('left',project(16,7,8));
-  }else if(part==='dtu-cantilever'){
-    pin('load',project(64,center,16));
-    pin('left',project(0,16,16),90);
-  }else if(part==='dtu-mbb'){
-    pin('load',project(95,center,8));
-    pin('left',project(1,0,8));
-    pin('right',project(96,16,8),-90);
-  }else if(part==='dtu-lbeam'){
-    pin('load',project(64,center,8));
-    pin('left',project(13,64,8),180);
-  }else{
-    pin('load',project(center,32,8));pin('left',project(5,0,8));pin('right',project(91,0,8));
+  // One red arrow per selected load position; extra arrows are clones of #load.
+  const arrows=[$('load'),...document.querySelectorAll('.load-extra')];
+  while(arrows.length<centers.length){
+    const g=$('load').cloneNode(true);g.removeAttribute('id');g.classList.add('load-extra');
+    $('load').after(g);arrows.push(g);
   }
+  arrows.forEach((g,i)=>{g.style.display=i<centers.length?'':'none';g.style.visibility='visible'});
+  const loadPin=(i,[x,y],angle=0)=>arrows[i].setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
+  centers.forEach((center,i)=>{
+    if(part==='suporte')loadPin(i,project(padX,padY,center));
+    else if(part==='biela'){
+      const a=center*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);
+      const [x,y]=project(85,16,8),tip=project(85+5.5*dx,16+5.5*dy,8);
+      loadPin(i,tip,Math.atan2(tip[1]-y,tip[0]-x)*180/Math.PI-90);
+      arrows[i].style.visibility=Math.hypot(tip[1]-y,tip[0]-x)<1?'hidden':'visible';
+    }
+    else if(part==='dtu-cantilever')loadPin(i,project(64,center,16));
+    else if(part==='dtu-mbb')loadPin(i,project(95,center,8));
+    else if(part==='dtu-lbeam')loadPin(i,project(64,center,8));
+    else loadPin(i,project(center,32,8));
+  });
+  if(part==='suporte')bolts.forEach(([y,z],i)=>pin('bolt'+i,project(0,y,z)));
+  else if(part==='biela')pin('left',project(16,7,8));
+  else if(part==='dtu-cantilever')pin('left',project(0,16,16),90);
+  else if(part==='dtu-mbb'){pin('left',project(1,0,8));pin('right',project(96,16,8),-90)}
+  else if(part==='dtu-lbeam')pin('left',project(13,64,8),180);
+  else {pin('left',project(5,0,8));pin('right',project(91,0,8))}
 }
 function orbit(az,el,dist){views.forEach(v=>v.angulos(az,el,dist));markers()}
 function home(front=false){
@@ -146,6 +168,12 @@ $('markers').onclick=()=>{
   $('markers').setAttribute('aria-pressed',on);$('arrows').style.display=on?'':'none';
 };
 function choose(id,key,x){for(const b of $(id).children)b.setAttribute('aria-pressed',+b.dataset[key]===x)}
+function choosePos(){
+  for(const b of $('position').children)b.setAttribute('aria-pressed',centers.includes(+b.dataset.pos));
+  set('loadnote',single()?'Uma direção por vez.':centers.length>1
+    ?centers.length+' cargas no mesmo carregamento. A força total unitária é dividida igualmente entre elas.'
+    :'Toque em outra posição para somar uma segunda ou terceira carga.');
+}
 let paused=null;
 function release(){
   paused?.opt.destroy();
@@ -180,7 +208,14 @@ function clear(){
   lock(false);markers();
 }
 $('volume').oninput=clear;
-for(const b of $('position').children)b.onclick=()=>{center=+b.dataset.pos;choose('position','pos',center);clear()};
+for(const b of $('position').children)b.onclick=()=>{
+  if(busy)return;
+  const c=+b.dataset.pos,values=current().values;
+  if(single())centers=[c];
+  else if(centers.includes(c)){if(centers.length>1)centers=centers.filter(x=>x!==c)}
+  else centers=values.filter(x=>x===c||centers.includes(x));
+  choosePos();clear();
+};
 for(const b of $('steps').children)b.onclick=()=>{steps=+b.dataset.n;choose('steps','n',steps);clear()};
 function paint(occ){
   $('b').hidden=false;
@@ -204,7 +239,7 @@ function display(text,p){
   if(tv.solid.length!==Math.round(p.nAct*+$('volume').value/100))throw Error('Volume inconsistente.');
   paint(occupancyFrom(p,tv));file=text;
   $('save').hidden=$('compare').hidden=false;$('split').value=50;
-  set('status',(demo?'Exemplo salvo no Mac · ':'Calculado neste aparelho · ')+tv.solid.length.toLocaleString('pt-BR')+' de '+p.nAct.toLocaleString('pt-BR')+' voxels mantidos · carga '+current().description[current().values.indexOf(center)]+'.');
+  set('status',(demo?'Exemplo salvo no Mac · ':'Calculado neste aparelho · ')+tv.solid.length.toLocaleString('pt-BR')+' de '+p.nAct.toLocaleString('pt-BR')+' voxels mantidos · '+(centers.length>1?centers.length+' cargas: ':'carga ')+centers.map(c=>current().description[current().values.indexOf(c)]).join(' e ')+'.');
 }
 function fallback(msg){
   release();
@@ -271,7 +306,7 @@ $('demo').onclick=async()=>{
 $('save').onclick=()=>{
   if(!file||busy)return;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([file],{type:'text/plain'}));
-  a.download='TOFWeb3D-'+part+'-'+$('volume').value+'pct-'+current().tag+center+'-'+steps+(demo?'-exemplo':'')+'.TopVoxel';
+  a.download='TOFWeb3D-'+part+'-'+$('volume').value+'pct-'+current().tag+centers.join('+')+'-'+steps+(demo?'-exemplo':'')+'.TopVoxel';
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 $('share').onclick=async()=>{

@@ -103,3 +103,5 @@ h2{display:none}.label{margin:12px 0 6px}#run{margin:15px 0 8px}.group button{mi
   #scene.bracket,#scene.tall{height:clamp(242px,68vw,365px)}
   .heading h1{font-size:clamp(19px,5.5vw,24px)}
 }
+
+.note{margin:6px 2px 0;color:#627d93;font-size:13px;line-height:1.35}
