@@ -5,11 +5,23 @@
 const VS = `#version 300 es
 in vec3 aPos; in vec3 aNrm;
 uniform mat4 uMVP; uniform mat4 uM;
-out vec3 vN; out vec3 vP;
-void main() { vN = mat3(uM) * aNrm; vP = (uM * vec4(aPos, 1.0)).xyz; gl_Position = uMVP * vec4(aPos, 1.0); }`;
+out vec3 vN; out vec3 vP; out vec3 vO; out vec3 vK;
+void main() { vO = aPos; vK = aNrm; vN = mat3(uM) * aNrm; vP = (uM * vec4(aPos, 1.0)).xyz; gl_Position = uMVP * vec4(aPos, 1.0); }`;
 const FS = `#version 300 es
-precision highp float;
-in vec3 vN; in vec3 vP;
+precision highp float; precision highp usampler3D;
+in vec3 vN; in vec3 vP; in vec3 vO; in vec3 vK;
+uniform usampler3D uRot; uniform int uTem; uniform vec3 uTintas[4];
+// label of the solid voxel just below the surface point (0 = none)
+uint rotulo(vec3 n) {
+  ivec3 d = textureSize(uRot, 0).zyx;
+  for (int i = 0; i < 4; i++) {
+    ivec3 v = ivec3(floor(vO - (0.25 + 0.4 * float(i)) * n));
+    if (any(lessThan(v, ivec3(0))) || any(greaterThanEqual(v, d))) continue;
+    uint r = texelFetch(uRot, v.zyx, 0).r;
+    if (r > 0u) return r - 1u;                       // 1 = solid without a mark
+  }
+  return 0u;
+}
 uniform vec3 uCor; uniform vec3 uOlho;
 out vec4 o;
 void main() {
@@ -21,7 +33,9 @@ void main() {
   float amb = 0.40 + 0.10 * n.y;
   float s = pow(max(dot(n, normalize(L1 + vv)), 0.0), 40.0);
   float rim = pow(1.0 - max(dot(n, vv), 0.0), 3.0);
-  o = vec4(uCor * (amb + d) + vec3(0.30) * s + vec3(0.10) * rim, 1.0);
+  vec3 cor = uCor;
+  if (uTem == 1) { uint r = rotulo(normalize(vK)); if (r > 0u) cor = uTintas[r]; }
+  o = vec4(cor * (amb + d) + vec3(0.30) * s + vec3(0.10) * rim, 1.0);
 }`;
 
 function mat4mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; }
@@ -43,13 +57,22 @@ export class Vista3D {
     this.gl = gl; this.fundo = fundo;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
-    this.p = p; this.u = Object.fromEntries(['uMVP', 'uM', 'uCor', 'uOlho'].map((n) => [n, gl.getUniformLocation(p, n)]));
+    this.p = p; this.u = Object.fromEntries(['uMVP', 'uM', 'uCor', 'uOlho', 'uRot', 'uTem', 'uTintas'].map((n) => [n, gl.getUniformLocation(p, n)]));
     this.az = -0.65; this.el = 0.42; this.dist = 2.9; this.n = 0; this.cor = [0.17, 0.42, 0.72];
     let arr = null;
-    canvas.addEventListener('pointerdown', (e) => { arr = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointercancel',()=>{arr=null});
-    canvas.addEventListener('pointerup', () => { arr = null; });
+    let ini = null;
+    const local = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    let pega = false;
+    canvas.addEventListener('pointerdown', (e) => { if (e.isPrimary && this.onPega?.(...local(e))) { pega = true; canvas.setPointerCapture(e.pointerId); return; } arr = [e.clientX, e.clientY]; ini = e.isPrimary ? arr : null; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointercancel',()=>{arr=null;if(pega){pega=false;this.onSolta?.()}});
+    canvas.addEventListener('pointerup', (e) => {
+      if (pega) { pega = false; this.onSolta?.(); return; }
+      arr = null;
+      if (ini && this.onClique && Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) < 6) this.onClique(...local(e));
+      ini = null;
+    });
     canvas.addEventListener('pointermove', (e) => {
+      if (pega) { if (e.isPrimary) this.onArrasta?.(...local(e)); return; }
       if (!arr) return;
       this.az -= (e.clientX - arr[0]) * 0.008; this.el = Math.max(-1.4, Math.min(1.4, this.el + (e.clientY - arr[1]) * 0.008));
       arr = [e.clientX, e.clientY]; this.desenha(); this.onOrbit?.(this.az, this.el);
@@ -72,6 +95,25 @@ export class Vista3D {
     const ib = gl.createBuffer(); this.buffers.push(ib); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
     this.n = m.idx.length;
     this.desenha();
+  }
+
+  // Voxel labels, element order (x*ny + y)*nz + z: 0 empty, 1 solid, 2.. marked with tintas[label - 1].
+  rotulos(dims, dados, tintas) {
+    const gl = this.gl;
+    this.tex ??= gl.createTexture(); this.tintas = new Float32Array([0, 0, 0, ...tintas.flat()]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_3D, this.tex); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage3D(gl.TEXTURE_3D, 0, gl.R8UI, dims[2], dims[1], dims[0], 0, gl.RED_INTEGER, gl.UNSIGNED_BYTE, dados);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_3D, k, gl.NEAREST);
+    this.desenha();
+  }
+
+  // Ray through a point of the canvas (CSS pixels), in mesh coordinates.
+  raio(px, py) {
+    const e = [this.dist * Math.cos(this.el) * Math.sin(this.az), this.dist * Math.sin(this.el), this.dist * Math.cos(this.el) * Math.cos(this.az)];
+    const z = norm(e), x = norm(cross([0, 1, 0], z)), y = cross(z, x), w = this.cv.clientWidth, h = this.cv.clientHeight, t = Math.tan(0.31);
+    const a = (2 * px / w - 1) * t * w / h, b = (1 - 2 * py / h) * t, [lo, hi] = this.quadro;
+    const R = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2;
+    return { o: e.map((q, i) => (lo[i] + hi[i]) / 2 + R * q), d: norm([0, 1, 2].map((i) => a * x[i] + b * y[i] - z[i])) };
   }
 
   angulos(az, el, dist) { this.az = az; this.el = el; if (dist) this.dist = dist; this.desenha(); }
@@ -101,6 +143,8 @@ export class Vista3D {
     gl.uniformMatrix4fv(this.u.uMVP, false, mat4mul(P, mat4mul(V, M)));
     gl.uniformMatrix4fv(this.u.uM, false, M);
     gl.uniform3fv(this.u.uCor, this.cor); gl.uniform3fv(this.u.uOlho, e);
+    gl.uniform1i(this.u.uTem, this.tex ? 1 : 0); gl.uniform1i(this.u.uRot, 0);
+    if (this.tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_3D, this.tex); gl.uniform3fv(this.u.uTintas, this.tintas); }
     gl.bindVertexArray(this.vao);
     gl.drawElements(gl.TRIANGLES, this.n, gl.UNSIGNED_INT, 0);
   }

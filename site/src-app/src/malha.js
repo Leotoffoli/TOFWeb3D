@@ -5,7 +5,7 @@
 // [1 2 1]/4 kernel (`blur` passes) and contoured at `iso`. One vertex per dual cell crossed by
 // the surface, placed at the mean of the edge crossings; one quad per crossed primal edge.
 
-export function surfaceNets(dims, occ, { iso = 0.5, blur = 1 } = {}) {
+export function surfaceNets(dims, occ, { iso = 0.5, blur = 1, keep = false } = {}) {
   const [nx, ny, nz] = dims;
   const X = nx + 2, Y = ny + 2, Z = nz + 2;           // padded sample grid
   let f = new Float32Array(X * Y * Z);
@@ -23,6 +23,11 @@ export function surfaceNets(dims, occ, { iso = 0.5, blur = 1 } = {}) {
       }
       f = g;
     }
+  }
+  // keep: the blur may not flip any voxel, so thin members stay and gaps stay open
+  if (keep) for (let x = 0; x < X; x++) for (let y = 0; y < Y; y++) for (let z = 0; z < Z; z++) {
+    const inside = x > 0 && y > 0 && z > 0 && x <= nx && y <= ny && z <= nz && occ[((x - 1) * ny + y - 1) * nz + z - 1], p = at(x, y, z);
+    f[p] = inside ? Math.max(f[p], iso + 0.1) : Math.min(f[p], iso - 0.1);
   }
   // dual cells: (i, j, k) has corners (i..i+1, j..j+1, k..k+1) of the padded grid
   const cX = X - 1, cY = Y - 1, cZ = Z - 1;

@@ -11,6 +11,7 @@
 <button data-part="biela" aria-pressed="false"><svg viewBox="0 0 48 26" aria-hidden="true"><path fill-rule="evenodd" d="M17 6Q29 10 36 7A7 7 0 1 1 36 19Q29 16 17 20A10 10 0 1 1 17 6ZM5 13a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0M36.5 13a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg><span data-i18n="tab_biela">Conrod</span></button>
 <button data-part="suporte" aria-pressed="false"><svg viewBox="0 0 48 26" aria-hidden="true"><path fill-rule="evenodd" d="M4 1H14V4L37 11H45V16H37L14 23V25H4ZM7 4H11V8H7ZM7 18H11V22H7ZM15 9V18L30 13Z"/></svg><span data-i18n="tab_suporte">Bracket</span></button>
 <button data-part="dtu" aria-pressed="false"><svg viewBox="0 0 48 26" aria-hidden="true"><path d="M4 3H18V15H44V23H4Z"/></svg><span>DTU</span></button>
+<a class="tab" href="./peca.html"><svg viewBox="0 0 48 26" aria-hidden="true"><path d="M22 18V8L18 12L15.5 9.500L24 1L32.5 9.500L30 12L26 8V18ZM8 16H12V21H36V16H40V25H8Z"/></svg><span data-i18n="tab_sua">Your part</span></a>
 </nav>
 <nav id="dtu-parts" class="subnav" hidden aria-label="DTU TopOpt 3D benchmarks">
 <button data-dtu="dtu-cantilever" aria-pressed="true" data-i18n="dtu_cant">Cantilever</button>
@@ -40,6 +41,7 @@
 <div class="label" id="supdir">Supports (1–3)</div>
 <div class="group" id="supports"><button data-sup="left" aria-pressed="true">Left</button><button data-sup="center" aria-pressed="false">Center</button><button data-sup="right" aria-pressed="true">Right</button></div>
 <p class="note" id="supnote">Pick 1, 2, or 3 supports freely.</p>
+<button id="free" type="button">Choose the points on the part</button>
 <div class="label" id="stepslbl">Optimization steps</div>
 <div class="group" id="steps"><button data-n="15">15</button><button data-n="30" aria-pressed="true">30</button><button data-n="60">60</button><button data-n="120">120</button><button data-n="240">240</button></div>
 </fieldset>

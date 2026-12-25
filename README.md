@@ -27,6 +27,17 @@ By default the page asks for the low-power (integrated) GPU; add `?gpu=high` to 
 
 The optimizer needs about 365 bytes of GPU memory per voxel of the padded bounding box of the part. A box of 10⁶ voxels needs about 0.35 GB.
 
+### Your own part (STL)
+
+`site/src-app/peca.html` optimizes a part from an STL file. The page converts the file to voxels on the device (48 to 128 along the longest side); the user marks supports, loads and preserved regions on the surface, runs the optimizer and downloads the design as STL, in the position and unit of the original file, or as TopVoxel. Marks can be dragged over the surface, and the ready-made parts open in the same page (`peca.html?base=ponte`, for example) with free positions. A voxel is solid when its center lies inside the surface. Supports are fixed in all directions, all loads form one load case, and stress is not computed. The optimizer in `src/` is unchanged.
+
+```bash
+cd site && npm install && npm run build && npm test
+python3 -m http.server 8000 --directory dist
+```
+
+and open `http://localhost:8000/peca.html`.
+
 ## Run it outside the browser
 
 The same JavaScript and WGSL code runs in Node.js through Dawn, the WebGPU implementation of Chrome:

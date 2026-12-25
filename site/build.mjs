@@ -10,7 +10,7 @@ import { dtuCantilever, dtuMbb, dtuLbeam } from './src-app/dtu.mjs';
 fs.mkdirSync('dist', { recursive: true });
 
 await esbuild.build({
-  entryPoints: ['src-app/app.js'],
+  entryPoints: { bundle: 'src-app/app.js', peca: 'src-app/peca.js' },
   bundle: true,
   minify: true,
   sourcemap: false,
@@ -20,11 +20,13 @@ await esbuild.build({
   banner: {
     js: '/*! TOFWeb3D | Copyright (c) 2026 Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro. All rights reserved. Unauthorized copying, reverse engineering, or redistribution prohibited. */',
   },
-  outfile: 'dist/bundle.js',
+  outdir: 'dist',
 });
 
 for (const f of [
   'index.html',
+  'peca.html',
+  'exemplo-balancim.stl',
   'style.css',
   'theme.js',
   'LICENSE.txt',

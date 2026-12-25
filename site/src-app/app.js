@@ -13,7 +13,7 @@ const I18N={
   en:{
     locale:'en-US',
     pageTitle:'TOFWeb3D · 3D Topology Optimization',
-    tab_ponte:'Bridge',tab_biela:'Conrod',tab_suporte:'Bracket',
+    tab_ponte:'Bridge',tab_biela:'Conrod',tab_suporte:'Bracket',tab_sua:'Your part',free:'Choose the points on the part',
     dtu_cant:'Cantilever',dtu_mbb:'MBB beam',dtu_lbeam:'L-beam',
     recenter:'Recenter',front:'Front',original:'Original',compare:'Compare',optimized:'Optimized',
     load:'Load',support1:'Support',supports:'Supports',
@@ -89,7 +89,7 @@ const I18N={
   pt:{
     locale:'pt-BR',
     pageTitle:'TOFWeb3D · Otimização 3D',
-    tab_ponte:'Ponte',tab_biela:'Biela',tab_suporte:'Suporte',
+    tab_ponte:'Ponte',tab_biela:'Biela',tab_suporte:'Suporte',tab_sua:'Sua peça',free:'Escolher os pontos na peça',
     dtu_cant:'Cantilever',dtu_mbb:'Viga MBB',dtu_lbeam:'Viga em L',
     recenter:'Recentrar',front:'Frente',original:'Original',compare:'Comparar',optimized:'Otimizada',
     load:'Carga',support1:'Apoio',supports:'Apoios',
@@ -237,7 +237,7 @@ function applyLang(){
   set('loadlbl',t.load);set('vollbl',t.vol);set('stepslbl',t.steps);
   set('remlbl',t.rem);set('timelbl',t.time);set('cntlbl',t.cnt);
   set('cmplbl',t.cmp);set('dxlbl',t.dx);
-  set('demo',t.demo);set('save',t.save);
+  set('demo',t.demo);set('free',t.free);set('save',t.save);
   set('aboutsum',t.aboutSum);set('about1',t.about1);set('about2',t.about2);
   set('about3',t.about3);set('about4',t.about4);set('liclink',t.lic);
   set('logoutbtn',t.logout);set('copynote',t.copy);
@@ -585,6 +585,7 @@ $('save').onclick=()=>{
   a.download='TOFWeb3D-'+part+'-'+$('volume').value+'pct-'+current().tag+centers.join('+')+supTag+'-'+steps+(demo?'-example':'')+'.TopVoxel';
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
+$('free').onclick=()=>{location.href='./peca.html?base='+part+(part==='ponte'&&sups.includes('center')?'&pilar=1':'')};
 $('share').onclick=async()=>{
   const url=partURL();
   try{
