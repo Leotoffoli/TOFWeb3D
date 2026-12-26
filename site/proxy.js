@@ -116,8 +116,8 @@ function safeNext(raw) {
 }
 
 const LOGIN = {
-  en: { lang: 'en', title: 'Restricted Access', text: 'Enter the access password to open the application.', label: 'Access password', hint: 'Enter password', button: 'Sign in', wrong: 'Incorrect password. Please try again.', wait: (m) => `Too many attempts. Try again in ${m} minute(s).`, note: 'Restricted scientific preview · © 2026 Pedrini, Andrade &amp; Ferro · All rights reserved' },
-  pt: { lang: 'pt-BR', title: 'Acesso restrito', text: 'Digite a senha de acesso para abrir o aplicativo.', label: 'Senha de acesso', hint: 'Digite a senha', button: 'Entrar', wrong: 'Senha incorreta. Tente de novo.', wait: (m) => `Muitas tentativas. Tente de novo em ${m} minuto(s).`, note: 'Prévia científica restrita · © 2026 Pedrini, Andrade &amp; Ferro · Todos os direitos reservados' },
+  en: { lang: 'en', title: 'Restricted Access', text: 'Enter the access password to open the application.', label: 'Access password', hint: 'Enter password', button: 'Sign in', wrong: 'Incorrect password. Please try again.', wait: (m) => `Too many attempts. Try again in ${m} minute(s).`, note: 'Restricted scientific preview · © 2026 Pedrini, Andrade &amp; Ferro' },
+  pt: { lang: 'pt-BR', title: 'Acesso restrito', text: 'Digite a senha de acesso para abrir o aplicativo.', label: 'Senha de acesso', hint: 'Digite a senha', button: 'Entrar', wrong: 'Senha incorreta. Tente de novo.', wait: (m) => `Muitas tentativas. Tente de novo em ${m} minuto(s).`, note: 'Prévia científica restrita · © 2026 Pedrini, Andrade &amp; Ferro' },
 };
 const textsFor = (request) => LOGIN[/^pt/i.test(request.headers.get('accept-language') || '') ? 'pt' : 'en'];
 

@@ -20,7 +20,7 @@ await esbuild.build({
   format: 'esm',
   legalComments: 'none',
   banner: {
-    js: '/*! TOFWeb3D | Copyright (c) 2026 Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro. All rights reserved. Unauthorized copying, reverse engineering, or redistribution prohibited. */',
+    js: '/*! TOFWeb3D | Copyright (c) 2026 Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro. MIT License, see LICENSE.txt */',
   },
   outdir: 'dist',
 });

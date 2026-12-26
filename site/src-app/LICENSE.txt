@@ -1,63 +1,38 @@
-TOFWeb3D — Copyright, Proprietary License & Restricted Use Notice
-Copyright (c) 2026 Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro.
-All rights reserved.
+TOFWeb3D
 
-ENGLISH
--------
-1. Ownership & Scope
-   TOFWeb3D, including its source code, WebGPU/WGSL compute shaders, multigrid
-   preconditioner, SIMP optimization routines, 3D visualization pipeline, and
-   precomputed datasets, is proprietary software owned exclusively by the authors.
-   This web application is provided strictly as a password-protected technical
-   demonstration for scientific peer evaluation and academic presentation.
+MIT License
 
-2. Prohibited Actions
-   Without prior written permission from the authors, you may NOT:
-   - copy, reproduce, mirror, host, or redistribute any part of this application;
-   - modify, adapt, translate, or create derivative works from its code or shaders;
-   - reverse engineer, decompile, disassemble, scrape, or harvest its code,
-     shaders, or precomputed data;
-   - use the software, its algorithms, or its outputs for commercial purposes
-     or unauthorized academic publication.
+Copyright (c) 2026 Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro
 
-3. Scientific Benchmarks Attribution
-   The classic examples (Cantilever, MBB beam, and L-beam) are
-   standard structural topology optimization benchmark formulations from the
-   literature (Bendsøe & Sigmund),
-   implemented independently here for scientific comparison.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-4. Disclaimer
-   Provided "as is" for didactic and scientific demonstration only, without any
-   structural safety verification or warranty of any kind.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 --------------------------------------------------------------------------------
 
-PORTUGUÊS
----------
-1. Titularidade e Escopo
-   O TOFWeb3D — incluindo código-fonte, shaders de computação WebGPU/WGSL,
-   pré-condicionador multigrid, rotinas SIMP, visualização 3D e conjuntos de
-   dados pré-calculados — é software proprietário de titularidade exclusiva dos
-   autores. Este aplicativo web é disponibilizado exclusivamente como
-   demonstração técnica restrita por senha para avaliação científica e
-   apresentação acadêmica.
+Notes
+- The cantilever, MBB beam and L-beam are standard benchmark problems of the
+  topology optimization literature, implemented here independently.
+- The results are for teaching and research. They are not a verification of
+  structural safety, and stress is not computed.
 
-2. Usos Proibidos
-   Sem autorização prévia por escrito dos autores, é estritamente proibido:
-   - copiar, reproduzir, espelhar, hospedar ou redistribuir qualquer parte deste
-     aplicativo;
-   - modificar, adaptar, traduzir ou criar obras derivadas do código ou shaders;
-   - realizar engenharia reversa, descompilação, raspagem (scraping) ou extração
-     automatizada do código, shaders ou dados pré-calculados;
-   - utilizar o software, seus algoritmos ou resultados para fins comerciais ou
-     publicação acadêmica não autorizada.
-
-3. Atribuição dos Benchmarks Científicos
-   Os exemplos clássicos (Cantilever, Viga MBB e Viga em L) são
-   formulações clássicas de benchmark da literatura de otimização topológica
-   estrutural (Bendsøe & Sigmund), implementadas de forma
-   independente para fins de comparação científica.
-
-4. Isenção de Responsabilidade
-   Fornecido "como está", apenas para demonstração didática e científica, sem
-   verificação de segurança estrutural ou garantia de qualquer natureza.
+Observações
+- A licença do programa é a MIT, no texto original em inglês acima.
+- As vigas em balanço, MBB e em L são problemas clássicos da literatura de
+  otimização topológica, implementados aqui de forma independente.
+- Os resultados servem para ensino e pesquisa. Não verificam a segurança
+  estrutural, e as tensões não são calculadas.

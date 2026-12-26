@@ -11,7 +11,7 @@ const T={
     artT:'The article',art1:'The method, the tests and their limits are described in a scientific article.',art2:'There, the results are compared with TOP3D_XL, a published topology optimization code. The complete comparison is in the article.',soon:'The arXiv link will be placed here',
     labT:'Who makes it',lab1:'TOFWeb3D is a project of the Computational Simulation Laboratory (LabSC) of the Instituto Federal do Espírito Santo (Ifes), Campus Aracruz, Brazil, by Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade and Rafael M. Ferro.',lab2:'The work was developed within the PROPEMM graduate program, Ifes Campus Vitória.',labLink:'Visit the laboratory',
     limT:'What it does not do',lim:'It does not calculate stress, fatigue, buckling or safety. Check the part with your own analysis before using it.',
-    copy:'© 2026 Pedrini, Andrade & Ferro. All rights reserved.',lic:'Rights and use',logout:'Sign out'
+    copy:'© 2026 Pedrini, Andrade & Ferro',lic:'Licence (MIT)',logout:'Sign out'
   },
   pt:{
     locale:'pt-BR',title:'TOFWeb3D · Descubra onde a sua peça precisa de material',lang:'EN',langT:'Switch to English',theme:'Claro ou escuro',
@@ -22,7 +22,7 @@ const T={
     artT:'O artigo',art1:'O método, os testes e os seus limites estão descritos em um artigo científico.',art2:'Nele, os resultados são comparados com o TOP3D_XL, um código publicado de otimização topológica. A comparação completa está no artigo.',soon:'O link do arXiv entrará aqui',
     labT:'Quem faz',lab1:'O TOFWeb3D é um projeto do Laboratório de Simulação Computacional (LabSC), do Ifes Campus Aracruz, feito por Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade e Rafael M. Ferro.',lab2:'O trabalho foi desenvolvido no programa de pós-graduação PROPEMM, do Ifes Campus Vitória.',labLink:'Conhecer o laboratório',
     limT:'O que ele não faz',lim:'Ele não calcula tensão, fadiga, flambagem nem segurança. Verifique a peça com a sua própria análise antes de usar.',
-    copy:'© 2026 Pedrini, Andrade & Ferro. Todos os direitos reservados.',lic:'Direitos e uso',logout:'Sair'
+    copy:'© 2026 Pedrini, Andrade & Ferro',lic:'Licença (MIT)',logout:'Sair'
   }
 };
 const $=id=>document.getElementById(id);let lang=idioma();

@@ -37,7 +37,7 @@ export const TEXTOS={
       keep:v=>'The preserved regions already use most of the material. Keep at least '+v+'%.'},
     aboutT:'How it works',about:['1. The part is divided into small cubes on this device. Walls thinner than one cube can disappear.','2. You show where it is held and where the force pushes. With several forces, choose whether they act together or one at a time.','3. The calculation removes the material that helps least and keeps the part as stiff as possible with the amount you chose (SIMP method, one linear elastic material).'],
     limitsT:'What it does not do',limits:'It does not calculate stress, fatigue, buckling or safety. Check the part with your own analysis before using it. The surface is lightly smoothed and holes follow the size of the cubes: rebuild precise fits in your CAD.',
-    tvNote:'The TopVoxel file lists all the forces together.',lic:'Rights and use',logout:'Sign out',copy:'© 2026 Pedrini, Andrade & Ferro. All rights reserved.'
+    tvNote:'The TopVoxel file lists all the forces together.',lic:'Licence (MIT)',logout:'Sign out',copy:'© 2026 Pedrini, Andrade & Ferro'
   },
   pt:{
     locale:'pt-BR',lang:'EN',langTitle:'Switch to English',theme:'Claro ou escuro',help:'Ajuda',home:'Página inicial',close:'Fechar',
@@ -76,7 +76,7 @@ export const TEXTOS={
       keep:v=>'As regiões preservadas já usam quase todo o material. Mantenha pelo menos '+v+'%.'},
     aboutT:'Como funciona',about:['1. A peça é dividida em cubinhos neste aparelho. Paredes mais finas que um cubinho podem sumir.','2. Você mostra onde ela fica presa e onde a força empurra. Com várias forças, escolha se elas atuam juntas ou uma de cada vez.','3. O cálculo retira o material que menos ajuda e deixa a peça o mais rígida possível com a quantidade que você escolheu (método SIMP, um material elástico linear).'],
     limitsT:'O que ele não faz',limits:'Ele não calcula tensão, fadiga, flambagem nem segurança. Verifique a peça com a sua própria análise antes de usar. A superfície é levemente suavizada e os furos seguem o tamanho dos cubinhos: refaça os ajustes precisos no seu CAD.',
-    tvNote:'O arquivo TopVoxel lista todas as forças juntas.',lic:'Direitos e uso',logout:'Sair',copy:'© 2026 Pedrini, Andrade & Ferro. Todos os direitos reservados.'
+    tvNote:'O arquivo TopVoxel lista todas as forças juntas.',lic:'Licença (MIT)',logout:'Sair',copy:'© 2026 Pedrini, Andrade & Ferro'
   }
 };
 // Language: the one chosen before, otherwise that of the browser.
