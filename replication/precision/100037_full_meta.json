@@ -1,0 +1,56 @@
+{
+ "file": "parts/thingi_100037.TopVoxel",
+ "mode": "full",
+ "shape": [
+  112,
+  96,
+  144
+ ],
+ "nel": 1548288,
+ "ndof": 4768035,
+ "emin": 0.0001,
+ "penal": 3,
+ "tol": 0.001,
+ "maxit": 300,
+ "steps": {
+  "1": {
+   "c_logged": 858.2789306640625,
+   "cg": 102,
+   "relres_logged": 0.0008556269064467048,
+   "cold_diff": {
+    "cg": 102,
+    "relres_logged": 0.0008556269064467048
+   },
+   "cold_direct": {
+    "cg": 110,
+    "relres_logged": 0.0009874242917881574
+   }
+  },
+  "30": {
+   "c_logged": 61.132713317871094,
+   "cg": 14,
+   "relres_logged": 0.0008678464718361756,
+   "cold_diff": {
+    "cg": 60,
+    "relres_logged": 0.0007986878013981244
+   },
+   "cold_direct": {
+    "cg": 60,
+    "relres_logged": 0.0009401611653424957
+   }
+  },
+  "60": {
+   "c_logged": 61.09850311279297,
+   "cg": 8,
+   "relres_logged": 0.0008702155043236374,
+   "cold_diff": {
+    "cg": 60,
+    "relres_logged": 0.0007808254311342346
+   },
+   "cold_direct": {
+    "cg": 60,
+    "relres_logged": 0.0009202239771781664
+   }
+  }
+ }
+}

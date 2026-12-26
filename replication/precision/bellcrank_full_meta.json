@@ -1,0 +1,56 @@
+{
+ "file": "out/pecas_extra/bellcrank.TopVoxel",
+ "mode": "full",
+ "shape": [
+  128,
+  96,
+  32
+ ],
+ "nel": 393216,
+ "ndof": 1238787,
+ "emin": 0.0001,
+ "penal": 3,
+ "tol": 0.001,
+ "maxit": 300,
+ "steps": {
+  "1": {
+   "c_logged": 2.7741310596466064,
+   "cg": 24,
+   "relres_logged": 0.0004630271186146781,
+   "cold_diff": {
+    "cg": 24,
+    "relres_logged": 0.0004630271186146781
+   },
+   "cold_direct": {
+    "cg": 24,
+    "relres_logged": 0.00046303433325944833
+   }
+  },
+  "30": {
+   "c_logged": 0.3917022943496704,
+   "cg": 12,
+   "relres_logged": 0.0007688805790128923,
+   "cold_diff": {
+    "cg": 26,
+    "relres_logged": 0.0008337262495706555
+   },
+   "cold_direct": {
+    "cg": 26,
+    "relres_logged": 0.0008377350453582081
+   }
+  },
+  "60": {
+   "c_logged": 0.3872600197792053,
+   "cg": 10,
+   "relres_logged": 0.0005083085648762348,
+   "cold_diff": {
+    "cg": 26,
+    "relres_logged": 0.0008492084619767663
+   },
+   "cold_direct": {
+    "cg": 26,
+    "relres_logged": 0.0008564852271212625
+   }
+  }
+ }
+}

@@ -1,65 +1,70 @@
 # TOFWeb3D
 
-Three-dimensional topology optimization of real parts in the web browser, on the graphics processor of an everyday computer, tablet or phone. Nothing is installed and nothing is sent to a server.
+Three-dimensional topology optimization of real parts in the web browser, on the graphics processor of an everyday computer. Nothing is installed and nothing is sent to a server.
 
 The code solves the minimum-compliance problem with the SIMP model on a voxel grid:
 
-- eight-node hexahedra, matrix-free operator in difference form, single precision (WGSL compute shaders);
+- eight-node hexahedra, matrix-free operator in difference form, single precision (WGSL compute shaders), computed only on the active nodes and voxels of the part;
 - conjugate gradient preconditioned by one geometric multigrid V-cycle with Galerkin coarse operators and ℓ1-Jacobi smoothing, all on the GPU;
 - density filter (radius √3 voxels), penalization 3, E_min = 10⁻⁴, optimality criteria with move limit 0.2;
 - the binary design keeps the voxels of largest physical density at the prescribed volume fraction.
 
-## Run it
+There are two schedules:
 
-Open the page in a browser with WebGPU (recent Chrome or Edge on Windows, macOS, Linux and Android; Safari 26 or later on macOS and iOS). Choose an example part or open your own `.TopVoxel` file, press **Run**, rotate the design and download it.
+| Schedule | Design steps | Tolerance of the linear solves |
+|---|---|---|
+| single grid (`full`) | 60 on the target grid | 10⁻³ |
+| two grids (`site`), the default of the application | 40 on voxels twice as large, then 30 on the target grid; above one million active voxels, 40 more come first on voxels four times as large | 3×10⁻², and 10⁻³ in the last five steps |
 
-To serve the page from your own computer:
+## The application
 
-```bash
-python3 -m http.server 8000
-```
-
-and open `http://localhost:8000/`. WebGPU needs a secure context: `localhost` qualifies; another computer on the network needs HTTPS.
-
-By default the page asks for the low-power (integrated) GPU; add `?gpu=high` to the address to ask for the discrete one.
-
-### Memory
-
-The optimizer needs about 365 bytes of GPU memory per voxel of the padded bounding box of the part. A box of 10⁶ voxels needs about 0.35 GB.
-
-### Your own part (STL)
-
-`site/src-app/peca.html` optimizes a part from an STL file. The page converts the file to voxels on the device (48 to 128 along the longest side); the user marks supports, loads and preserved regions on the surface, runs the optimizer and downloads the design as STL, in the position and unit of the original file, or as TopVoxel. Marks can be dragged over the surface, and the ready-made parts open in the same page (`peca.html?base=ponte`, for example) with free positions. A voxel is solid when its center lies inside the surface. Supports are fixed in all directions, all loads form one load case, and stress is not computed. The optimizer in `src/` is unchanged.
+`site/` holds the application. It leads the user through three steps: choose a part (an STL file or a ready-made example), mark supports and loads on its surface, and inspect the result. The STL file is converted to voxels on the device, with 48, 64, 96 or 128 voxels along the longest side; a voxel is solid when its centre lies inside the surface. The design is saved as STL, in the position and unit of the original file, or as TopVoxel. Stress is not computed.
 
 ```bash
 cd site && npm install && npm run build && npm test
 python3 -m http.server 8000 --directory dist
 ```
 
-and open `http://localhost:8000/peca.html`.
+and open `http://localhost:8000/`. The browser needs WebGPU (recent Chrome or Edge, or Safari 26), and WebGPU needs a secure context: `localhost` qualifies; another computer on the network needs HTTPS. `site/proxy.js` is the password gate of the hosted copy; the local copy does not use it.
+
+### Memory
+
+The buffers of the 35 grids measured for the article took 324 to 353 bytes of GPU memory per voxel of the padded bounding box with one grid, and 376 to 417 bytes with two. A box of 10⁶ voxels therefore needs 0.32 to 0.42 GB.
 
 ## Run it outside the browser
 
 The same JavaScript and WGSL code runs in Node.js through Dawn, the WebGPU implementation of Chrome:
 
 ```bash
-npm install
-node test/run_simp.mjs parts/thingi_100035.TopVoxel 60 out/thingi_100035
+npm ci
+node test/series.mjs site 1 out/series parts/thingi_100035.TopVoxel
+node replication/scripts/converte.mjs out/series out/designs 1
 ```
 
-The last argument is optional and writes the binary design (`.TopVoxel`), the physical densities (`_xphys.bin`) and the history (`_hist.json`). Environment variables: `EMIN` (default `1e-4`), `TOL` (CG tolerance, `1e-3`), `DIRETA=1` (direct-form operator instead of the difference form), `MG=redisc` (rediscretized coarse operators instead of Galerkin). `node test/memoria.mjs <part>` reports the GPU memory without running.
+The arguments of `test/series.mjs` are the schedule (`full`, `site`, or `full` with one change: `direct`, `emin1e-3`, `emin1e-5`, `emin1e-6`), the number of the run, the output folder and the parts. Each run writes the physical densities (`.f32`) and a record with the time, the history of the design steps and the GPU memory (`.json`). `converte.mjs` turns the densities of one run number into binary designs, `out/designs/<part>/<schedule>.TopVoxel`.
 
 ## Reproduce the article
 
+The records behind the tables and figures are in `replication/`, described in `replication/README.md`.
+
 | Step | Command |
 |---|---|
-| 27 parts, 60 iterations (Node.js) | `test/lote.sh parts out/parts` |
-| Resolution ladder (6 parts × refinement 1, 2, 3) | `tools/make_ladder.sh`, then `test/lote.sh ladder out/ladder` |
-| Ablation (4 parts) | `test/ablacao.sh` |
-| Browser runs | `web/` (see below) |
+| 27 parts, Node.js | `node test/series.mjs full 1 out/series parts/*.TopVoxel`, and the same with `site` |
+| 27 parts, browser | `web/series.html` (see below) |
+| Refined grids (6 parts × refinement 1, 2, 3) | `tools/make_ladder.sh`, then `test/series.mjs` on the files of `ladder/` |
+| Factor study (4 parts) | `test/series.mjs` with `direct`, `emin1e-3`, `emin1e-5` and `emin1e-6` |
+| Precision study | `node replication/precision/dump_prec.mjs "$PWD" <part.TopVoxel> <out dir> <full or site>`, then `python3 replication/precision/analisa_prec.py <out dir>` |
+| Bell crank | `node replication/bellcrank/bellcrank.mjs site replication/bellcrank/two_design.TopVoxel replication/bellcrank/two_design.stl <out dir>` |
+| Binary designs | `replication/scripts/converte.mjs` |
 | Verification with TOP3D_XL | `verify/` (see below) |
 
-**Browser measurements.** `web/index.html` is the measurement page used in the study (interface in Portuguese); it runs a list of parts and posts each result to `web/servidor.mjs` (`node web/servidor.mjs`, HTTPS on port 8443 with a certificate in `web/cert/`, or `--local` for HTTP on 127.0.0.1). `web/compara.html` shows two designs of the same part side by side.
+**Browser measurements.** `web/series.html` runs the parts one after the other and sends each result to `web/servidor.mjs`; if the page is reloaded, it goes on where it stopped (interface in Portuguese). On the same computer:
+
+```bash
+node web/servidor.mjs 8765 --local --series=out/series_browser
+```
+
+and open `http://localhost:8765/web/series.html?plano=full,site;full,site;full,site`, the three rounds of the article. To measure another computer of the network, leave `--local` out: the server then uses HTTPS and needs a certificate in `web/cert/` (`key.pem`, `cert.pem`); `--only=<address>` makes it answer only that computer. `web/compara.html` shows two designs of the same part side by side.
 
 **Verification.** Every design is reanalysed in double precision by TOP3D_XL (J. Wang, N. Aage, J. Wu, O. Sigmund and R. Westermann, Struct. Multidiscip. Optim. 68:174, 2025), which is not included here; download it from its authors and set `TOP3D_XL_DIR`. TOP3D_XL ran unmodified in GNU Octave 8.4 with the shims in `verify/octave_compat/`.
 
@@ -68,19 +73,21 @@ The last argument is optional and writes the binary design (`.TopVoxel`), the ph
 3. `TOP3D_XL_DIR=... verify/julga_bc.sh <dir_bc>` runs TOP3D_XL with zero optimization steps on every design.
 4. `python verify/ratio.py <dir_bc> <arm> <reference_arm>` prints r = C(design) / C(reference).
 
-Python scripts need NumPy and SciPy.
+Python scripts need NumPy and SciPy; the precision study also needs pyamg.
 
 ## Files
 
 | Folder | Content |
 |---|---|
-| `index.html`, `app.js` | public page |
-| `src/` | optimizer: `simp.js` (loop, filter, optimality criteria), `solver.js` (operator, CG), `galerkin.js` (Galerkin multigrid), `mg.js` (rediscretized multigrid), `hex8.js` (element matrix), `topvoxel.js` (file format), `malha.js` (surface for display) |
-| `web/` | measurement page, local server, 3D viewer |
-| `test/` | Node.js scripts |
-| `tools/` | refinement of TopVoxel files, ladder |
+| `src/` | optimizer: `band.js` (operator, multigrid, filter and optimality criteria on the lists of active nodes and voxels), `estudio.js` (two-grid schedule), `multires.js` (transfer between grids), `hex8.js` (element matrix), `topvoxel.js` (file format), `malha.js` (surface for display); `simp.js`, `solver.js`, `galerkin.js` and `mg.js` are the first version of the optimizer, kept for comparison |
+| `site/` | application, its tests and the password gate of the hosted copy |
+| `test/` | Node.js scripts: `series.mjs` (timed runs), `igual.mjs` (the current optimizer against the first version, step by step), `estudio.mjs` (two-grid schedule on the ready-made parts); `run_simp.mjs`, `memoria.mjs`, `lote.sh` and `ablacao.sh` run the first version |
+| `web/` | measurement pages, local server, 3D viewer |
+| `tools/` | refinement of TopVoxel files |
 | `verify/` | verification with TOP3D_XL |
 | `parts/` | 27 example parts (own licences, see `parts/CREDITS.md`) |
+| `replication/` | records of the article |
+| `index.html`, `app.js` | first page of the project, with the first version of the optimizer |
 
 ## Licence and citation
 

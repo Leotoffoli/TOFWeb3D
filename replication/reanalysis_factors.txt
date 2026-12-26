@@ -1,0 +1,16 @@
+thingi_100035 direct 2.863581e+00
+thingi_100035 eminc 2.863804e+00
+thingi_100035 emine 2.863518e+00
+thingi_100035 eming 2.863511e+00
+thingi_138557 direct 5.544552e+00
+thingi_138557 eminc 5.545606e+00
+thingi_138557 emine 5.543209e+00
+thingi_138557 eming 5.543241e+00
+thingi_39245 direct 5.767594e+00
+thingi_39245 eminc 5.777876e+00
+thingi_39245 emine 5.764865e+00
+thingi_39245 eming 5.764097e+00
+thingi_43149 direct 3.580427e+01
+thingi_43149 eminc 3.580378e+01
+thingi_43149 emine 3.580287e+01
+thingi_43149 eming 3.580297e+01

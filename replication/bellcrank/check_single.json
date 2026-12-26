@@ -1,0 +1,44 @@
+{
+ "triangles": 980,
+ "closed": true,
+ "volumeFile": 274318.6654008924,
+ "voxel": 1.25,
+ "grid": [
+  128,
+  95,
+  20
+ ],
+ "padded": [
+  128,
+  96,
+  32
+ ],
+ "active": 139004,
+ "volumeVoxels": 271492.1875,
+ "preserved": 7011,
+ "supportNodes": 1680,
+ "loadNodes": [
+  1120,
+  1000
+ ],
+ "resultant": [
+  -0.5000000000000104,
+  -0.4999999999999938,
+  0
+ ],
+ "sameProblemAsBrowser": true,
+ "design": 55602,
+ "designCheck": {
+  "loaded": 2120,
+  "detached": 0,
+  "loose": 0,
+  "total": 55602
+ },
+ "stl": {
+  "triangles": 53236,
+  "closed": true,
+  "volume": 107431.85797713959,
+  "volumeOfVoxels": 108597.65625,
+  "voxelsThatDiffer": 0
+ }
+}

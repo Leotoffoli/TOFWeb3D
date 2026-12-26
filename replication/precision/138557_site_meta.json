@@ -1,0 +1,30 @@
+{
+ "file": "parts/thingi_138557.TopVoxel",
+ "mode": "site",
+ "shape": [
+  64,
+  64,
+  144
+ ],
+ "nel": 589824,
+ "ndof": 1837875,
+ "emin": 0.0001,
+ "penal": 3,
+ "tol": 0.001,
+ "maxit": 300,
+ "steps": {
+  "70": {
+   "c_logged": 5.66626501083374,
+   "cg": 6,
+   "relres_logged": 0.0009678118621649516,
+   "cold_diff": {
+    "cg": 56,
+    "relres_logged": 0.0009215280708259236
+   },
+   "cold_direct": {
+    "cg": 56,
+    "relres_logged": 0.0009668346634841914
+   }
+  }
+ }
+}

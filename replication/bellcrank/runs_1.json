@@ -1,0 +1,176 @@
+[
+ {
+  "mode": "two",
+  "run": 1,
+  "when": "2026-12-26T01:59:49.140Z",
+  "click_to_result_s": 3.06,
+  "volume": "40%",
+  "detail": "More options\nDetail of the part\nQuick\nNormal\nFine\nVery fine\n\n139,004 small cubes of 1.25, about 160 MB of graphics memory.\n\nCalculation effort\nNormal\nLong\nFull\n\n“Full” does the whole calculation at the final level of detail. It takes longer on large parts and can keep a little more stiffness where walls are thin.\n\nAlways keep some material at supports and forces",
+  "marks": "Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward",
+  "gpu": [
+   "apple",
+   "metal-3"
+  ],
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "lighter": "60%",
+  "stiff": "48%",
+  "numbers": "",
+  "checks": [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape can still improve a little with “Refine more”."
+  ],
+  "files": [
+   2549084,
+   503329
+  ],
+  "sameDesign": true,
+  "errors": []
+ },
+ {
+  "mode": "two",
+  "run": 2,
+  "when": "2026-12-26T02:00:04.133Z",
+  "click_to_result_s": 3.23,
+  "volume": "40%",
+  "detail": "More options\nDetail of the part\nQuick\nNormal\nFine\nVery fine\n\n139,004 small cubes of 1.25, about 160 MB of graphics memory.\n\nCalculation effort\nNormal\nLong\nFull\n\n“Full” does the whole calculation at the final level of detail. It takes longer on large parts and can keep a little more stiffness where walls are thin.\n\nAlways keep some material at supports and forces",
+  "marks": "Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward",
+  "gpu": [
+   "apple",
+   "metal-3"
+  ],
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "lighter": "60%",
+  "stiff": "48%",
+  "numbers": "",
+  "checks": [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape can still improve a little with “Refine more”."
+  ],
+  "files": [
+   2549084,
+   503329
+  ],
+  "sameDesign": true,
+  "errors": []
+ },
+ {
+  "mode": "two",
+  "run": 3,
+  "when": "2026-12-26T02:00:18.705Z",
+  "click_to_result_s": 2.81,
+  "volume": "40%",
+  "detail": "More options\nDetail of the part\nQuick\nNormal\nFine\nVery fine\n\n139,004 small cubes of 1.25, about 160 MB of graphics memory.\n\nCalculation effort\nNormal\nLong\nFull\n\n“Full” does the whole calculation at the final level of detail. It takes longer on large parts and can keep a little more stiffness where walls are thin.\n\nAlways keep some material at supports and forces",
+  "marks": "Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward",
+  "gpu": [
+   "apple",
+   "metal-3"
+  ],
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "lighter": "60%",
+  "stiff": "48%",
+  "numbers": "",
+  "checks": [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape can still improve a little with “Refine more”."
+  ],
+  "files": [
+   2549084,
+   503329
+  ],
+  "sameDesign": true,
+  "errors": []
+ },
+ {
+  "mode": "single",
+  "run": 1,
+  "when": "2026-12-26T02:00:35.696Z",
+  "click_to_result_s": 3.72,
+  "volume": "40%",
+  "detail": "More options\nDetail of the part\nQuick\nNormal\nFine\nVery fine\n\n139,004 small cubes of 1.25, about 160 MB of graphics memory.\n\nCalculation effort\nNormal\nLong\nFull\n\n“Full” does the whole calculation at the final level of detail. It takes longer on large parts and can keep a little more stiffness where walls are thin.\n\nAlways keep some material at supports and forces",
+  "marks": "Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward",
+  "gpu": [
+   "apple",
+   "metal-3"
+  ],
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "lighter": "60%",
+  "stiff": "47%",
+  "numbers": "",
+  "checks": [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape can still improve a little with “Refine more”."
+  ],
+  "files": [
+   2661884,
+   503770
+  ],
+  "sameDesign": true,
+  "errors": []
+ },
+ {
+  "mode": "single",
+  "run": 2,
+  "when": "2026-12-26T02:00:51.181Z",
+  "click_to_result_s": 3.73,
+  "volume": "40%",
+  "detail": "More options\nDetail of the part\nQuick\nNormal\nFine\nVery fine\n\n139,004 small cubes of 1.25, about 160 MB of graphics memory.\n\nCalculation effort\nNormal\nLong\nFull\n\n“Full” does the whole calculation at the final level of detail. It takes longer on large parts and can keep a little more stiffness where walls are thin.\n\nAlways keep some material at supports and forces",
+  "marks": "Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward",
+  "gpu": [
+   "apple",
+   "metal-3"
+  ],
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "lighter": "60%",
+  "stiff": "47%",
+  "numbers": "",
+  "checks": [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape can still improve a little with “Refine more”."
+  ],
+  "files": [
+   2661884,
+   503770
+  ],
+  "sameDesign": true,
+  "errors": []
+ },
+ {
+  "mode": "single",
+  "run": 3,
+  "when": "2026-12-26T02:01:06.646Z",
+  "click_to_result_s": 3.7,
+  "volume": "40%",
+  "detail": "More options\nDetail of the part\nQuick\nNormal\nFine\nVery fine\n\n139,004 small cubes of 1.25, about 160 MB of graphics memory.\n\nCalculation effort\nNormal\nLong\nFull\n\n“Full” does the whole calculation at the final level of detail. It takes longer on large parts and can keep a little more stiffness where walls are thin.\n\nAlways keep some material at supports and forces",
+  "marks": "Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward",
+  "gpu": [
+   "apple",
+   "metal-3"
+  ],
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "lighter": "60%",
+  "stiff": "47%",
+  "numbers": "",
+  "checks": [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape can still improve a little with “Refine more”."
+  ],
+  "files": [
+   2661884,
+   503770
+  ],
+  "sameDesign": true,
+  "errors": []
+ }
+]
