@@ -1,5 +1,5 @@
 {
-  "name": "topopt-webgpu",
+  "name": "tofweb3d",
   "version": "0.1.0",
   "description": "Three-dimensional topology optimization in the web browser with WebGPU",
   "scripts": {

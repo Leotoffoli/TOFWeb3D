@@ -1,4 +1,4 @@
-# topopt-webgpu
+# TOFWeb3D
 
 Three-dimensional topology optimization of real parts in the web browser, on the graphics processor of an everyday computer, tablet or phone. Nothing is installed and nothing is sent to a server.
 
