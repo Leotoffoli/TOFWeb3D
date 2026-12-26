@@ -3,7 +3,7 @@
 import {bridge} from './bridge.mjs';
 import {rod} from './rod.mjs';
 import {bracket,bolts} from './bracket.mjs';
-import {dtuCantilever,dtuMbb,dtuLbeam} from './dtu.mjs';
+import {cantilever,mbb,lbeam} from './classicos.mjs';
 import {parseTopVoxel,topVoxelProblem} from './src/topvoxel.js';
 import {surfaceNets} from './src/malha.js';
 import {writeStl} from './src/stl.js';
@@ -12,15 +12,17 @@ const up=[0,1,0],down=[0,-1,0],face=(type,o,d,dir)=>({type,how:'face',o,d,dir}),
 // the whole wall of a bore along z: a sphere through its two rims
 const bore=(type,x,y,r,dir)=>area(type,[x,y,8],up,Math.hypot(r,7.5),dir,[x,y,8],true);
 export const BASES={
-  ponte:{tab:'ponte',make:mid=>bridge(48,mid?['left','center','right']:['left','right']),
+  ponte:{vol:35,make:mid=>bridge(48,mid?['left','center','right']:['left','right']),
     marks:mid=>[face('sup',[4.5,-9,8],up),...(mid?[face('sup',[48,-9,8],up)]:[]),face('sup',[91.5,-9,8],up),area('load',[48,40,8],down,5,'-Z'),face('keep',[20,40,8],down)]},
-  biela:{tab:'biela',make:()=>rod(0),marks:()=>[bore('sup',16,16,9),bore('load',85,16,5.5,'+X')]},
-  suporte:{tab:'suporte',make:()=>bracket(24),
+  biela:{vol:40,make:()=>rod(0),marks:()=>[bore('sup',16,16,9),bore('load',85,16,5.5,'+X')]},
+  suporte:{vol:35,make:()=>bracket(24),
     marks:()=>[...bolts.map(([y,z])=>area('sup',[-9,y+(y>24?-4:4),z],[1,0,0],5.2,undefined,[0,y,z])),area('load',[59,60,24],down,3.5,'-Z')]},
-  'dtu-cantilever':{tab:'dtu',make:()=>dtuCantilever(0),marks:()=>[face('sup',[-9,16,16],[1,0,0]),area('load',[80,16,16],[-1,0,0],4,'-Z')]},
-  'dtu-mbb':{tab:'dtu',make:()=>dtuMbb(32),marks:()=>[area('sup',[4,-9,8],up,4),area('sup',[92,-9,8],up,4),area('load',[48,40,8],down,4,'-Z')]},
-  'dtu-lbeam':{tab:'dtu',make:()=>dtuLbeam(13),marks:()=>[face('sup',[13,80,8],down),area('load',[80,13,8],[-1,0,0],3.5,'-Z')]}
+  cantilever:{vol:20,make:()=>cantilever(0),marks:()=>[face('sup',[-9,16,16],[1,0,0]),area('load',[80,16,16],[-1,0,0],4,'-Z')]},
+  mbb:{vol:25,make:()=>mbb(32),marks:()=>[area('sup',[4,-9,8],up,4),area('sup',[92,-9,8],up,4),area('load',[48,40,8],down,4,'-Z')]},
+  lbeam:{vol:25,make:()=>lbeam(13),marks:()=>[face('sup',[13,80,8],down),area('load',[80,13,8],[-1,0,0],3.5,'-Z')]}
 };
+// order on the screen, and the files with a design computed beforehand
+export const ORDER=['cantilever','mbb','lbeam','ponte','biela','suporte'],READY={cantilever:'cantilever',mbb:'mbb',lbeam:'lbeam',ponte:'exemplo',biela:'biela',suporte:'suporte'};
 // STL bytes and bounding box of a ready-made part, one unit per voxel, Z up.
 export function baseStl(key,mid=false){
   const tv=parseTopVoxel(BASES[key].make(mid)),p=topVoxelProblem(tv),{x0,y0,z0}=p.crop;

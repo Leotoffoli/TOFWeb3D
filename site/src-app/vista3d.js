@@ -10,7 +10,7 @@ void main() { vO = aPos; vK = aNrm; vN = mat3(uM) * aNrm; vP = (uM * vec4(aPos, 
 const FS = `#version 300 es
 precision highp float; precision highp usampler3D;
 in vec3 vN; in vec3 vP; in vec3 vO; in vec3 vK;
-uniform usampler3D uRot; uniform int uTem; uniform vec3 uTintas[4];
+uniform usampler3D uRot; uniform int uTem; uniform vec3 uTintas[5];
 // label of the solid voxel just below the surface point (0 = none)
 uint rotulo(vec3 n) {
   ivec3 d = textureSize(uRot, 0).zyx;
@@ -50,34 +50,42 @@ const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a
 const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
 export class Vista3D {
-  constructor(canvas, { fundo = [0.95, 0.96, 0.975] } = {}) {
+  constructor(canvas) {
     this.cv = canvas;
     const gl = canvas.getContext('webgl2', { antialias: true, preserveDrawingBuffer: true });
     if (!gl) throw new Error('WebGL2 not available');
-    this.gl = gl; this.fundo = fundo;
+    this.gl = gl;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
     this.p = p; this.u = Object.fromEntries(['uMVP', 'uM', 'uCor', 'uOlho', 'uRot', 'uTem', 'uTintas'].map((n) => [n, gl.getUniformLocation(p, n)]));
-    this.az = -0.65; this.el = 0.42; this.dist = 2.9; this.n = 0; this.cor = [0.17, 0.42, 0.72];
-    let arr = null;
-    let ini = null;
+    this.az = -0.65; this.el = 0.42; this.dist = 2.9; this.shift = [0, 0]; this.n = 0; this.cor = [0.17, 0.42, 0.72];
+    let last = null, start = null, held = false, pinch = 0; const fingers = new Map();
     const local = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-    let pega = false;
-    canvas.addEventListener('pointerdown', (e) => { if (e.isPrimary && this.onPega?.(...local(e))) { pega = true; canvas.setPointerCapture(e.pointerId); return; } arr = [e.clientX, e.clientY]; ini = e.isPrimary ? arr : null; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointercancel',()=>{arr=null;if(pega){pega=false;this.onSolta?.()}});
-    canvas.addEventListener('pointerup', (e) => {
-      if (pega) { pega = false; this.onSolta?.(); return; }
-      arr = null;
-      if (ini && this.onClique && Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) < 6) this.onClique(...local(e));
-      ini = null;
+    const spread = () => { const [p, q] = [...fingers.values()]; return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+    const zoom = (k) => { this.dist = Math.max(1.2, Math.min(8, this.dist * k)); this.desenha(); this.onOrbit?.(this.az, this.el, this.dist); };
+    canvas.addEventListener('pointerdown', (e) => {
+      canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.clientX, e.clientY]);
+      if (fingers.size === 2) { if (held) { held = false; this.onSolta?.(); } last = start = null; pinch = spread(); return; }
+      if (fingers.size > 2) return;
+      if (e.isPrimary && this.onPega?.(...local(e))) { held = true; return; }
+      last = start = [e.clientX, e.clientY];
     });
+    const up = (e, tap) => {
+      fingers.delete(e.pointerId); pinch = 0;
+      if (held) { held = false; this.onSolta?.(); return; }
+      if (tap && start && this.onClique && Math.hypot(e.clientX - start[0], e.clientY - start[1]) < 6) this.onClique(...local(e));
+      last = start = null;
+    };
+    canvas.addEventListener('pointerup', (e) => up(e, true)); canvas.addEventListener('pointercancel', (e) => up(e, false));
     canvas.addEventListener('pointermove', (e) => {
-      if (pega) { if (e.isPrimary) this.onArrasta?.(...local(e)); return; }
-      if (!arr) return;
-      this.az -= (e.clientX - arr[0]) * 0.008; this.el = Math.max(-1.4, Math.min(1.4, this.el + (e.clientY - arr[1]) * 0.008));
-      arr = [e.clientX, e.clientY]; this.desenha(); this.onOrbit?.(this.az, this.el);
+      if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pinch) { if (fingers.size === 2) { const d = spread(); zoom(pinch / Math.max(d, 1)); pinch = d; } return; }
+      if (held) { if (e.isPrimary) this.onArrasta?.(...local(e)); return; }
+      if (!last) return;
+      this.az -= (e.clientX - last[0]) * 0.008; this.el = Math.max(-1.4, Math.min(1.4, this.el + (e.clientY - last[1]) * 0.008));
+      last = [e.clientX, e.clientY]; this.desenha(); this.onOrbit?.(this.az, this.el, this.dist);
     });
-    canvas.addEventListener('wheel', (e) => { e.preventDefault(); this.dist = Math.max(1.2, Math.min(8, this.dist * Math.exp(e.deltaY * 0.001))); this.desenha(); this.onOrbit?.(this.az, this.el); }, { passive: false });
+    canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.001)); }, { passive: false });
   }
 
   // quadro = [[xmin, ymin, zmin], [xmax, ymax, zmax]] framed by the camera (voxel units);
@@ -111,18 +119,31 @@ export class Vista3D {
   raio(px, py) {
     const e = [this.dist * Math.cos(this.el) * Math.sin(this.az), this.dist * Math.sin(this.el), this.dist * Math.cos(this.el) * Math.cos(this.az)];
     const z = norm(e), x = norm(cross([0, 1, 0], z)), y = cross(z, x), w = this.cv.clientWidth, h = this.cv.clientHeight, t = Math.tan(0.31);
-    const a = (2 * px / w - 1) * t * w / h, b = (1 - 2 * py / h) * t, [lo, hi] = this.quadro;
+    const a = (2 * px / w - 1 - this.shift[0]) * t * w / h, b = (1 - 2 * py / h - this.shift[1]) * t, [lo, hi] = this.quadro;
     const R = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / 2;
     return { o: e.map((q, i) => (lo[i] + hi[i]) / 2 + R * q), d: norm([0, 1, 2].map((i) => a * x[i] + b * y[i] - z[i])) };
   }
 
-  angulos(az, el, dist) { this.az = az; this.el = el; if (dist) this.dist = dist; this.desenha(); }
+  // Distance and image shift that make the frame fill the canvas inside [left, top, right, bottom] CSS pixels.
+  cabe(az, el, [l, t, r, b]) {
+    const z = [Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)], x = norm(cross([0, 1, 0], z)), y = cross(z, x), [lo, hi] = this.quadro;
+    const w = this.cv.clientWidth, h = this.cv.clientHeight, tg = Math.tan(0.31), R = Math.hypot(...hi.map((q, i) => q - lo[i])) / 2, dot = (a, p) => a[0] * p[0] + a[1] * p[1] + a[2] * p[2];
+    const P = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => [0, 1, 2].map((i) => (k >> i & 1 ? 1 : -1) * (hi[i] - lo[i]) / 2 / R));
+    const span = (d) => [x, y].map((a, i) => { const q = P.map((p) => dot(a, p) / (d - dot(z, p)) / (i ? tg : tg * w / h)); return [Math.min(...q), Math.max(...q)]; });
+    const W = 2 * Math.max(40, w - l - r) / w, H = 2 * Math.max(40, h - t - b) / h;
+    let near = 1.2, far = 8;
+    for (let k = 0; k < 30; k++) { const d = (near + far) / 2, [u, v] = span(d); if (u[1] - u[0] > W || v[1] - v[0] > H) near = d; else far = d; }
+    const [u, v] = span(far);
+    return { dist: far, shift: [(l - r) / w - (u[0] + u[1]) / 2, (b - t) / h - (v[0] + v[1]) / 2] };
+  }
+
+  angulos(az, el, dist, shift) { this.az = az; this.el = el; if (dist) this.dist = dist; if (shift) this.shift = shift; this.desenha(); }
 
   desenha() {
     const gl = this.gl, cv = this.cv;
     const w = cv.width, h = cv.height;
     gl.viewport(0, 0, w, h);
-    gl.clearColor(...this.fundo, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!this.n) return;
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.disable(gl.CULL_FACE);
     const [lo, hi] = this.quadro;
@@ -133,7 +154,7 @@ export class Vista3D {
     const M = new Float32Array([s, 0, 0, 0, 0, s, 0, 0, 0, 0, s, 0, -c[0] * s, -c[1] * s, -c[2] * s, 1]);
     const e = [this.dist * Math.cos(this.el) * Math.sin(this.az), this.dist * Math.sin(this.el), this.dist * Math.cos(this.el) * Math.cos(this.az)];
     const V = lookAt(e, [0, 0, 0], [0, 1, 0]);
-    const P = perspective(0.62, w / h, 0.05, 20);
+    const P = perspective(0.62, w / h, 0.05, 20); P[8] = -this.shift[0]; P[9] = -this.shift[1];
     const mvp=mat4mul(P,mat4mul(V,M));
     this.project=(x,y,z)=>{
       const q=i=>x*mvp[i]+y*mvp[4+i]+z*mvp[8+i]+mvp[12+i];

@@ -1,4 +1,4 @@
-#Voxel Model TOFWeb3D DTU Cantilever
+#Voxel Model TOFWeb3D Cantilever
 Version: 1.0
 Resolution: 64 32 32
 Density values: 0

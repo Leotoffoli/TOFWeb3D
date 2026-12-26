@@ -11,6 +11,11 @@ import { hex8KE, LOCAL } from "./hex8.js";
 
 const WG = 64;
 
+// optional list of active nodes: bindings 8 (node ids) and 9 (count)
+const LIST = /* wgsl */ `
+@group(0) @binding(8) var<storage, read> LST: array<u32>;
+@group(0) @binding(9) var<uniform> cnt: vec4<u32>;`;
+
 // PSUB[sub][fn][corner]: weight of coarse corner for fine node fn of child sub (child offset = sub bits x,y,z)
 // GSUB[sub][row][col][3x3]: sum_{fn1,fn2} PSUB[sub][fn1][row] PSUB[sub][fn2][col] KE(fn1,fn2)
 export function galerkinTables(nu = 0.3) {
@@ -52,7 +57,7 @@ fn lx(fn_: u32) -> i32 { var t = array<i32, 8>(0, 1, 1, 0, 0, 1, 1, 0); return t
 fn ly(fn_: u32) -> i32 { var t = array<i32, 8>(0, 0, 1, 1, 0, 0, 1, 1); return t[fn_]; }
 fn lz(fn_: u32) -> i32 { var t = array<i32, 8>(0, 0, 0, 0, 1, 1, 1, 1); return t[fn_]; }`;
 
-function galF2C(cx, cy, cz) {
+export function galF2C(cx, cy, cz, list = false) {
   const nnc = (cx + 1) * (cy + 1) * (cz + 1);
   return /* wgsl */ `
 const CX: i32 = ${cx}; const CY: i32 = ${cy}; const CZ: i32 = ${cz};
@@ -63,17 +68,20 @@ ${IDX(WG)}
 ${CORNER}
 @group(0) @binding(0) var<storage, read> E: array<f32>;
 @group(0) @binding(1) var<storage, read> FR: array<f32>;
-@group(0) @binding(2) var<storage, read> GSUB: array<f32>;
+${list ? `@group(0) @binding(2) var<storage, read> TAB: array<f32>;${LIST}
+fn gsub(i: u32) -> f32 { return TAB[i]; } fn psub(i: u32) -> f32 { return TAB[4608u + i]; } fn kel(i: u32) -> f32 { return TAB[5120u + i]; }`
+: `@group(0) @binding(2) var<storage, read> GSUB: array<f32>;
 @group(0) @binding(3) var<storage, read> PSUB: array<f32>;
-@group(0) @binding(4) var<storage, read> KE: array<f32>;
+@group(0) @binding(4) var<storage, read> KE: array<f32>;`}
 @group(0) @binding(5) var<storage, read_write> ST0: array<f32>;
 @group(0) @binding(6) var<storage, read_write> ST1: array<f32>;
 @group(0) @binding(7) var<storage, read_write> ST2: array<f32>;
 fn stw(slot: u32, m: u32, t: u32, v: f32) { let i = ((slot % 9u) * 9u + m) * NNC + t; let g = slot / 9u; if (g == 0u) { ST0[i] = v; } else if (g == 1u) { ST1[i] = v; } else { ST2[i] = v; } }
 @compute @workgroup_size(${WG})
 fn main(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) nwg: vec3<u32>) {
-  let tid = gidx(gid, nwg); if (tid >= NNC * 27u) { return; }
-  let slot = i32(tid / NNC); let nc = tid % NNC;
+  ${list ? `let tid = gidx(gid, nwg); if (tid >= cnt.x * 27u) { return; }
+  let slot = i32(tid / cnt.x); let nc = LST[tid % cnt.x];` : `let tid = gidx(gid, nwg); if (tid >= NNC * 27u) { return; }
+  let slot = i32(tid / NNC); let nc = tid % NNC;`}
   let c = i32(nc % u32(CZ + 1)); let tt = i32(nc / u32(CZ + 1)); let b = tt % (CY + 1); let a = tt / (CY + 1);
   let ox = slot / 9 - 1; let oy = (slot / 3) % 3 - 1; let oz = slot % 3 - 1;
   var acc = array<f32, 9>(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
@@ -99,11 +107,11 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) 
         }
         if (allf) {
           let g = ((sub * 8u + crow) * 8u + ccol) * 9u;
-          for (var m = 0u; m < 9u; m++) { acc[m] += e * GSUB[g + m]; }
+          for (var m = 0u; m < 9u; m++) { acc[m] += e * ${list ? "gsub(g + m)" : "GSUB[g + m]"}; }
         } else {
           var pr: array<f32, 24>; var pc: array<f32, 24>;
           for (var fn_ = 0u; fn_ < 8u; fn_++) {
-            let wr = PSUB[(sub * 8u + fn_) * 8u + crow]; let wc = PSUB[(sub * 8u + fn_) * 8u + ccol];
+            let wr = ${list ? "psub((sub * 8u + fn_) * 8u + crow)" : "PSUB[(sub * 8u + fn_) * 8u + crow]"}; let wc = ${list ? "psub((sub * 8u + fn_) * 8u + ccol)" : "PSUB[(sub * 8u + fn_) * 8u + ccol]"};
             for (var d = 0u; d < 3u; d++) { pr[fn_ * 3u + d] = wr * fm[fn_ * 3u + d]; pc[fn_ * 3u + d] = wc * fm[fn_ * 3u + d]; }
           }
           for (var d1 = 0u; d1 < 3u; d1++) { for (var d2 = 0u; d2 < 3u; d2++) {
@@ -112,7 +120,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) 
               let rv = pr[f1 * 3u + d1]; if (rv == 0.0) { continue; }
               let kr = (f1 * 3u + d1) * 24u;
               var inner = 0.0;
-              for (var f2 = 0u; f2 < 8u; f2++) { inner += KE[kr + f2 * 3u + d2] * pc[f2 * 3u + d2]; }
+              for (var f2 = 0u; f2 < 8u; f2++) { inner += ${list ? "kel(kr + f2 * 3u + d2)" : "KE[kr + f2 * 3u + d2]"} * pc[f2 * 3u + d2]; }
               s += rv * inner;
             }
             acc[d1 * 3u + d2] += e * s;
@@ -125,7 +133,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) 
 }`;
 }
 
-function galC2C(cx, cy, cz) {
+export function galC2C(cx, cy, cz, list = false) {
   const nnc = (cx + 1) * (cy + 1) * (cz + 1);
   const fx = 2 * cx, fy = 2 * cy, fz = 2 * cz;
   const nnf = (fx + 1) * (fy + 1) * (fz + 1);
@@ -134,7 +142,7 @@ const CX: i32 = ${cx}; const CY: i32 = ${cy}; const CZ: i32 = ${cz};
 const FX: i32 = ${fx}; const FY: i32 = ${fy}; const FZ: i32 = ${fz};
 const FYN: i32 = ${fy + 1}; const FZN: i32 = ${fz + 1};
 const NNC: u32 = ${nnc}u; const NNF: u32 = ${nnf}u;
-${IDX(WG)}
+${IDX(WG)}${list ? LIST : ""}
 @group(0) @binding(0) var<storage, read> SF0: array<f32>;
 @group(0) @binding(1) var<storage, read> SF1: array<f32>;
 @group(0) @binding(2) var<storage, read> SF2: array<f32>;
@@ -147,8 +155,9 @@ fn stw(slot: u32, m: u32, t: u32, v: f32) { let i = ((slot % 9u) * 9u + m) * NNC
 fn wt(p: i32) -> f32 { return select(0.5, 1.0, p == 0); }
 @compute @workgroup_size(${WG})
 fn main(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) nwg: vec3<u32>) {
-  let tid = gidx(gid, nwg); if (tid >= NNC * 27u) { return; }
-  let slot = i32(tid / NNC); let nc = tid % NNC;
+  ${list ? `let tid = gidx(gid, nwg); if (tid >= cnt.x * 27u) { return; }
+  let slot = i32(tid / cnt.x); let nc = LST[tid % cnt.x];` : `let tid = gidx(gid, nwg); if (tid >= NNC * 27u) { return; }
+  let slot = i32(tid / NNC); let nc = tid % NNC;`}
   let c = i32(nc % u32(CZ + 1)); let tt = i32(nc / u32(CZ + 1)); let b = tt % (CY + 1); let a = tt / (CY + 1);
   let ox = slot / 9 - 1; let oy = (slot / 3) % 3 - 1; let oz = slot % 3 - 1;
   var acc = array<f32, 9>(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
@@ -187,13 +196,13 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) 
 }
 
 // stencil level kernels: apply, l1-diag + dead mask (free from diagonal), jacobi, residual
-function stencilWGSL(nx, ny, nz) {
+export function stencilWGSL(nx, ny, nz, list = false) {
   const nn = (nx + 1) * (ny + 1) * (nz + 1);
   return /* wgsl */ `
 const NX: i32 = ${nx}; const NY: i32 = ${ny}; const NZ: i32 = ${nz};
 const NYN: i32 = ${ny + 1}; const NZN: i32 = ${nz + 1};
 const NN: u32 = ${nn}u;
-${IDX(WG)}
+${IDX(WG)}${list ? LIST : ""}
 @group(0) @binding(0) var<storage, read> ST0: array<f32>;
 @group(0) @binding(1) var<storage, read> ST1: array<f32>;
 @group(0) @binding(2) var<storage, read> ST2: array<f32>;
@@ -204,7 +213,7 @@ fn st(slot: u32, m: u32, t: u32) -> f32 { let i = ((slot % 9u) * 9u + m) * NN + 
 // Y = (masked) A X ; dead/fixed DOFs act as identity
 @compute @workgroup_size(${WG})
 fn apply(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) nwg: vec3<u32>) {
-  let t = gidx(gid, nwg); if (t >= NN) { return; }
+  ${list ? "let q = gidx(gid, nwg); if (q >= cnt.x) { return; } let t = LST[q];" : "let t = gidx(gid, nwg); if (t >= NN) { return; }"}
   let k = i32(t % u32(NZN)); let tt = i32(t / u32(NZN)); let j = tt % NYN; let i = tt / NYN;
   var acc = vec3<f32>(0.0);
   for (var s = 0u; s < 27u; s++) {
@@ -225,7 +234,7 @@ fn apply(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups)
 // FR = (diag > tiny) ; Y = L1 inverse diag (masked)
 @compute @workgroup_size(${WG})
 fn l1diag(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) nwg: vec3<u32>) {
-  let t = gidx(gid, nwg); if (t >= NN) { return; }
+  ${list ? "let q = gidx(gid, nwg); if (q >= cnt.x) { return; } let t = LST[q];" : "let t = gidx(gid, nwg); if (t >= NN) { return; }"}
   let k = i32(t % u32(NZN)); let tt = i32(t / u32(NZN)); let j = tt % NYN; let i = tt / NYN;
   var l1 = vec3<f32>(0.0);
   for (var s = 0u; s < 27u; s++) {
@@ -269,13 +278,13 @@ fn resid(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups)
 }
 
 // restrict / prolong between fine (2c) and coarse (c); free-DOF masks on both sides
-function transferWGSL(cx, cy, cz) {
+export function transferWGSL(cx, cy, cz, list = false) {
   const fx = 2 * cx, fy = 2 * cy, fz = 2 * cz;
   return /* wgsl */ `
 const CX: i32 = ${cx}; const CY: i32 = ${cy}; const CZ: i32 = ${cz};
 const FX: i32 = ${fx}; const FY: i32 = ${fy}; const FZ: i32 = ${fz};
 const NNC: u32 = ${(cx + 1) * (cy + 1) * (cz + 1)}u; const NNF: u32 = ${(fx + 1) * (fy + 1) * (fz + 1)}u;
-${IDX(WG)}
+${IDX(WG)}${list ? LIST : ""}
 @group(0) @binding(0) var<storage, read_write> FV: array<f32>;
 @group(0) @binding(1) var<storage, read_write> CV: array<f32>;
 @group(0) @binding(2) var<storage, read> FF: array<f32>;
@@ -283,7 +292,7 @@ ${IDX(WG)}
 fn w(a: i32) -> f32 { return select(0.5, 1.0, a == 0); }
 @compute @workgroup_size(${WG})
 fn restr(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) nwg: vec3<u32>) {
-  let t = gidx(gid, nwg); if (t >= NNC) { return; }
+  ${list ? "let q = gidx(gid, nwg); if (q >= cnt.x) { return; } let t = LST[q];" : "let t = gidx(gid, nwg); if (t >= NNC) { return; }"}
   let c = i32(t % u32(CZ + 1)); let tt = i32(t / u32(CZ + 1)); let b = tt % (CY + 1); let a = tt / (CY + 1);
   var s = vec3<f32>(0.0);
   for (var di = -1; di <= 1; di++) { let fi = 2 * a + di; if (fi < 0 || fi > FX) { continue; }
@@ -297,7 +306,7 @@ fn restr(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups)
 }
 @compute @workgroup_size(${WG})
 fn prolong(@builtin(global_invocation_id) gid: vec3<u32>, @builtin(num_workgroups) nwg: vec3<u32>) {
-  let t = gidx(gid, nwg); if (t >= NNF) { return; }
+  ${list ? "let q = gidx(gid, nwg); if (q >= cnt.x) { return; } let t = LST[q];" : "let t = gidx(gid, nwg); if (t >= NNF) { return; }"}
   let k = i32(t % u32(FZ + 1)); let tt = i32(t / u32(FZ + 1)); let j = tt % (FY + 1); let i = tt / (FY + 1);
   var s = vec3<f32>(0.0);
   for (var a = 0; a < 2; a++) { let I = (i + a) / 2; if (a == 1 && (i & 1) == 0) { continue; }

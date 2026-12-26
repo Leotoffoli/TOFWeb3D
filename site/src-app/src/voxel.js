@@ -222,12 +222,13 @@ export function buildProblem({ occ, dims, supports, loads, keep = [], depth = 2,
   for (const c of keep) layer(c, depth, solid, dims, passive);
   if (keepInterfaces) { for (const c of supports) layer(c, depth, solid, dims, passive); for (const l of loads) layer(l.cover, depth, solid, dims, passive); }
   const fixed = new Set(); for (const s of supports) for (const n of s.nodes.keys()) fixed.add(n);
-  const total = loads.reduce((s, l) => s + (l.cover.nodes.size ? Math.hypot(...l.force) : 0), 0), F = new Map(); let lost = 0;
+  const total = loads.reduce((s, l) => s + (l.cover.nodes.size ? Math.hypot(...l.force) : 0), 0), F = new Map(), byLoad = []; let lost = 0;
   for (const l of loads) {
+    const own = new Map(); byLoad.push(own);
     let w = 0; for (const q of l.cover.nodes.values()) w += q;
     for (const [n, q] of l.cover.nodes) {
       const s = q / w / total; if (fixed.has(n)) { lost += s * Math.hypot(...l.force); continue; }
-      const f = F.get(n) || [0, 0, 0]; for (let c = 0; c < 3; c++) f[c] += s * l.force[c]; F.set(n, f);
+      const f = F.get(n) || [0, 0, 0]; for (let c = 0; c < 3; c++) f[c] += s * l.force[c]; F.set(n, f); own.set(n, l.force.map((q) => q * s));
     }
   }
   if (!F.size || lost > 0.5) throw new Error('overlap');
@@ -240,7 +241,35 @@ export function buildProblem({ occ, dims, supports, loads, keep = [], depth = 2,
     `Solid voxels: ${S.length}`, ...S, `Passive elements: ${P.length}`, ...P,
     `Fixations: ${fixed.size}`, ...[...fixed].map((n) => node(n) + ' 1 1 1'),
     `Loads: ${F.size}`, ...[...F].map(([n, f]) => node(n) + ' ' + f.join(' ')), ''].join('\n');
-  return { text, nSolid, nPassive: P.length, dropped, lost };
+  return { text, nSolid, nPassive: P.length, dropped, lost, byLoad: byLoad.filter((m) => m.size) };
+}
+
+// One load case per load, on the cropped grid of topVoxelProblem: the design is then stiff for each load
+// acting alone, instead of only for all of them together.
+export function loadCases(prob, byLoad, [, ny, nz]) {
+  const { x0, y0, z0 } = prob.crop, Y = ny + 1, Z = nz + 1;
+  return byLoad.map((m) => {
+    const f = new Float32Array(3 * prob.nn);
+    for (const [n, q] of m) {
+      const z = n % Z, r = Math.floor(n / Z), y = r % Y, x = Math.floor(r / Y), k = ((x - x0) * (prob.ny + 1) + y - y0) * (prob.nz + 1) + z - z0;
+      for (let c = 0; c < 3; c++) f[3 * k + c] += q[c];
+    }
+    return { f, w: 1 };
+  });
+}
+
+// Solid voxels without those of round passages that cross the whole part: { center, n, radius } in voxels.
+export function carve(occ, [nx, ny, nz], passages) {
+  const out = Uint8Array.from(occ);
+  for (const { center: c, n, radius } of passages) {
+    const l = Math.hypot(...n) || 1, a = n.map((q) => q / l);
+    for (let x = 0, e = 0; x < nx; x++) for (let y = 0; y < ny; y++) for (let z = 0; z < nz; z++, e++) {
+      if (!out[e]) continue;
+      const d = [x + .5 - c[0], y + .5 - c[1], z + .5 - c[2]], t = d[0] * a[0] + d[1] * a[1] + d[2] * a[2];
+      if (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] - t * t < radius * radius) out[e] = 0;
+    }
+  }
+  return out;
 }
 
 // Binary design of a density field: the same rule as designTopVoxel, without writing the text.

@@ -1,11 +1,11 @@
-// Classic DTU TopOpt 3D benchmark presets (minimum compliance, structured Hex8 grids).
+// Classic examples of the literature (minimum compliance, structured Hex8 grids).
 // Grids use multiples of 16 for exact Galerkin multigrid coarsening and smooth mobile WebGPU execution.
 
 export const cantileverGrid = [64, 32, 32];
 export const cantileverLoads = [0, 16, 32];
 export const cantileverSupports = ['left', 'bottom', 'top'];
 
-export function dtuCantilever(yLoad = 0, sups = ['left']) {
+export function cantilever(yLoad = 0, sups = ['left']) {
   const [X, Y, Z] = cantileverGrid;
   const solid = [], fixed = [], loads = [], passive = [];
   const hasL = sups.includes('left'), hasB = sups.includes('bottom'), hasT = sups.includes('top');
@@ -46,7 +46,7 @@ export function dtuCantilever(yLoad = 0, sups = ['left']) {
   const fy = -1 / loadNodes.length;
   for (const n of loadNodes) loads.push(n + ' 0 ' + fy + ' 0');
   return [
-    '#Voxel Model TOFWeb3D DTU Cantilever', 'Version: 1.0', 'Resolution: ' + cantileverGrid.join(' '), 'Density values: 0',
+    '#Voxel Model TOFWeb3D Cantilever', 'Version: 1.0', 'Resolution: ' + cantileverGrid.join(' '), 'Density values: 0',
     'Solid voxels: ' + solid.length, ...solid,
     'Passive elements: ' + passive.length, ...passive,
     'Fixations: ' + fixed.length, ...fixed,
@@ -58,7 +58,7 @@ export const mbbGrid = [96, 32, 16];
 export const mbbLoads = [32, 16, 0];
 export const mbbSupports = ['left', 'center', 'right'];
 
-export function dtuMbb(yLoad = 32, sups = ['left', 'right']) {
+export function mbb(yLoad = 32, sups = ['left', 'right']) {
   const [X, Y, Z] = mbbGrid;
   const solid = [], fixed = [], loads = [], passive = [];
   const hasL = sups.includes('left'), hasC = sups.includes('center'), hasR = sups.includes('right');
@@ -102,7 +102,7 @@ export function dtuMbb(yLoad = 32, sups = ['left', 'right']) {
   const fy = -1 / loadNodes.length;
   for (const n of loadNodes) loads.push(n + ' 0 ' + fy + ' 0');
   return [
-    '#Voxel Model TOFWeb3D DTU MBB Beam', 'Version: 1.0', 'Resolution: ' + mbbGrid.join(' '), 'Density values: 0',
+    '#Voxel Model TOFWeb3D MBB Beam', 'Version: 1.0', 'Resolution: ' + mbbGrid.join(' '), 'Density values: 0',
     'Solid voxels: ' + solid.length, ...solid,
     'Passive elements: ' + passive.length, ...passive,
     'Fixations: ' + fixed.length, ...fixed,
@@ -114,7 +114,7 @@ export const lbeamGrid = [64, 64, 16];
 export const lbeamLoads = [26, 13, 0];
 export const lbeamSupports = ['top', 'left', 'bottom'];
 
-export function dtuLbeam(yLoad = 13, sups = ['top']) {
+export function lbeam(yLoad = 13, sups = ['top']) {
   const [X, Y, Z] = lbeamGrid;
   const arm = 26;
   const solid = [], fixed = [], loads = [], passive = [];
@@ -157,7 +157,7 @@ export function dtuLbeam(yLoad = 13, sups = ['top']) {
   const fy = -1 / loadNodes.length;
   for (const n of loadNodes) loads.push(n + ' 0 ' + fy + ' 0');
   return [
-    '#Voxel Model TOFWeb3D DTU L-Beam', 'Version: 1.0', 'Resolution: ' + lbeamGrid.join(' '), 'Density values: 0',
+    '#Voxel Model TOFWeb3D L-Beam', 'Version: 1.0', 'Resolution: ' + lbeamGrid.join(' '), 'Density values: 0',
     'Solid voxels: ' + solid.length, ...solid,
     'Passive elements: ' + passive.length, ...passive,
     'Fixations: ' + fixed.length, ...fixed,

@@ -1,0 +1,90 @@
+// Texts of the application in the two languages. Plain words first; the technical ones stay in the details.
+export const TEXTOS={
+  en:{
+    locale:'en-US',lang:'PT',langTitle:'Mudar para Português',theme:'Light or dark',help:'Help',home:'Home page',close:'Close',
+    title:'TOFWeb3D · 3D topology optimization',steps:['Part','Marks','Result'],stepsLbl:'Steps',
+    chooseT:'Choose a part to start',chooseS:'Use your own, or begin with a ready-made example.',
+    ownT:'Your part',ownS:'Drop an STL file here, or tap to choose it. It never leaves this device.',drop:'Drop the file to open it',
+    parts:{cantilever:['Cantilever','Held on one side, pushed down at the other'],mbb:['MBB beam','Held at both ends, pushed down in the middle'],lbeam:['L-beam','Hung from the top, pushed down at the arm'],ponte:['Bridge','Held at the feet, loaded on the deck'],biela:['Connecting rod','Held at one bore, pulled at the other'],suporte:['Bracket','Bolted to a wall, loaded at the tip'],balancim:['Bell crank','A real STL file with two forces']},
+    recenter:'Recenter',full:'Full screen',fullExit:'Exit full screen',zoomIn:'Zoom in',zoomOut:'Zoom out',canvas:'3D part. Use the arrow keys to rotate it.',
+    markT:'Mark the part',markS:'Show where it is held and where the force pushes.',
+    tools:{sup:['Support','Where it is held'],load:['Force','Where it is pushed'],keep:['Preserve','Do not remove here'],void:['Passage','Keep this way open']},
+    touch:'A tap marks',face:'Whole face',area:'Round area',size:'Size of the mark',undo:'Undo',
+    names:{sup:'Support',load:'Force',keep:'Preserved',void:'Passage'},remove:'Remove',move:'Move',moving:'Tap the new place',dirLbl:'Direction',magLbl:'Strength relative to the other forces',
+    dirs:{'-Z':'Down','+Z':'Up',in:'Push the face',out:'Pull the face','-X':'X axis, backward','+X':'X axis, forward','-Y':'Y axis, backward','+Y':'Y axis, forward'},
+    together:'The forces act',tog:['All together','One at a time'],
+    vol:'Material to keep',lighter:'Lighter',stiffer:'Stiffer',more:'More options',
+    detail:'Detail of the part',details:['Quick','Normal','Fine','Very fine'],effort:'Calculation effort',efforts:['Normal','Long','Full'],effortNote:'“Full” does the whole calculation at the final level of detail. It takes longer on large parts and can keep a little more stiffness where walls are thin.',
+    skin:'Always keep some material at supports and forces',
+    grid:(n,h,g)=>n+' small cubes of '+h+', about '+g+' of graphics memory.',
+    wGpu:'This level of detail does not fit in the graphics memory this browser allows. Choose a lower one.',
+    wOpen:'The file has small gaps in its surface. The inside was estimated: check the shape.',wVol:p=>'The cubes differ from the original volume by '+p+'%. Choose more detail.',
+    run:'Optimize the part',update:'Update the part',stop:'Stop',see:'See a ready result',
+    coach:{sup:'Tap where the part is held',load:'Now tap where the force pushes',ready:'All set. Press “Optimize the part”',base:'The marks are ready. Drag them, or press “Optimize the part”',live:'Drag the force or a support: the part reshapes as you move it',compare:'Slide the bar to compare'},
+    need:{sup:'Mark where the part is held.',load:'Mark where the force pushes.'},
+    runT:'Removing material…',runA:'Finding the best shape',runB:'Refining the details',prep:'Getting ready…',
+    doneT:'Your part is ready',lighterBy:'lighter',keeps:'of the stiffness kept',keepsNote:'Stiffness for these forces, compared with the full part.',
+    tryT:'Try it',tryS:'Drag a force or a support on the part, or move the slider. The shape follows.',
+    views:['Before','Compare','After'],
+    save:'Download part (STL)',saved:'Downloaded',refine:'Refine more',finer:'More detail',edit:'Change the marks',
+    ck:{link:'The forces reach the supports through the material.',linkBad:'Part of the force does not reach a support. Keep more material.',loose:'There are no loose pieces.',looseBad:'There are loose pieces. Keep more material or remove them before printing.',solve:'The calculation reached the required precision.',solveBad:'The calculation did not reach the required precision. Treat it as a draft.',steady:'The shape had settled.',steadyBad:'The shape can still improve a little with “Refine more”.',dropped:'Pieces without a support were left out.'},
+    numbers:'Numbers of the calculation',num:{comp:'Filtered compliance',steps:'Steps',dx:'Largest change (Δx)',res:'Relative residual',vox:'Voxels kept',time:'Time',gpu:'Graphics card'},saveTv:'Download TopVoxel',curve:'Compliance during the calculation',
+    readyNote:'Result computed beforehand on another computer, because this browser has no WebGPU.',
+    noGpu:'To calculate here, use an updated Chrome, Edge or Safari, with graphics acceleration on.',lost:'The connection with the graphics card was lost. Reload the page and choose less detail.',noGl:'This browser cannot show 3D. Open the page in an updated Chrome, Edge or Safari.',
+    reading:'Opening the file…',building:'Preparing the part…',failed:'It was not possible to finish.',
+    err:{empty:'The file is empty.',format:'This is not a valid STL file.',large:'The file has more than 1 million triangles. Export it with less detail.',flat:'The file has no volume.',void:'The part is too thin for this level of detail, or the file is open. Choose more detail.',
+      nosupport:'Mark where the part is held.',noload:'Mark where the force pushes.',loose:'A force is on a piece that has no support.',overlap:'A force is on top of a support. Put them in different places.',nan:'The calculation returned invalid numbers. Try again with other marks.',mark:'Nothing was found here. Try a larger mark or more detail.',
+      keep:v=>'The preserved regions already use most of the material. Keep at least '+v+'%.'},
+    aboutT:'How it works',about:['1. The part is divided into small cubes on this device. Walls thinner than one cube can disappear.','2. You show where it is held and where the force pushes. With several forces, choose whether they act together or one at a time.','3. The calculation removes the material that helps least and keeps the part as stiff as possible with the amount you chose (SIMP method, one linear elastic material).'],
+    limitsT:'What it does not do',limits:'It does not calculate stress, fatigue, buckling or safety. Check the part with your own analysis before using it. The surface is lightly smoothed and holes follow the size of the cubes: rebuild precise fits in your CAD.',
+    tvNote:'The TopVoxel file lists all the forces together.',lic:'Rights and use',logout:'Sign out',copy:'© 2026 Pedrini, Andrade & Ferro. All rights reserved.'
+  },
+  pt:{
+    locale:'pt-BR',lang:'EN',langTitle:'Switch to English',theme:'Claro ou escuro',help:'Ajuda',home:'Página inicial',close:'Fechar',
+    title:'TOFWeb3D · Otimização topológica 3D',steps:['Peça','Marcas','Resultado'],stepsLbl:'Passos',
+    chooseT:'Escolha uma peça para começar',chooseS:'Use a sua ou comece por um exemplo pronto.',
+    ownT:'Sua peça',ownS:'Solte um arquivo STL aqui ou toque para escolher. Ele não sai deste aparelho.',drop:'Solte o arquivo para abrir',
+    parts:{cantilever:['Cantilever','Presa de um lado, empurrada para baixo no outro'],mbb:['Viga MBB','Presa nas pontas, empurrada para baixo no meio'],lbeam:['Viga em L','Presa no alto, empurrada para baixo no braço'],ponte:['Ponte','Presa nos pés, com carga em cima'],biela:['Biela','Presa em um furo, puxada no outro'],suporte:['Suporte','Parafusado na parede, com carga na ponta'],balancim:['Balancim','Um arquivo STL real, com duas forças']},
+    recenter:'Centralizar',full:'Tela cheia',fullExit:'Sair da tela cheia',zoomIn:'Aproximar',zoomOut:'Afastar',canvas:'Peça em 3D. Use as setas do teclado para girar.',
+    markT:'Marque a peça',markS:'Mostre onde ela fica presa e onde a força empurra.',
+    tools:{sup:['Apoio','Onde fica presa'],load:['Força','Onde é empurrada'],keep:['Preservar','Não tirar daqui'],void:['Passagem','Deixar o caminho livre']},
+    touch:'Um toque marca',face:'Face inteira',area:'Área redonda',size:'Tamanho da marca',undo:'Desfazer',
+    names:{sup:'Apoio',load:'Força',keep:'Preservado',void:'Passagem'},remove:'Remover',move:'Mover',moving:'Toque no novo lugar',dirLbl:'Direção',magLbl:'Intensidade em relação às outras forças',
+    dirs:{'-Z':'Para baixo','+Z':'Para cima',in:'Empurra a face',out:'Puxa a face','-X':'Eixo X, para trás','+X':'Eixo X, para a frente','-Y':'Eixo Y, para trás','+Y':'Eixo Y, para a frente'},
+    together:'As forças atuam',tog:['Todas juntas','Uma de cada vez'],
+    vol:'Material a manter',lighter:'Mais leve',stiffer:'Mais rígida',more:'Mais opções',
+    detail:'Detalhe da peça',details:['Rápido','Normal','Fino','Muito fino'],effort:'Esforço do cálculo',efforts:['Normal','Longo','Completo'],effortNote:'«Completo» faz todo o cálculo no nível de detalhe final. Demora mais em peças grandes e pode manter um pouco mais de rigidez onde as paredes são finas.',
+    skin:'Sempre manter um pouco de material nos apoios e nas forças',
+    grid:(n,h,g)=>n+' cubinhos de '+h+', cerca de '+g+' de memória gráfica.',
+    wGpu:'Este nível de detalhe não cabe na memória gráfica que o navegador permite. Escolha um menor.',
+    wOpen:'O arquivo tem pequenas falhas na superfície. O interior foi estimado: confira a forma.',wVol:p=>'Os cubinhos diferem do volume original em '+p+'%. Escolha mais detalhe.',
+    run:'Otimizar a peça',update:'Atualizar a peça',stop:'Parar',see:'Ver um resultado pronto',
+    coach:{sup:'Toque onde a peça fica presa',load:'Agora toque onde a força empurra',ready:'Tudo certo. Aperte «Otimizar a peça»',base:'As marcas estão prontas. Arraste-as ou aperte «Otimizar a peça»',live:'Arraste a força ou um apoio: a peça se refaz enquanto você move',compare:'Deslize a barra para comparar'},
+    need:{sup:'Marque onde a peça fica presa.',load:'Marque onde a força empurra.'},
+    runT:'Retirando material…',runA:'Procurando a melhor forma',runB:'Acertando os detalhes',prep:'Preparando…',
+    doneT:'A sua peça está pronta',lighterBy:'mais leve',keeps:'da rigidez mantida',keepsNote:'Rigidez para estas forças, comparada com a peça cheia.',
+    tryT:'Experimente',tryS:'Arraste uma força ou um apoio na peça, ou mexa na barra. A forma acompanha.',
+    views:['Antes','Comparar','Depois'],
+    save:'Baixar a peça (STL)',saved:'Baixada',refine:'Refinar mais',finer:'Mais detalhe',edit:'Mudar as marcas',
+    ck:{link:'As forças chegam aos apoios pelo material.',linkBad:'Parte da força não chega a um apoio. Mantenha mais material.',loose:'Não há pedaços soltos.',looseBad:'Há pedaços soltos. Mantenha mais material ou retire-os antes de imprimir.',solve:'O cálculo atingiu a precisão exigida.',solveBad:'O cálculo não atingiu a precisão exigida. Trate como rascunho.',steady:'A forma já estava estável.',steadyBad:'A forma ainda pode melhorar um pouco com «Refinar mais».',dropped:'Pedaços sem apoio ficaram de fora.'},
+    numbers:'Números do cálculo',num:{comp:'Flexibilidade filtrada',steps:'Etapas',dx:'Maior variação (Δx)',res:'Resíduo relativo',vox:'Voxels mantidos',time:'Tempo',gpu:'Placa gráfica'},saveTv:'Baixar TopVoxel',curve:'Flexibilidade durante o cálculo',
+    readyNote:'Resultado calculado antes, em outro computador, porque este navegador não tem WebGPU.',
+    noGpu:'Para calcular aqui, use o Chrome, o Edge ou o Safari atualizado, com a aceleração gráfica ligada.',lost:'A conexão com a placa gráfica caiu. Recarregue a página e escolha menos detalhe.',noGl:'Este navegador não mostra 3D. Abra a página no Chrome, no Edge ou no Safari atualizado.',
+    reading:'Abrindo o arquivo…',building:'Preparando a peça…',failed:'Não foi possível terminar.',
+    err:{empty:'O arquivo está vazio.',format:'Este arquivo não é um STL válido.',large:'O arquivo tem mais de 1 milhão de triângulos. Exporte com menos detalhe.',flat:'O arquivo não tem volume.',void:'A peça é fina demais para este nível de detalhe, ou o arquivo está aberto. Escolha mais detalhe.',
+      nosupport:'Marque onde a peça fica presa.',noload:'Marque onde a força empurra.',loose:'Há uma força em um pedaço sem apoio.',overlap:'Há uma força em cima de um apoio. Coloque em lugares diferentes.',nan:'O cálculo retornou números inválidos. Tente de novo com outras marcas.',mark:'Nada foi encontrado aqui. Use uma marca maior ou mais detalhe.',
+      keep:v=>'As regiões preservadas já usam quase todo o material. Mantenha pelo menos '+v+'%.'},
+    aboutT:'Como funciona',about:['1. A peça é dividida em cubinhos neste aparelho. Paredes mais finas que um cubinho podem sumir.','2. Você mostra onde ela fica presa e onde a força empurra. Com várias forças, escolha se elas atuam juntas ou uma de cada vez.','3. O cálculo retira o material que menos ajuda e deixa a peça o mais rígida possível com a quantidade que você escolheu (método SIMP, um material elástico linear).'],
+    limitsT:'O que ele não faz',limits:'Ele não calcula tensão, fadiga, flambagem nem segurança. Verifique a peça com a sua própria análise antes de usar. A superfície é levemente suavizada e os furos seguem o tamanho dos cubinhos: refaça os ajustes precisos no seu CAD.',
+    tvNote:'O arquivo TopVoxel lista todas as forças juntas.',lic:'Direitos e uso',logout:'Sair',copy:'© 2026 Pedrini, Andrade & Ferro. Todos os direitos reservados.'
+  }
+};
+// Language: the one chosen before, otherwise that of the browser.
+export function idioma(){try{const s=localStorage.getItem('tof_lang');if(s==='pt'||s==='en')return s}catch{}return /^pt/i.test(navigator.language||'')?'pt':'en'}
+export function guardaIdioma(l){try{localStorage.setItem('tof_lang',l)}catch{}}
+export const escuro=()=>document.documentElement.dataset.theme==='dark';
+export function tema(dark){
+  if(dark)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;
+  const m=document.getElementById('theme-color');if(m)m.content=dark?'#0f1a26':'#f4f7fa';
+  try{localStorage.setItem('tof_theme',dark?'dark':'light')}catch{}
+}

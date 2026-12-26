@@ -115,15 +115,21 @@ function safeNext(raw) {
   return raw;
 }
 
-function loginPage(nextPath, errorMsg) {
+const LOGIN = {
+  en: { lang: 'en', title: 'Restricted Access', text: 'Enter the access password to open the application.', label: 'Access password', hint: 'Enter password', button: 'Sign in', wrong: 'Incorrect password. Please try again.', wait: (m) => `Too many attempts. Try again in ${m} minute(s).`, note: 'Restricted scientific preview · © 2026 Pedrini, Andrade &amp; Ferro · All rights reserved' },
+  pt: { lang: 'pt-BR', title: 'Acesso restrito', text: 'Digite a senha de acesso para abrir o aplicativo.', label: 'Senha de acesso', hint: 'Digite a senha', button: 'Entrar', wrong: 'Senha incorreta. Tente de novo.', wait: (m) => `Muitas tentativas. Tente de novo em ${m} minuto(s).`, note: 'Prévia científica restrita · © 2026 Pedrini, Andrade &amp; Ferro · Todos os direitos reservados' },
+};
+const textsFor = (request) => LOGIN[/^pt/i.test(request.headers.get('accept-language') || '') ? 'pt' : 'en'];
+
+function loginPage(t, nextPath, errorMsg) {
   const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   return `<!doctype html>
-<html lang="en">
+<html lang="${t.lang}">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f9fc">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>TOFWeb3D · Restricted Access</title>
+<title>TOFWeb3D · ${t.title}</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg-a:#fff;--bg-b:#e8f1f8;--card:#fff;--border:#d6e2ea;--text:#132f46;--muted:#47657c;--in-bg:#f8fbfe;--in-b:#bfd2e2;--brand:#196bc1;--btn:#126ac1;--err-bg:#fdeceb;--err-fg:#9b2c22}
@@ -141,15 +147,15 @@ small{display:block;margin-top:16px;color:var(--muted);font-size:12px;text-align
 </style>
 <main>
 <div class="brand"><svg viewBox="0 0 32 32" width="30" fill="none" stroke="var(--brand)" stroke-width="3.5" stroke-linejoin="round"><path d="M3 27 16 4l13 23H3l18-12M16 4v23"/></svg>TOFWeb3D</div>
-<p>Interactive 3D topology optimization in WebGPU. Enter the access password to continue.</p>
+<p>${t.text}</p>
 ${errorMsg ? `<div class="err" role="alert">${esc(errorMsg)}</div>` : ''}
 <form method="POST" action="/__auth">
 <input type="hidden" name="next" value="${esc(nextPath)}">
-<label for="pw">Access password</label>
-<input id="pw" name="password" type="password" required autofocus autocomplete="current-password" placeholder="Enter password" maxlength="128">
-<button type="submit">Sign in</button>
+<label for="pw">${t.label}</label>
+<input id="pw" name="password" type="password" required autofocus autocomplete="current-password" placeholder="${t.hint}" maxlength="128">
+<button type="submit">${t.button}</button>
 </form>
-<small>Restricted scientific preview · © 2026 Pedrini, Andrade &amp; Ferro · All rights reserved</small>
+<small>${t.note}</small>
 </main>
 </html>`;
 }
@@ -200,7 +206,7 @@ export default async function proxy(request) {
     const ip = clientKey(request);
     const rl = checkRateLimit(ip);
     if (rl.blocked) {
-      return new Response(loginPage('/', `Too many attempts. Try again in ${Math.ceil(rl.retryAfter / 60)} minute(s).`), {
+      return new Response(loginPage(textsFor(request), '/', textsFor(request).wait(Math.ceil(rl.retryAfter / 60))), {
         status: 429,
         headers: {
           ...BASE_SEC_HEADERS,
@@ -232,7 +238,7 @@ export default async function proxy(request) {
 
     recordFailure(ip);
     await new Promise(r => setTimeout(r, 350));
-    return new Response(loginPage(target, 'Incorrect password. Please try again.'), {
+    return new Response(loginPage(textsFor(request), target, textsFor(request).wrong), {
       status: 401,
       headers: {
         ...BASE_SEC_HEADERS,
@@ -255,7 +261,7 @@ export default async function proxy(request) {
   const isHtmlNav = url.pathname === '/' || url.pathname === '/index.html' || accept.includes('text/html');
   if (isHtmlNav && method === 'GET') {
     const nextPath = safeNext(url.pathname + url.search);
-    return new Response(loginPage(nextPath, ''), {
+    return new Response(loginPage(textsFor(request), nextPath, ''), {
       status: 401,
       headers: {
         ...BASE_SEC_HEADERS,

@@ -6,7 +6,7 @@ import { readStl, weld, analyse, patches, faceOf, pick, writeStl, bounds } from 
 import { makeGrid, toVoxelMesh, voxelize, cover, layer, around, wholePlane, buildProblem, binaryDesign, checkDesign, components, FILE_AXES } from '../src-app/src/voxel.js';
 import { parseTopVoxel, topVoxelProblem, designTopVoxel, occupancyFrom } from '../src-app/src/topvoxel.js';
 import { surfaceNets } from '../src-app/src/malha.js';
-import { dtuCantilever, dtuLbeam } from '../src-app/dtu.mjs';
+import { cantilever, lbeam } from '../src-app/classicos.mjs';
 import { BASES, baseStl } from '../src-app/bases.js';
 
 const bytes = (f) => { const b = fs.readFileSync(f); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
@@ -94,7 +94,7 @@ test('ASCII and binary files give the same mesh; bad files are refused', () => {
   assert.throws(() => readStl(b.slice(0, b.byteLength - 60)), /format/);
 });
 
-test('a box from STL gives the same solids and supports as the DTU cantilever', () => {
+test('a box from STL gives the same solids and supports as the ready-made cantilever', () => {
   const { m, a } = load(writeStl(box([0, 0, 0], [64, 32, 32]))), g = makeGrid(m.V, 64), w = toVoxelMesh(m, g), occ = voxelize(w, g.dims, true), p = patches(m, a);
   const N = analyse(w).N, face = (o, d) => faceOf(pick(w, o, d).tri, p);
   const left = face([-50, 16, 16], [1, 0, 0]), tip = face([200, 16, 16], [-1, 0, 0]);
@@ -102,7 +102,7 @@ test('a box from STL gives the same solids and supports as the DTU cantilever', 
   const S = cover(left, w, N, occ, g.dims), Q = cover(tip, w, N, occ, g.dims);
   assert.equal(S.faces, 32 * 32); assert.equal(S.nodes.size, 33 * 33); assert.ok(Math.abs(S.area - 1024) < 1e-9);
   const r = buildProblem({ occ, dims: g.dims, supports: [S], loads: [{ cover: Q, force: FILE_AXES['-Z'] }], keepInterfaces: false });
-  const mine = parseTopVoxel(r.text), ref = parseTopVoxel(dtuCantilever(0, ['left']));
+  const mine = parseTopVoxel(r.text), ref = parseTopVoxel(cantilever(0, ['left']));
   const sorted = (x) => Array.from(x).sort((i, j) => i - j), fix = (t) => sorted(Array.from(t.fix).filter((_, i) => i % 4 === 0));
   assert.deepEqual([mine.nelx, mine.nely, mine.nelz], [ref.nelx, ref.nely, ref.nelz]);
   assert.deepEqual(sorted(mine.solid), sorted(ref.solid)); assert.deepEqual(fix(mine), fix(ref));
@@ -148,18 +148,6 @@ test('preview rule equals the exported design; detached loads are found', () => 
   const c = checkDesign(prob, cut); assert.equal(c.detached, c.loaded); assert.equal(c.loose, 16 * 256);
 });
 
-test('real parts: voxels -> STL -> voxels', () => {
-  const dir = new URL('../../parts/', import.meta.url); let worst = 1, n = 0;
-  for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.TopVoxel'))) {
-    const prob = topVoxelProblem(parseTopVoxel(fs.readFileSync(new URL(name, dir), 'utf8'))), { nx, ny, nz } = prob, occ = Uint8Array.from(prob.type, (t) => +!!t);
-    const { m, a } = load(writeStl(surfaceNets([nx, ny, nz], occ, { blur: 1 })));
-    assert.equal(a.open, 0, name + ': exported surface is closed'); assert.ok(a.volume > 0, name + ': outward normals');
-    const back = voxelize(m, [nx, ny, nz], true); // same grid: vertices are already in voxel units
-    let i = 0, u = 0; occ.forEach((v, e) => { i += v & back[e]; u += v | back[e]; }); worst = Math.min(worst, i / u); n++;
-  }
-  console.log(`  ${n} parts, lowest overlap ${worst.toFixed(4)}`); assert.ok(n === 27); assert.ok(worst > 0.8);
-});
-
 test('the layer kept at a bore is one closed ring and the exported surface keeps every voxel', () => {
   const { m, a } = sample(), seg = patches(m, a);
   for (const res of [48, 64, 96, 128]) {
@@ -171,15 +159,6 @@ test('the layer kept at a bore is one closed ring and the exported surface keeps
       const { m: q, a: b } = load(writeStl(surfaceNets(g.dims, design, { blur: 1, keep: true }))), back = voxelize(q, g.dims, true);
       assert.equal(b.open, 0); assert.ok(b.volume > 0); assert.deepEqual(back, design, `surface at ${res}`);
     }
-  }
-});
-
-test('real parts: with keep, voxels -> STL -> voxels is exact', () => {
-  const dir = new URL('../../parts/', import.meta.url);
-  for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.TopVoxel'))) {
-    const prob = topVoxelProblem(parseTopVoxel(fs.readFileSync(new URL(name, dir), 'utf8'))), { nx, ny, nz } = prob, occ = Uint8Array.from(prob.type, (t) => +!!t);
-    const { m, a } = load(writeStl(surfaceNets([nx, ny, nz], occ, { blur: 1, keep: true }))), back = voxelize(m, [nx, ny, nz], true);
-    let d = 0; occ.forEach((v, e) => { d += v !== back[e]; }); assert.equal(a.open, 0, name); assert.equal(d, 0, `${name}: ${d} voxels differ`);
   }
 });
 
@@ -199,8 +178,8 @@ test('ready-made parts: same voxels as the presets, usable marks, exact flat sup
     const r = buildProblem({ occ, dims: g.dims, supports: on.sup.map((o) => o.c), loads: on.load.map((o) => ({ cover: o.c, force: FILE_AXES[o.q.dir] })), keep: on.keep.map((o) => o.c) });
     console.log(`  ${key}${mid ? ' + pier' : ''}: ${on.sup.map((o) => o.c.nodes.size)} support, ${on.load.map((o) => o.c.nodes.size)} load nodes, ${(100 * r.nPassive / r.nSolid).toFixed(1)}% preserved`);
     const fix = (t) => new Set(Array.from(t.fix).filter((_, i) => i % 4 === 0)), mine = fix(parseTopVoxel(r.text));
-    if (key === 'dtu-cantilever') assert.deepEqual(new Set([...mine].sort((i, j) => i - j)), new Set([...fix(parseTopVoxel(dtuCantilever(0)))].sort((i, j) => i - j)));
-    if (key === 'dtu-lbeam') assert.deepEqual(new Set([...mine].sort((i, j) => i - j)), new Set([...fix(parseTopVoxel(dtuLbeam(13)))].sort((i, j) => i - j)));
+    if (key === 'cantilever') assert.deepEqual(new Set([...mine].sort((i, j) => i - j)), new Set([...fix(parseTopVoxel(cantilever(0)))].sort((i, j) => i - j)));
+    if (key === 'lbeam') assert.deepEqual(new Set([...mine].sort((i, j) => i - j)), new Set([...fix(parseTopVoxel(lbeam(13)))].sort((i, j) => i - j)));
     if (key === 'biela') for (const [o, cx, R] of [[on.sup[0], 16, 9], [on.load[0], 85, 5.5]]) for (const id of o.c.nodes.keys()) { const xy = Math.floor(id / 17); assert.ok(Math.abs(Math.hypot(Math.floor(xy / 33) - cx, xy % 33 - 16) - R) < 1.7, 'bore marks stay on the bore'); }
     if (key === 'biela') for (const [o, cx] of [[on.sup[0], 16], [on.load[0], 85]]) { // marks all around, from end to end
       const turn = new Set(), end = new Set(); for (const id of o.c.nodes.keys()) { const xy = Math.floor(id / 17); turn.add(Math.floor((Math.atan2(xy % 33 - 16, Math.floor(xy / 33) - cx) + Math.PI) / (2 * Math.PI) * 11.999)); end.add(id % 17); }

@@ -21,9 +21,9 @@ ENGLISH
      or unauthorized academic publication.
 
 3. Scientific Benchmarks Attribution
-   The reference models under the DTU tab (Cantilever, MBB beam, and L-beam) are
+   The classic examples (Cantilever, MBB beam, and L-beam) are
    standard structural topology optimization benchmark formulations from the
-   literature (Bendsøe & Sigmund; TopOpt group, Technical University of Denmark),
+   literature (Bendsøe & Sigmund),
    implemented independently here for scientific comparison.
 
 4. Disclaimer
@@ -53,9 +53,9 @@ PORTUGUÊS
      publicação acadêmica não autorizada.
 
 3. Atribuição dos Benchmarks Científicos
-   Os modelos de referência da aba DTU (Cantilever, Viga MBB e Viga em L) são
+   Os exemplos clássicos (Cantilever, Viga MBB e Viga em L) são
    formulações clássicas de benchmark da literatura de otimização topológica
-   estrutural (Bendsøe & Sigmund; TopOpt group, DTU), implementadas de forma
+   estrutural (Bendsøe & Sigmund), implementadas de forma
    independente para fins de comparação científica.
 
 4. Isenção de Responsabilidade

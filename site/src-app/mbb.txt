@@ -1,4 +1,4 @@
-#Voxel Model TOFWeb3D DTU MBB Beam
+#Voxel Model TOFWeb3D MBB Beam
 Version: 1.0
 Resolution: 96 32 16
 Density values: 0

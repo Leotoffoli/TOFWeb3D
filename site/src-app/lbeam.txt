@@ -1,4 +1,4 @@
-#Voxel Model TOFWeb3D DTU L-Beam
+#Voxel Model TOFWeb3D L-Beam
 Version: 1.0
 Resolution: 64 64 16
 Density values: 0
