@@ -2,17 +2,22 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "TOFWeb3D: three-dimensional topology optimization in the web browser"
 version: 0.1.0
+doi: 10.5281/zenodo.25684376
+repository-code: "https://github.com/Leotoffoli/TOFWeb3D"
 license: MIT
 type: software
 authors:
   - family-names: Pedrini
     given-names: Leonilson Toffoli
+    orcid: "https://orcid.org/0000-0002-9482-1007"
     affiliation: "Instituto Federal do Espírito Santo (IFES), Vitória, Brazil"
   - family-names: Andrade
     given-names: Rodolfo G. M.
+    orcid: "https://orcid.org/0000-0003-3956-5941"
     affiliation: "Instituto Federal do Espírito Santo (IFES), Vitória, Brazil"
   - family-names: Ferro
     given-names: Rafael M.
+    orcid: "https://orcid.org/0000-0002-3229-2170"
     affiliation: "Instituto Federal do Espírito Santo (IFES), Aracruz, Brazil"
 keywords:
   - topology optimization

@@ -93,4 +93,4 @@ Python scripts need NumPy and SciPy; the precision study also needs pyamg.
 
 The code, including the application in `site/`, is under the MIT licence (see `LICENSE`). The example parts in `parts/` are not covered by it: each keeps the licence of its original model, listed in `parts/CREDITS.md`; they are voxelized models of the Thingi10K collection (Q. Zhou and A. Jacobson, 2016). The TopVoxel format is the one read by TOP3D_XL.
 
-Citation data are in `CITATION.cff`.
+Citation data are in `CITATION.cff`. The version of the article is archived on Zenodo: https://doi.org/10.5281/zenodo.25684376

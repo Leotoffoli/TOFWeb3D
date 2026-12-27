@@ -2,11 +2,37 @@
   "title": "TOFWeb3D: three-dimensional topology optimization in the web browser",
   "upload_type": "software",
   "license": "MIT",
-  "description": "Minimum-compliance SIMP topology optimization of voxel parts, run entirely on the GPU of the user's device through WebGPU: matrix-free conjugate gradient in single precision with a Galerkin multigrid preconditioner, density filter and optimality criteria. Includes the web page, the Node.js test scripts, the 27 example parts with their credits, and the scripts that verify designs with TOP3D_XL.",
+  "description": "Code, input files and replication records of an article on three-dimensional topology optimization in single precision with WebGPU. The optimizer runs in the web browser on the graphics processor of the device. The deposit holds the optimizer, the application, 27 voxelized parts with their boundary conditions, the binary designs, the records of the runs and the scripts that computed the tables and figures. The code is under the MIT licence. The example parts are adaptations of models of the Thingi10K collection, and each keeps the licence of its original model, listed in parts/CREDITS.md.",
   "creators": [
-    {"name": "Pedrini, Leonilson Toffoli", "affiliation": "Instituto Federal do Espírito Santo (IFES), Vitória, Brazil"},
-    {"name": "Andrade, Rodolfo G. M.", "affiliation": "Instituto Federal do Espírito Santo (IFES), Vitória, Brazil"},
-    {"name": "Ferro, Rafael M.", "affiliation": "Instituto Federal do Espírito Santo (IFES), Aracruz, Brazil"}
+    {
+      "name": "Pedrini, Leonilson Toffoli",
+      "affiliation": "Instituto Federal do Espírito Santo (IFES), Vitória, Brazil",
+      "orcid": "0000-0002-9482-1007"
+    },
+    {
+      "name": "Andrade, Rodolfo G. M.",
+      "affiliation": "Instituto Federal do Espírito Santo (IFES), Vitória, Brazil",
+      "orcid": "0000-0003-3956-5941"
+    },
+    {
+      "name": "Ferro, Rafael M.",
+      "affiliation": "Instituto Federal do Espírito Santo (IFES), Aracruz, Brazil",
+      "orcid": "0000-0002-3229-2170"
+    }
   ],
-  "keywords": ["topology optimization", "WebGPU", "multigrid", "single precision", "education"]
+  "keywords": [
+    "topology optimization",
+    "WebGPU",
+    "single precision",
+    "geometric multigrid"
+  ],
+  "version": "0.1.0",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Leotoffoli/TOFWeb3D",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ]
 }
