@@ -25,7 +25,7 @@ cd site && npm install && npm run build && npm test
 python3 -m http.server 8000 --directory dist
 ```
 
-and open `http://localhost:8000/`. The browser needs WebGPU (recent Chrome or Edge, or Safari 26), and WebGPU needs a secure context: `localhost` qualifies; another computer on the network needs HTTPS. `site/proxy.js` is the password gate of the hosted copy; the local copy does not use it.
+and open `http://localhost:8000/`. The browser needs WebGPU (recent Chrome or Edge, or Safari 26), and WebGPU needs a secure context: `localhost` qualifies; another computer on the network needs HTTPS.
 
 ### Memory
 
@@ -105,7 +105,7 @@ Python scripts need NumPy and SciPy; the precision study also needs pyamg.
 | Folder | Content |
 |---|---|
 | `src/` | optimizer: `band.js` (operator, multigrid, filter and optimality criteria on the lists of active nodes and voxels), `estudio.js` (two-grid schedule), `multires.js` (transfer between grids), `hex8.js` (element matrix), `topvoxel.js` (file format), `check.js` (bounds of the compliance in double precision), `malha.js` (surface for display); `simp.js`, `solver.js`, `galerkin.js` and `mg.js` are the first version of the optimizer, kept for comparison |
-| `site/` | application, its tests and the password gate of the hosted copy |
+| `site/` | application and its tests |
 | `test/` | Node.js scripts: `series.mjs` (timed runs), `igual.mjs` (the current optimizer against the first version, step by step), `estudio.mjs` (two-grid schedule on the ready-made parts), `check.test.mjs` (the check against a double-precision solution, `double.mjs`); `run_simp.mjs`, `memoria.mjs`, `lote.sh` and `ablacao.sh` run the first version |
 | `web/` | measurement pages, local server, 3D viewer |
 | `tools/` | refinement of TopVoxel files |
