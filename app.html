@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f7fa" id="theme-color">
+<title>TOFWeb3D · 3D topology optimization</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./theme.js"></script>
+<body class="app" data-step="part">
+<svg hidden><defs>
+<symbol id="i-sup" viewBox="0 0 24 24"><path d="M12 4 4.5 15h15ZM4 17.5h16V20H4Z"/></symbol>
+<symbol id="i-load" viewBox="0 0 24 24"><path d="M9.5 3h5v9H19l-7 9-7-9h4.5Z"/></symbol>
+<symbol id="i-keep" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5 20 5.5V12c0 4.7-3.3 8-8 9.5C7.3 20 4 16.7 4 12V5.5ZM11 15.8l6-6.3-1.6-1.5L11 12.6 8.8 10.4 7.2 12Z"/></symbol>
+<symbol id="i-void" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm0 3.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<header class="bar">
+<a class="brand" href="./" data-t-title="home"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 27 16 4l13 23H3l18-12M16 4v23"/></svg><span>TOFWeb3D</span></a>
+<nav id="steps"><ol>
+<li><button type="button" data-go="part"><b>1</b><span></span></button></li>
+<li><button type="button" data-go="marks"><b>2</b><span></span></button></li>
+<li><button type="button" data-go="result"><b>3</b><span></span></button></li>
+</ol></nav>
+<div class="acts"><button id="help" type="button" class="round" data-t-title="help">?</button><button id="lang" type="button" class="round">PT</button><button id="theme" type="button" class="round" data-t-title="theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button></div>
+</header>
+<main>
+<section id="choose">
+<h1 data-t="chooseT"></h1><p class="lead" data-t="chooseS"></p>
+<div id="cards">
+<button type="button" id="own" class="card own"><span class="pic"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 31V9M15 17l9-9 9 9M8 29v9h32v-9"/></svg></span><b data-t="ownT"></b><small data-t="ownS"></small></button>
+</div>
+<p id="chooseMsg" class="msg" role="alert" hidden></p>
+<input id="file" type="file" accept=".stl,model/stl" hidden>
+</section>
+<section id="stage">
+<canvas id="a" tabindex="0"></canvas><canvas id="b" hidden></canvas>
+<div id="line" hidden></div>
+<svg id="arrows" aria-hidden="true"><g id="marks"></g><g id="axes" stroke-width="2.5" stroke-linecap="round"></g></svg>
+<div id="coach" role="status" hidden></div>
+<div id="viewtools"><button id="plus" type="button" class="round" data-t-title="zoomIn">+</button><button id="minus" type="button" class="round" data-t-title="zoomOut">−</button><button id="reset" type="button" class="round" data-t-title="recenter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2.5V7M12 17v4.5M2.5 12H7M17 12h4.5"/></svg></button><button id="full" type="button" class="round"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="open" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="shut" d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5"/></svg></button></div>
+<button id="go" type="button" class="primary" hidden></button>
+<div id="compare" hidden><input id="split" type="range" value="50"><div class="seg"><button type="button" data-view="0"></button><button type="button" data-view="2"></button><button type="button" data-view="1"></button></div></div>
+<div id="wait" hidden><span class="spin"></span><span id="waitText"></span></div>
+</section>
+<aside id="panel">
+<div id="pMarks">
+<h1 data-t="markT"></h1><p class="lead" data-t="markS"></p>
+<div id="tools" role="group"></div>
+<div id="modeRow"><div class="seg" id="mode" role="group"><button type="button" data-mode="face" data-t="face"></button><button type="button" data-mode="area" data-t="area"></button></div></div>
+<label id="sizeRow"><span class="line"><span data-t="size"></span><output id="sizeVal"></output></span><input id="brush" type="range" min="2" max="25" value="6"></label>
+<ul id="regions"></ul>
+<button type="button" id="undo" class="quiet" hidden><svg width="18" height="18" aria-hidden="true"><use href="#i-undo"/></svg><span data-t="undo"></span></button>
+</div>
+<div id="pRun" hidden>
+<h1 data-t="runT"></h1><p class="lead" id="phase"></p><progress id="bar" max="1" value="0"></progress>
+</div>
+<div id="pResult" hidden>
+<h1 data-t="doneT"></h1><p class="note" id="readyNote" data-t="readyNote" hidden></p>
+<div class="big"><div><b id="lighter"></b><span data-t="lighterBy"></span></div><div id="stiffBox"><b id="stiff"></b><span data-t="keeps"></span></div></div>
+<p class="note" id="stiffNote" data-t="keepsNote"></p>
+<ul id="checks"></ul>
+<div class="tip" id="tip"><b data-t="tryT"></b> <span data-t="tryS"></span></div>
+</div>
+<div id="pForce" hidden><div class="line"><span data-t="together"></span><div class="seg" id="together"><button type="button" data-tog="0"></button><button type="button" data-tog="1"></button></div></div></div>
+<label id="pVol"><span class="line"><span data-t="vol"></span><output id="amount"></output></span><input id="volume" type="range" min="10" max="65" step="1" value="35"><span class="line ends"><small data-t="lighter"></small><small data-t="stiffer"></small></span></label>
+<div id="pMore">
+<div class="pair" id="again" hidden><button type="button" id="refine" data-t="refine"></button><button type="button" id="finer" data-t="finer"></button><button type="button" id="edit" data-t="edit"></button></div>
+<details id="options"><summary data-t="more"></summary>
+<div class="opt"><span data-t="detail"></span><div class="seg seven" id="res"><button type="button" data-r="48"></button><button type="button" data-r="64"></button><button type="button" data-r="96"></button><button type="button" data-r="128"></button><button type="button" data-r="192"></button><button type="button" data-r="256"></button><button type="button" data-r="384"></button></div><p class="note" id="gridinfo"></p></div>
+<div class="opt"><span data-t="effort"></span><div class="seg" id="effort"><button type="button" data-n="30"></button><button type="button" data-n="60"></button><button type="button" data-n="0"></button></div><p class="note" data-t="effortNote"></p></div>
+<label class="check"><input id="skin" type="checkbox" checked><span data-t="skin"></span></label>
+<label class="opt" id="ringRow"><span class="line"><span data-t="ring"></span><output id="ringSize"></output></span><input id="ring" type="range" min="2" max="24" step="1" value="2"></label>
+</details>
+<details id="numbers" hidden><summary data-t="numbers"></summary><dl id="nums"></dl>
+<svg id="graph" viewBox="0 0 300 65" width="100%" height="65" preserveAspectRatio="none" role="img"><path d="M0 4H300M0 32H300M0 61H300"/><polyline id="curve" fill="none"/></svg>
+<button type="button" id="saveTv" data-t="saveTv"></button><p class="note" data-t="tvNote"></p></details>
+</div>
+<div id="foot"><p id="msg" class="msg" role="status"></p><button type="button" id="main" class="primary"></button><button type="button" id="ready" class="quiet" hidden data-t="see"></button></div>
+</aside>
+<div id="drop" hidden><b data-t="drop"></b></div>
+</main>
+<dialog id="about"><h2 data-t="aboutT"></h2><div id="aboutBody"></div><h2 data-t="limitsT"></h2><p data-t="limits"></p>
+<div class="line"><span><a href="./LICENSE.txt" data-t="lic"></a></span><button type="button" id="aboutClose" class="primary small" data-t="close"></button></div><small data-t="copy"></small></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>
