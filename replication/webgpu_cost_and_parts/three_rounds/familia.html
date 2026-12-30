@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Family</title><p id="now">start</p><pre id="log"></pre>
+<script type="module">
+// ?jobs=name:q:V:mode,...  runs the parts of familia.mjs in this browser and saves the records and the binary designs
+import { PARTS, part } from '/replication/webgpu_cost_and_parts/familia.mjs'; import { run } from '/replication/webgpu_cost_and_parts/corrida.mjs'; const now = document.getElementById('now'), log = document.getElementById('log'), save = (n, b) => fetch('/record?name=' + n, { method: 'POST', body: b });
+try { const ad = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), l = ad.limits, device = await ad.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: l.maxStorageBufferBindingSize, maxBufferSize: l.maxBufferSize } }); let bad = ''; device.addEventListener('uncapturederror', (e) => { bad ||= e.error.message; }); device.lost.then((i) => { now.textContent = 'Parou: device lost ' + i.message; });
+  const stl = await (await fetch('/site/src-app/exemplo-balancim.stl')).arrayBuffer();
+  for (const j of new URLSearchParams(location.search).get('jobs').split(',')) { const [n, q, V, mode] = j.split(':'), Q = +(q || PARTS[n].q), v = +(V || PARTS[n].V), id = `${n}_${Q}_${v}_${mode}`; now.textContent = id; await new Promise((r) => setTimeout(r, +(new URLSearchParams(location.search).get('pause') ?? 0.4) * 1000)); const p = part(n, Q, v, stl), hid = document.hidden; bad = '';
+    let r, occ; try { ({ r, occ } = await run(device, p, mode, {})); } catch (e) { r = { name: n, q: Q, V: v, mode, error: String(e.message) }; } Object.assign(r, { error: r.error ?? (bad || undefined), agent: navigator.userAgent, gpu: [ad.info.vendor, ad.info.architecture], hidden: hid || document.hidden }); await save(id + '.json', JSON.stringify(r)); if (occ) await save(id + '.occ', occ); log.textContent += `${id} ${r.error ?? r.seconds.toFixed(1) + ' s, check ' + r.checkSeconds.toFixed(1) + ' s, C ' + r.C}\n`; }
+  now.textContent = 'Pronto'; } catch (e) { now.textContent = 'Parou: ' + e.stack; }
+</script>

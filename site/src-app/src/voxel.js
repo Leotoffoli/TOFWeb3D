@@ -207,8 +207,8 @@ export function layer(cov, depth, occ, [nx, ny, nz], out) {
 
 // Builds the problem. supports: covers; loads: [{ cover, force: [x, y, z] }] in voxel axes, any
 // scale: the sum of the force magnitudes is set to 1. keep: covers. Throws Error(code) when the
-// problem cannot be solved. Bodies without any support or load are left out.
-export function buildProblem({ occ, dims, supports, loads, keep = [], depth = 2, keepInterfaces = true }) {
+// problem cannot be solved. depth, ring: layers kept at the preserved marks and at supports and loads. Bodies without any support or load are left out.
+export function buildProblem({ occ, dims, supports, loads, keep = [], depth = 2, ring = depth, keepInterfaces = true }) {
   const [nx, ny, nz] = dims, my = ny + 1, mz = nz + 1;
   if (!supports.some((s) => s.nodes.size)) throw new Error('nosupport');
   if (!loads.some((l) => l.cover.nodes.size && Math.hypot(...l.force) > 0)) throw new Error('noload');
@@ -220,7 +220,7 @@ export function buildProblem({ occ, dims, supports, loads, keep = [], depth = 2,
   for (let e = 0; e < occ.length; e++) if (occ[e]) { if (held.has(label[e])) { solid[e] = 1; nSolid++; } else dropped++; }
   const passive = new Uint8Array(occ.length);
   for (const c of keep) layer(c, depth, solid, dims, passive);
-  if (keepInterfaces) { for (const c of supports) layer(c, depth, solid, dims, passive); for (const l of loads) layer(l.cover, depth, solid, dims, passive); }
+  if (keepInterfaces) { for (const c of supports) layer(c, ring, solid, dims, passive); for (const l of loads) layer(l.cover, ring, solid, dims, passive); }
   const fixed = new Set(); for (const s of supports) for (const n of s.nodes.keys()) fixed.add(n);
   const total = loads.reduce((s, l) => s + (l.cover.nodes.size ? Math.hypot(...l.force) : 0), 0), F = new Map(), byLoad = []; let lost = 0;
   for (const l of loads) {

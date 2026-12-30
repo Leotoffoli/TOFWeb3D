@@ -1,0 +1,12 @@
+// Item C of PROTOCOL.md: cantilever fields solved in double precision with p = 3 and p = 1, against the binary solid (bin.json). Usage: node viga_p1.mjs <folder of the fields> <bin.json> <out.json>
+import fs from 'node:fs'; import { gpu, BandSimp, setE, modulus, Op64, solve64, dot, f32, json, parseTopVoxel, topVoxelProblem } from '../verification/lib.mjs';
+const [dir, bin, out] = process.argv.slice(2), B = json(bin), device = await gpu(), res = {}, bk = (g, r, s) => B[g === 'A' ? `A_web_${r}_${s}` : `${g}_${r}_${s}`]?.C64;
+for (const g of ['A', 'B', 'C'].filter((g) => fs.existsSync(`${dir}/cantilever${g}.TopVoxel`))) {
+  const prob = topVoxelProblem(parseTopVoxel(fs.readFileSync(`${dir}/cantilever${g}.TopVoxel`, 'utf8')), { v0Active: .3 }), emin0 = { '1e-9': 1e-9, '1e-4': 1e-4, '1e-9_sym': 1e-9 };
+  for (const [r, emin] of Object.entries(emin0)) for (const s of [60, 200]) {
+    const f = `${dir}/${g}_${r}_${s}.f32`, solid = bk(g, r, s); if (!fs.existsSync(f) || !solid) continue; const v = f32(f), { nelx: X, nely: Y, nelz: Z } = prob.crop, x = new Float32Array(prob.nel), row = { solid, volume: v.reduce((a, b) => a + b, 0) / v.length, grey: v.reduce((a, b) => a + 4 * b * (1 - b), 0) / v.length }; for (let a = 0; a < X; a++) for (let b = 0; b < Y; b++) for (let c = 0; c < Z; c++) x[(a * prob.ny + b) * prob.nz + c] = v[(a * Y + b) * Z + c]; // fields are stored without the padding of the grid
+    for (const p of [3, 1]) { const o = new BandSimp(device, prob, { emin }), E = modulus(prob, x, p, emin); setE(o, E, x); await o.solve({ tol: 1e-3, maxit: 600 }); const op = new Op64(prob, E), q = await solve64(o, op, prob.f, (await o.readU())[0]), b = Float64Array.from(prob.f, (v, i) => op.free[i] ? v : 0), fu = dot(b, q.u); row['p' + p] = fu * (fu / dot(q.u, op.apply(q.u))); row['res' + p] = q.relres; o.destroy(); }
+    row.solid_vs_p3 = 100 * (solid / row.p3 - 1); row.p1_vs_solid = 100 * (row.p1 / solid - 1); res[`${g}_${r}_${s}`] = row; const h = json(`${dir}/${g}_${r}.json`).hist; console.log(g, r, s, 'p3', row.p3.toFixed(2), 'recorded', h[s - 1]?.[0]?.toFixed(2), h[s]?.[0]?.toFixed(2), 'p1', row.p1.toFixed(2), 'solid', solid.toFixed(2), '| solid/p3', row.solid_vs_p3.toFixed(2) + '%', 'p1/solid', row.p1_vs_solid.toFixed(2) + '%', 'grey', row.grey.toFixed(3), 'res', row.res3.toExponential(1), row.res1.toExponential(1));
+  }
+}
+fs.writeFileSync(out, JSON.stringify(res, null, 1)); process.exit(0);

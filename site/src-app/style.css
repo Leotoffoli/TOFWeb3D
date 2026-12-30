@@ -109,7 +109,7 @@ input[type=range]{display:block;width:100%;height:36px;margin:0;accent-color:var
 .seg{display:flex;gap:2px;padding:3px;border-radius:13px;background:var(--soft)}
 .seg button{flex:1;border:0;background:transparent;min-height:40px;padding:4px 12px;border-radius:10px;font-size:15px;color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(18,40,59,.18)}
-.seg.four button{padding:4px;font-size:14px}
+.seg.seven{flex-wrap:wrap}.seg.seven button{flex:1 1 30%;padding:4px;font-size:14px;min-height:36px}
 #compare .seg button[aria-pressed=true]{background:var(--blue);color:var(--on-blue)}
 #pForce .line{flex-wrap:wrap}
 #pForce .seg{flex:1 1 230px}

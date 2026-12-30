@@ -1,0 +1,8 @@
+2026-12-29 08:25:48 r1 webgpu before load 0.12 card 0 %, 10543 MiB
+2026-12-29 08:26:55 r1 webgpu after load 0.75 card 0 %, 10543 MiB
+2026-12-29 08:27:00 r1 cuda before load 0.69 card 0 %, 10543 MiB
+2026-12-29 08:28:05 r1 cuda after load 3.28 card 0 %, 10543 MiB
+2026-12-29 08:28:10 r2 cuda before load 3.02 card 0 %, 10543 MiB
+2026-12-29 08:29:15 r2 cuda after load 5.70 card 0 %, 10543 MiB
+2026-12-29 08:29:20 r2 webgpu before load 5.24 card 0 %, 10543 MiB
+2026-12-29 08:30:27 r2 webgpu after load 2.56 card 0 %, 10543 MiB

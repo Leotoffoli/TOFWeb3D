@@ -1,0 +1,3 @@
+Recorded on 2026-12-27 06:30:30 -0300, before the first run: SHA-256 of PROTOCOL.md, then with 54 lines. Later entries were only appended.
+75ee42785288e2924e9d0bf1442a3aed3b2e011fab987e0adb974ec566234ea7
+Check: head -n 54 PROTOCOL.md | shasum -a 256

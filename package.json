@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Three-dimensional topology optimization in the web browser with WebGPU",
   "scripts": {
-    "test": "node test/run_simp.mjs parts/thingi_1179043.TopVoxel 10"
+    "test": "node test/run_simp.mjs parts/thingi_1179043.TopVoxel 10 && node test/check.test.mjs"
   },
   "keywords": [
     "topology optimization",

@@ -1,0 +1,15 @@
+{
+ "key": "ponte",
+ "when": "2026-12-28T23:35:51.666Z",
+ "numbers": {
+  "Filtered compliance": "0.79697",
+  "Compliance of the saved part": "0.75076",
+  "Checked by further calculations": "< 0.01%",
+  "Steps": "70",
+  "Largest change (Δx)": "0.085",
+  "Relative residual": "9.5e-4",
+  "Voxels kept": "17,496 / 38,880",
+  "Time": "1.2 s",
+  "Graphics card": "apple · metal-3"
+ }
+}

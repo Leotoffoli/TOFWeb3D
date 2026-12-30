@@ -1,0 +1,106 @@
+{
+ "32": {
+  "neravox_s": 19.6,
+  "tof_s": 1.6446000000238419,
+  "neravox_all": [
+   19.5,
+   20.1,
+   19.6
+  ],
+  "tof_all": [
+   1.5565,
+   5.027300000071525,
+   1.6446000000238419
+  ],
+  "neravox_C": 8.621476611816362,
+  "tof_C": 8.648731303274785,
+  "diff": 0.31512935831528033,
+  "tof_cg": 1072,
+  "volumes": [
+   0.300006482090204,
+   0.29936030016326093
+  ]
+ },
+ "48": {
+  "neravox_s": 49.3,
+  "tof_s": 2.8236000000238417,
+  "neravox_all": [
+   46.4,
+   50.2,
+   49.3
+  ],
+  "tof_all": [
+   3.508100000023842,
+   2.792,
+   2.8236000000238417
+  ],
+  "neravox_C": 5.208991483436842,
+  "tof_C": 5.224187671178925,
+  "diff": 0.29088135225152634,
+  "tof_cg": 1426,
+  "volumes": [
+   0.3000003936209947,
+   0.29928566776589044
+  ]
+ },
+ "E2": [
+  {
+   "grid": [
+    64,
+    32,
+    32
+   ],
+   "s": 4.457799999952316,
+   "c": 3.763890504837036,
+   "cg": 1594,
+   "n": 3
+  },
+  {
+   "grid": [
+    128,
+    64,
+    64
+   ],
+   "s": 34.01720000004769,
+   "c": 1.681593894958496,
+   "cg": 1800,
+   "n": 3
+  },
+  {
+   "grid": [
+    256,
+    128,
+    128
+   ],
+   "s": 274.0672000000477,
+   "c": 0.8126106262207031,
+   "cg": 1866,
+   "n": 1
+  }
+ ],
+ "rt": {
+  "64": {
+   "t1pc": 2.045,
+   "peak": 0.8445363399303568,
+   "end": 0.0037514498328569674,
+   "residual": [
+    0.0037261950157920108,
+    3.054887399366743
+   ],
+   "two": 4.9905,
+   "one": 33.47639999997616
+  },
+  "128": {
+   "t1pc": 3.477,
+   "peak": 1.457922203053461,
+   "end": 0.0395948856016272,
+   "residual": [
+    0.027832522273251125,
+    3.020972192225722
+   ],
+   "two": 34.931700000047684,
+   "one": 232.03470000004768
+  }
+ },
+ "realtime": "The code realtime-topopt is faster and pursues another aim. On its scene with four supports and 4\\% of the material, its objective settled within 1\\% of its last value in 2.0~s on $128\\times64\\times64$ elements and 3.5~s on $256\\times128\\times128$, whereas TOFWeb3D needed 5.0 and 35~s with a coarse start. It updates the design while the equilibrium is still being solved: the residual that it reports exceeded 0.8 during every run on the smaller grid and ended at 0.004, whereas TOFWeb3D solves every step to a tolerance. Because it uses a phase field and does not export its design, the stiffness of the two results was not compared."
+}

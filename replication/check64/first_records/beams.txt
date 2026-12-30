@@ -1,0 +1,10 @@
+beam_80 difference inside  f.u 0.000906% low -0.000000% high 0.000001% | single low 0.000302% high 0.001701% | 21 + 77 ms 
+beam_80 direct inside  f.u 2.034272% low -0.000000% high 0.001232% | single low 0.000116% high 0.000866% | 36 + 126 ms 
+beam_160 difference inside  f.u -0.000729% low -0.000000% high 0.000024% | single low -0.001638% high -0.004934% | 52 + 228 ms reference 1.2e-10
+beam_160 direct inside  f.u 47.177705% low -0.000000% high 0.304602% | single low -0.002111% high 0.300548% | 68 + 86 ms reference 1.2e-10
+beam_320 difference inside  f.u 0.000091% low -0.000000% high 0.000634% | single low 0.005270% high 0.000683% | 219 + 333 ms reference 1.4e-9
+beam_320 direct inside  f.u -9051.716438% low -0.000179% high 61.461247% | single low 0.009215% high 61.480344% | 659 + 400 ms reference 1.4e-9
+beam_480 difference inside  f.u 0.003091% low -0.000000% high 0.003936% | single low -0.000147% high 0.013632% | 300 + 146 ms reference 1.2e-8
+beam_480 direct inside  f.u -84.469882% low -0.002763% high 95.994696% | single low 0.005856% high 96.011808% | 649 + 694 ms reference 1.2e-8
+beam_640 difference inside  f.u -0.013476% low -0.000001% high 0.018596% | single low 0.034776% high 0.135768% | 437 + 185 ms reference 3.9e-8
+beam_640 direct inside  f.u -131.412373% low -0.018967% high 99.874385% | single low -0.030651% high 99.851017% | 645 + 998 ms reference 3.9e-8

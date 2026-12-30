@@ -1,0 +1,6 @@
+Error: vkAllocateMemory failed with VK_ERROR_OUT_OF_DEVICE_MEMORY
+ - While calling [Device].CreateBuffer([BufferDescriptor """"]).
+    at CheckVkOOMThenSuccessImpl (/home/runner/work/node-webgpu/node-webgpu/third_party/dawn/src/dawn/native/vulkan/VulkanError.cpp:119)
+
+    at run (file://otimiza.mjs:13:67)
+    at async file://otimiza.mjs:16:50

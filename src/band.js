@@ -164,11 +164,12 @@ fn wsum(e: u32, mode: u32) -> f32 {
   for (var dz = -RR; dz <= RR; dz++) { let z = z0 + dz; if (z < 0 || z >= NZ) { continue; }
     let w = RMIN - sqrt(f32(dx * dx + dy * dy + dz * dz)); if (w <= 0.0) { continue; }
     let j = u32((x * NY + y) * NZ + z); if (ty(j) == 0u) { continue; }
-    if (mode == 0u) { s += w; } else if (mode == 1u) { s += w * A[j]; } else if (mode == 2u) { s += w * A[j] / B[j]; } else { s += w / B[j]; }
+    if (mode == 0u) { s += w; } else if (mode == 1u) { s += w * A[j]; } else if (mode == 2u) { s += w * A[j] / B[j]; } else if (ty(j) != 2u) { s += w / B[j]; }
   } } }
   return s;
 }
 ${MAIN("hs")} C[n] = wsum(n, 0u); }
+// derivative of the filtered volume of the free voxels: the rows of the passive ones, whose density is fixed, do not count
 ${MAIN("dv")} C[n] = select(0.0, wsum(n, 3u), ty(n) == 1u); }
 // C = filtered density, E = modulus
 ${MAIN("filt")}

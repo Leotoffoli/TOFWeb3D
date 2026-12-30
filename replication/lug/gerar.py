@@ -18,14 +18,15 @@ B=np.hypot(abs(X)-43,abs(Z)-20)
 fixed=nodes(pas)&(Y==0)&(B>=5)&(B<=9)
 inner=nodes(pas)&nodes(np.broadcast_to(eye<10,solid.shape))&(abs(Z)<15)
 # Unit oblique resultant in the plane of the eye, tapered over the bearing surface.
-w=np.maximum(0,(X-10)*.6+(Y-61)*.8)*inner
+import sys; dx,dy=map(float,sys.argv[1:3])
+w=np.maximum(0,(X-10)*dx+(Y-61)*dy)*inner
 w/=w.sum()
 def elems(a):
  i,j,k=np.nonzero(a)
  return sorted(ny-j+ny*(i+nx*k))
 def node(i,j,k):return ny+1-j+(ny+1)*(i+(nx+1)*k)
 assert nd.label(solid)[1]==1 and nd.label(fixed)[1]==4 and np.isfinite(w).all()
-with open('olhal.TopVoxel','w') as f:
+with open(sys.argv[3],'w') as f:
  print('#Voxel Model for four-bolt lug demonstration\nVersion: 1.0\nResolution:',nx,ny,nz,file=f)
  print('Density values: 0',file=f)
  for name,a in [('Solid voxels',solid),('Passive elements',pas)]:
@@ -34,5 +35,5 @@ with open('olhal.TopVoxel','w') as f:
  print('Fixations:',fixed.sum(),file=f)
  for i,j,k in zip(*np.nonzero(fixed)):print(node(i,j,k),1,1,1,file=f)
  print('Loads:',np.count_nonzero(w),file=f)
- for i,j,k in zip(*np.nonzero(w)):print(node(i,j,k),.6*w[i,j,k],.8*w[i,j,k],0,file=f)
+ for i,j,k in zip(*np.nonzero(w)):print(node(i,j,k),dx*w[i,j,k],dy*w[i,j,k],0,file=f)
 print(solid.sum(),pas.sum(),fixed.sum(),np.count_nonzero(w),w.sum())

@@ -1,0 +1,69 @@
+pids local 34358 chrome 34359
+round 1 parts, load 1.27 1.41 1.27 17:31:43
+17:31:44 start | false
+17:31:45 crank_384_0.5_two | false
+17:32:41 crank_384_0.5_one | false
+17:34:27 lug_2_0.5_two | false
+17:35:15 lug_2_0.5_one | false
+17:36:32 cantilever_4_0.3_two | false
+17:37:27 cantilever_4_0.3_one | false
+17:39:29 mbb_4_0.35_two | false
+17:40:13 mbb_4_0.35_one | false
+17:41:21 lbeam_4_0.35_two | false
+17:42:12 lbeam_4_0.35_one | false
+17:44:37 bridge_4_0.3_two | false
+17:45:22 bridge_4_0.3_one | false
+17:46:52 bracket_4_0.3_two | false
+17:47:47 bracket_4_0.3_one | false
+17:49:54 lug_3_0.5_two | false
+17:52:02 lug_3_0.5_one | false
+17:56:32 Pronto | false
+out/painel38/fila38.sh: line 9: 34414 Terminated: 15          node out/painel33/serve32.mjs $Q/r$1 8352 > /dev/null 2>&1
+round 1 page, load 1.45 1.18 1.12 17:56:52
+{"draw":"on","run":1,"clocks":{"draws":64,"preview":5987.200000047684,"design":30090.799999952316,"before":2786.5,"surface":1379.8000000715256,"check":19701.600000023842},"when":"2026-12-29T20:58:00.884Z","click_to_result_s":53.97,"volume":"50%","ring":"7.5","marks":"Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward","gpu":["apple","metal-3"],"lighter":"50%","stiff":"56%","numbers":["Filtered compliance: 0.10165","Compliance of the saved part: 0.099126","Check
+round 2 page, load 1.54 1.28 1.16 17:58:20
+{"draw":"on","run":1,"clocks":{"draws":64,"preview":5828.900000095367,"design":28995.5,"before":2775.1999999284744,"surface":1333.8999999761581,"check":18700.600000023842},"when":"2026-12-29T20:59:26.671Z","click_to_result_s":51.82,"volume":"50%","ring":"7.5","marks":"Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward","gpu":["apple","metal-3"],"lighter":"50%","stiff":"56%","numbers":["Filtered compliance: 0.10165","Compliance of the saved part: 0.099126","Chec
+round 2 parts, load 1.05 1.17 1.13 17:59:26
+17:59:27 undefined | false
+17:59:28 lug_3_0.5_one | false
+18:03:42 lug_3_0.5_two | false
+18:05:44 bracket_4_0.3_one | false
+18:07:54 bracket_4_0.3_two | false
+18:08:51 bridge_4_0.3_one | false
+18:10:17 bridge_4_0.3_two | false
+18:11:00 lbeam_4_0.35_one | false
+18:13:13 lbeam_4_0.35_two | false
+18:14:06 mbb_4_0.35_one | false
+18:15:12 mbb_4_0.35_two | false
+18:15:54 cantilever_4_0.3_one | false
+18:17:48 cantilever_4_0.3_two | false
+18:18:44 lug_2_0.5_one | false
+18:20:07 lug_2_0.5_two | false
+18:20:57 crank_384_0.5_one | false
+18:23:11 crank_384_0.5_two | false
+18:24:17 Pronto | false
+round 3 parts, load 1.44 1.06 0.97 18:24:17
+out/painel38/fila38.sh: line 8: 36452 Terminated: 15          node out/painel33/serve32.mjs $Q/r$1 8352 > /dev/null 2>&1
+18:24:18 start | false
+18:24:19 crank_384_0.5_two | false
+18:25:20 crank_384_0.5_one | false
+18:27:35 lug_2_0.5_two | false
+18:28:26 lug_2_0.5_one | false
+18:29:48 cantilever_4_0.3_two | false
+18:30:43 cantilever_4_0.3_one | false
+18:32:41 mbb_4_0.35_two | false
+18:33:23 mbb_4_0.35_one | false
+18:34:29 lbeam_4_0.35_two | false
+18:35:17 lbeam_4_0.35_one | false
+18:37:30 bridge_4_0.3_two | false
+18:38:13 bridge_4_0.3_one | false
+18:39:39 bracket_4_0.3_two | false
+18:40:32 bracket_4_0.3_one | false
+18:42:34 lug_3_0.5_two | false
+18:44:38 lug_3_0.5_one | false
+18:48:57 Pronto | false
+out/painel38/fila38.sh: line 9: 37959 Terminated: 15          node out/painel33/serve32.mjs $Q/r$1 8352 > /dev/null 2>&1
+round 3 page, load 1.33 1.25 1.18 18:49:17
+{"draw":"on","run":1,"clocks":{"draws":65,"preview":5922.399999856949,"design":29404,"before":2788.7000000476837,"surface":1393.7999999523163,"check":18681},"when":"2026-12-29T21:50:23.911Z","click_to_result_s":52.28,"volume":"50%","ring":"7.5","marks":"Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward","gpu":["apple","metal-3"],"lighter":"50%","stiff":"56%","numbers":["Filtered compliance: 0.10165","Compliance of the saved part: 0.099126","Checked by further 
+FIM 18:50:23
+out/painel38/fila38.sh: line 12: 34358 Terminated: 15          node out/painel29/local.mjs $Q/site_t/dist 8793 > /dev/null 2>&1

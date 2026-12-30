@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>viga E</title><pre id="now">pronto</pre>
+<script type="module">
+// Items E and E2 of PROTOCOL.md: beam of the page of Neravox in the present code. run(name, X, Y, Z): 72 steps, radius 1.5, Emin 1e-6, 30%; the record goes to the server of the folder.
+import { BandSimp } from '/src/band.js'; import { viga, rodar } from '/replication/webgpu_cost_and_parts/browser_projects/viga.js';
+const ad = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), l = ad.limits, device = await ad.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: l.maxStorageBufferBindingSize, maxBufferSize: l.maxBufferSize } }), now = document.getElementById('now');
+window.run = async (name, X, Y, Z) => { now.textContent = 'rodando ' + name; const r = await rodar(device, BandSimp, viga(X, Y, Z, .3), 72, { rmin: 1.5, emin: 1e-6 }), x = r.x; delete r.x; const rec = { name, grid: [X, Y, Z], when: new Date().toISOString(), agent: navigator.userAgent, hidden: document.hidden, ...r }; await fetch('/record?name=' + name + '.f32', { method: 'POST', body: x.buffer }); await fetch('/record?name=' + name + '.json', { method: 'POST', body: JSON.stringify(rec) }); now.textContent = 'fim ' + name + ' ' + r.s.toFixed(2) + ' s c ' + r.c; return [name, r.s, r.c, r.cg, r.worst]; };
+window.ready = true;
+</script>

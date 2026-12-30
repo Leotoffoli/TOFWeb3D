@@ -1,5 +1,5 @@
 {
- "file": "out/pecas_extra/bellcrank.TopVoxel",
+ "file": "bellcrank75.TopVoxel",
  "mode": "site",
  "shape": [
   128,
@@ -14,16 +14,16 @@
  "maxit": 300,
  "steps": {
   "70": {
-   "c_logged": 0.3786449730396271,
+   "c_logged": 0.3270428478717804,
    "cg": 8,
-   "relres_logged": 0.0006059045369104281,
+   "relres_logged": 0.0008444884507020761,
    "cold_diff": {
-    "cg": 24,
-    "relres_logged": 0.0009792230674385213
+    "cg": 26,
+    "relres_logged": 0.0008320177080070309
    },
    "cold_direct": {
-    "cg": 24,
-    "relres_logged": 0.0009955126878502393
+    "cg": 26,
+    "relres_logged": 0.000887278647238849
    }
   }
  }

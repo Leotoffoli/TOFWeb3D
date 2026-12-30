@@ -8,7 +8,7 @@ import {memoryOf} from './src/band.js';
 import {Studio} from './src/estudio.js';
 import {surfaceNets} from './src/malha.js';
 import {Vista3D} from './vista3d.js';
-import {BASES,ORDER,READY,baseStl} from './bases.js';
+import {BASES,ORDER,READY,SAMPLE,baseStl} from './bases.js';
 import {TEXTOS,idioma,guardaIdioma,escuro,tema} from './textos.js';
 
 const $=id=>document.getElementById(id),all=q=>[...document.querySelectorAll(q)],set=(id,t)=>{$(id).textContent=t};
@@ -22,7 +22,7 @@ const fmtMem=b=>b<1e9?fmtInt(Math.ceil(b/1e7)*10)+' MB':fmt(b/1e9,1)+' GB';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const why=e=>e.message.startsWith('keep:')?T().err.keep(e.message.slice(5)):T().err[e.message]??e.message;
 
-const TINTS=[[.0,.56,.46],[.86,.27,.18],[.93,.62,.10],[.36,.40,.50]],LABEL={sup:2,load:3,keep:4,void:5},KINDS=['sup','load','keep','void'],DETAIL=[48,64,96,128];
+const TINTS=[[.0,.56,.46],[.86,.27,.18],[.93,.62,.10],[.36,.40,.50]],LABEL={sup:2,load:3,keep:4,void:5},KINDS=['sup','load','keep','void'],DETAIL=[48,64,96,128,192,256,384];
 const beforeColor=()=>escuro()?[.50,.62,.74]:[.60,.70,.79],afterColor=()=>escuro()?[.28,.63,.97]:[.10,.44,.82];
 
 let step='part',views=[],frame,view=0,device=null,fail='',studio=null,gpuName='';
@@ -69,7 +69,7 @@ async function openPart(read,name,base=null){
     if(a.volume<0){for(let i=0;i<m.T.length;i+=3)[m.T[i+1],m.T[i+2]]=[m.T[i+2],m.T[i+1]];a=analyse(m)}
     const next={m,a,seg:patches(m,a),name,base:base?.key,box:base?.box},r=base?.res??res,g=voxels(next,r);   // throws before replacing the current part
     body=next;regions=[];past=[];sel=moving=null;done=null;dirty=true;oneByOne=false;res=r;tool='sup';mode='face';
-    $('volume').value=base?.vol??35;useGrid(g);home();
+    $('volume').value=base?.vol??35;$('ring').value=base?.ring??2;grid=null;useGrid(g);home();
   }catch(e){err=why(e)}
   opening=false;document.body.classList.remove('busy');busyText('');
   if(err){if(body){go('marks');say(err)}else{go('part');$('chooseMsg').textContent=err;$('chooseMsg').hidden=false}}
@@ -84,7 +84,7 @@ window.addEventListener('dragover',e=>e.preventDefault());
 window.addEventListener('dragleave',()=>{if(--over<=0){over=0;$('drop').hidden=true}});
 window.addEventListener('drop',e=>{e.preventDefault();over=0;$('drop').hidden=true;openFile(e.dataTransfer?.files[0])});
 async function openSample(){
-  const ok=await openPart(async()=>{const r=await fetch('./exemplo-balancim.stl');if(!r.ok)throw Error('format');return r.arrayBuffer()},'balancim');
+  const ok=await openPart(async()=>{const r=await fetch('./exemplo-balancim.stl');if(!r.ok)throw Error('format');return r.arrayBuffer()},'balancim',{vol:SAMPLE.vol,ring:Math.round(SAMPLE.ring*res/64)});
   if(!ok)return;
   // the pivot bore is held; the other two bores receive the forces
   for(const [type,o,dir] of [['sup',[28,12,30]],['load',[142,12,24],'-Z'],['load',[40,12,104],'-X']]){
@@ -93,7 +93,7 @@ async function openSample(){
   ready('balancim');
 }
 async function openBase(key,mid){
-  const b=BASES[key],base={key,vol:b.vol};
+  const b=BASES[key],base={key,vol:b.vol,ring:b.ring};
   if(!await openPart(async()=>{const s=baseStl(key,mid);base.box=s.box;base.res=s.res;return s.stl},key,base))return;
   for(const m of b.marks(mid)){const hit=pick(vox.w,m.o,m.d);if(hit)addRegion(m.type,m.how,hit,m)}
   ready(key);
@@ -108,6 +108,7 @@ function voxels(b,r){
   return {grid:g,vox:{w,N,occ:o,n,A:b.a.A}};
 }
 function useGrid(g){
+  const ring=+$('ring').value;if(grid&&ring>2)$('ring').value=Math.round(ring*grid.h/g.grid.h);   // the thickness stays the same when the level of detail changes
   ({grid,vox}=g);frame=[[0,0,0],[...grid.dims]];recover();
   views[0].malha(displayMesh(vox.w,{N:vox.N,A:vox.A}),frame,beforeColor());views[1].quadro=frame;
   describe();marked();warmUp();
@@ -266,7 +267,7 @@ $('brush').oninput=()=>{
 $('brush').onpointerdown=$('brush').onfocus=()=>{if(chosen()?.center)keep()};
 for(const b of all('[data-tog]'))b.onclick=()=>{const v=b.dataset.tog==='1';if(v===oneByOne)return;oneByOne=v;dirty=true;refresh();if(step==='result')ask()};
 for(const b of $('effort').children)b.onclick=()=>{effort=+b.dataset.n;dirty=true;refresh()};
-$('skin').onchange=()=>{dirty=true;refresh()};
+$('skin').onchange=$('ring').oninput=()=>{dirty=true;refresh()};
 async function detail(r){
   if(opening||!body||r===res)return false;
   opening=true;cancel();busyText(T().building);await wait(30);let err='';
@@ -353,7 +354,8 @@ function refresh(){
   for(const b of $('effort').children)b.setAttribute('aria-pressed',+b.dataset.n===effort);
   for(const b of all('[data-tog]'))b.setAttribute('aria-pressed',(b.dataset.tog==='1')===oneByOne);
   const r=chosen();if(r?.center)$('brush').value=Math.round(100*r.radius/longest());$('sizeRow').hidden=!(r?.center||mode==='area'||tool==='void');if(grid)set('sizeVal',fmtSize(r?.center?r.radius:radius()));
-  set('amount',$('volume').value+'%');$('undo').hidden=!past.length||step!=='marks';
+  set('amount',$('volume').value+'%');$('ringRow').hidden=!$('skin').checked;if(grid)set('ringSize',fmtSize($('ring').value*grid.h));
+  $('undo').hidden=!past.length||step!=='marks';
   $('compare').hidden=!has;$('stage').classList.toggle('live',has&&!done.ready);
   $('finer').disabled=DETAIL.indexOf(res)===DETAIL.length-1||!DETAIL.includes(res);
   const m=$('main');m.classList.toggle('stop',run);m.disabled=step==='marks'&&!!need;
@@ -372,7 +374,7 @@ const cancel=()=>{want=null;if(working)halt=true};
 function ask(w={}){if(!device||!body)return;want={...w,refine:w.refine||0};halt=false;if(!working)work()}
 function setup(){
   const of=t=>regions.filter(r=>r.type===t),v=+$('volume').value/100;
-  const b=buildProblem({occ,dims:grid.dims,supports:of('sup').map(r=>r.cov),loads:of('load').map(r=>({cover:r.cov,force:forceOf(r)})),keep:of('keep').map(r=>r.cov),keepInterfaces:$('skin').checked});
+  const b=buildProblem({occ,dims:grid.dims,supports:of('sup').map(r=>r.cov),loads:of('load').map(r=>({cover:r.cov,force:forceOf(r)})),keep:of('keep').map(r=>r.cov),ring:+$('ring').value,keepInterfaces:$('skin').checked});
   const used=b.nPassive/b.nSolid;if(used>v-.05)throw Error('keep:'+Math.ceil((used+.05)*20)*5);
   const p=topVoxelProblem(parseTopVoxel(b.text),{v0Active:v});if(oneByOne&&b.byLoad.length>1)p.cases=loadCases(p,b.byLoad,grid.dims);
   return {raw:b.text,p,dropped:b.dropped};
@@ -421,7 +423,7 @@ async function work(){
       views[1].malha(mesh,frame,afterColor());
       done={...job,text,mesh,o,kept:tv.solid.length,check:checkDesign(job.p,o),hist:[...r.hist],misses:r.relres>1e-3?1:0,change:r.change,relres:r.relres,time:(w.refine?job.time:0)+(performance.now()-t0)/1000,stiff:null};
       say('');refresh();showResult();if(view===0)show(1);
-      const st=await studio.stiffness(o,stale);if(st&&!stale()){done.stiff=st.share;showResult()}
+      const st=await studio.stiffness(o,stale);if(st&&!stale()){done.stiff=st.share;done.checked=st.checked;showResult()}
     }catch(e){
       if(fail||e.message==='gpu'){cancel();done=null;break}
       if(done)say(why(e));else{working=false;halt=false;go('marks',true);say(why(e));dirty=true;return}
@@ -431,15 +433,18 @@ async function work(){
   working=false;halt=false;if(step==='result'&&!done)go('marks',true);
   const text=$('msg').textContent;refresh();if(done&&step==='result'&&text)say(text);
 }
+// distance between the two limits of the check, as a share of the compliance
+const margin=c=>{const e=100*(c.high/c.compliance-1);return e<.01?'< '+fmt(.01,2)+'%':'+'+fmt(e,2)+'%'};
 function showResult(){
   const t=T(),d=done,c=d.check;set('lighter',fmtInt(Math.round(100*(1-d.kept/vox.n)))+'%');
   $('readyNote').hidden=!d.ready;$('stiffBox').hidden=$('stiffNote').hidden=!!d.ready;
-  set('stiff',d.stiff?fmtInt(Math.round(100*d.stiff))+'%':'…');
+  const sure=!d.checked||d.checked.holds&&d.checked.high<=1.01*d.checked.compliance;   // false: the check could not confirm the compliance
+  set('stiff',!d.stiff?'…':sure?fmtInt(Math.round(100*d.stiff))+'%':'–');
   const rows=[[!c.detached,c.detached?t.ck.linkBad:t.ck.link],[!c.loose,c.loose?t.ck.looseBad:t.ck.loose]];
-  if(!d.ready){rows.push([!d.misses,d.misses?t.ck.solveBad:t.ck.solve],[d.change<=.05||'tip',d.change<=.05?t.ck.steady:t.ck.steadyBad]);if(d.dropped)rows.push([false,t.ck.dropped])}
+  if(!d.ready){rows.push([!d.misses,d.misses?t.ck.solveBad:t.ck.solve],[d.change<=.05||'tip',d.change<=.05?t.ck.steady:t.ck.steadyBad]);if(!sure)rows.push([false,t.ck.checkBad]);if(d.dropped)rows.push([false,t.ck.dropped])}
   $('checks').replaceChildren(...rows.map(([ok,x])=>el('li',{className:ok==='tip'?'info':ok?'':'bad'},x)));
   if(d.ready)return;
-  const n=t.num,rowsN=[[n.comp,d.hist.at(-1).toLocaleString(t.locale,{maximumSignificantDigits:5})],[n.steps,fmtInt(d.hist.length)],[n.dx,fmt(d.change,3)],[n.res,d.relres.toExponential(1)],[n.vox,fmtInt(d.kept)+' / '+fmtInt(vox.n)],[n.time,fmt(d.time,1)+' s'],[n.gpu,gpuName||'–']];
+  const n=t.num,rowsN=[[n.comp,d.hist.at(-1).toLocaleString(t.locale,{maximumSignificantDigits:5})],[n.part,d.checked?d.checked.compliance.toLocaleString(t.locale,{maximumSignificantDigits:5}):'…'],[n.sure,d.checked?(sure?margin(d.checked):n.unsure):'…'],[n.steps,fmtInt(d.hist.length)],[n.dx,fmt(d.change,3)],[n.res,d.relres.toExponential(1)],[n.vox,fmtInt(d.kept)+' / '+fmtInt(vox.n)],[n.time,fmt(d.time,1)+' s'],[n.gpu,gpuName||'–']];
   $('nums').replaceChildren(...rowsN.flatMap(([a,b])=>[el('dt',{},a),el('dd',{},b)]));
   const h=d.hist,max=Math.max(...h);$('curve').setAttribute('points',h.map((y,i)=>[(1+298*i/Math.max(1,h.length-1)).toFixed(1),(61-57*y/max).toFixed(1)].join()).join(' '));
 }
@@ -450,7 +455,7 @@ $('ready').onclick=async()=>{
   const key=body.sample;opening=true;busyText(T().reading);
   try{
     const r=await fetch('./'+READY[key]+'.txt');if(!r.ok)throw Error('format');
-    const text=await r.text(),p=topVoxelProblem(parseTopVoxel(BASES[key].make())),tv=parseTopVoxel(text),o=occupancyFrom(p,tv),mesh=shell(o,p,p.crop);
+    const text=await r.text(),part=BASES[key].make(),end=s=>s.indexOf('\nPassive elements:'),p=topVoxelProblem(parseTopVoxel(part.slice(0,end(part))+text.slice(end(text)))),tv=parseTopVoxel(text),o=occupancyFrom(p,tv),mesh=shell(o,p,p.crop);
     views[1].malha(mesh,frame,afterColor());done={ready:true,text,mesh,kept:tv.solid.length,check:checkDesign(p,o)};
   }catch{}
   opening=false;busyText('');if(done){showResult();go('result',true)}

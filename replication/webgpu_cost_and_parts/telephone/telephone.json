@@ -1,0 +1,57 @@
+{
+ "device": "iPhone 13 Pro",
+ "system": "iOS 27.2.1",
+ "page": "page published on 2026-12-29 at 04:21, default settings, MBB beam and then bell crank in one visit, one run of each",
+ "source": "pictures telephone_mbb.jpg and telephone_bell_crank.jpg; TopVoxel files saved on the telephone",
+ "seconds": {
+  "mbb": 2.2,
+  "balancim": 7.1
+ },
+ "runs": {
+  "mbb": {
+   "picture_sent": "2026-12-29 04:34 -0300",
+   "Filtered compliance": "0.609",
+   "Compliance of the saved part": "0.57742",
+   "Checked by further calculations": "< 0.01%",
+   "Steps": "70",
+   "Largest change (Δx)": "0.032",
+   "Relative residual": "3.4e-4",
+   "Voxels kept": "17,203 / 49,152",
+   "Time": "2.2 s",
+   "Graphics card": "apple · apple"
+  },
+  "balancim": {
+   "picture_sent": "2026-12-29 04:35 -0300",
+   "Filtered compliance": "0.48844",
+   "Compliance of the saved part": "0.4456",
+   "Checked by further calculations": "< 0.01%",
+   "Steps": "70",
+   "Largest change (Δx)": "0.176",
+   "Relative residual": "3.8e-4",
+   "Voxels kept": "28,833 / 57,666",
+   "Time": "7.1 s",
+   "Graphics card": "apple · apple"
+  }
+ },
+ "comparison": {
+  "mbb": {
+   "solid": 17203,
+   "exchanged_with_m4": 1,
+   "overlap_m4": 0.9998837479655894,
+   "numbers_that_differ": [
+    "Time",
+    "Graphics card"
+   ]
+  },
+  "balancim": {
+   "solid": 28833,
+   "exchanged_with_m4": 1,
+   "overlap_m4": 0.9999306374419089,
+   "numbers_that_differ": [
+    "Compliance of the saved part",
+    "Time",
+    "Graphics card"
+   ]
+  }
+ }
+}

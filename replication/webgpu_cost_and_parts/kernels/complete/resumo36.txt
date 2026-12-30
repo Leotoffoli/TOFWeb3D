@@ -1,0 +1,17 @@
+m4 one n 27 ratio [0.611, 0.729, 1.063] median times [6.49, 4.53] slower in 1 largest difference of iterations 2 largest relative difference of C 2.6e-06 two rounds equal True misses 0 big/small [10, 0.7152118070601208] [17, 0.7350684783440562]
+m4 two n 27 ratio [0.722, 0.919, 1.089] median times [2.47, 2.33] slower in 6 largest difference of iterations 2 largest relative difference of C 2.2e-06 two rounds equal True misses 0 big/small [10, 0.8561427372848218] [17, 0.9461325231047907]
+m4 failed [] not complete []
+rtx3060 one n 23 ratio [0.609, 0.697, 0.914] median times [3.46, 2.48] slower in 0 largest difference of iterations 4 largest relative difference of C 5.7e-06 two rounds equal True misses 0 big/small [6, 0.6499493303802928] [17, 0.7051366548680945]
+rtx3060 two n 23 ratio [0.814, 0.923, 1.064] median times [2.01, 1.93] slower in 6 largest difference of iterations 2 largest relative difference of C 2.1e-06 two rounds equal True misses 0 big/small [6, 0.9072595893772244] [17, 0.9409915417852277]
+rtx3060 failed ['39182', '39245', '39247', '64444'] not complete []
+m4 parts one n 7 ratio [0.628, 0.69, 0.823] median times [95.3, 65.84] slower in 0 largest difference of iterations 4 largest relative difference of C 4.0e-07 two rounds equal True misses 0 big/small [7, 0.68966785185922] [0, None]
+m4 parts two n 7 ratio [0.752, 0.779, 0.889] median times [23.19, 18.39] slower in 0 largest difference of iterations 2 largest relative difference of C 1.6e-06 two rounds equal True misses 0 big/small [7, 0.7794927228592355] [0, None]
+m4 parts failed [] not complete []
+m4 fields {'K0': 54, 'K1': 54} largest error (%) {'K0': 0.006600429616110404, 'K1': 0.006651901332554999} residuals 4.927482891499543e-11 least overlap 0.9987915210503968 largest change of the binary compliance 8.464086662884895e-06 checks True
+rtx3060 fields {'K0': 46, 'K1': 46} largest error (%) {'K0': 0.005823823585870969, 'K1': 0.005809927821065486} residuals 4.7968629276286707e-11 least overlap 0.9987915210503968 largest change of the binary compliance 9.130777592791794e-06 checks True
+m4 parts fields {'K0': 0, 'K1': 14} largest error (%) {'K1': 0.0034628540138359476} residuals 0 least overlap 0.999951604418727 largest change of the binary compliance 3.2447437683380542e-06 checks True
+share of the first steps m4 {('one', 'K0'): 0.08005665427895735, ('one', 'K1'): 0.07382097359318317, ('two', 'K0'): 0.25101423143795487, ('two', 'K1'): 0.32878626016928264} rtx {('one', 'K0'): 0.09581811756390625, ('one', 'K1'): 0.11024904214559392, ('two', 'K0'): 0.3994638069705095, ('two', 'K1'): 0.4364419821483531} parts {('one', 'K0'): 0.03242983579002422, ('one', 'K1'): 0.029911955781724182, ('two', 'K0'): 0.14000158462461373, ('two', 'K1'): 0.2366596406564001}
+accuracy kept True
+worst error K1 0.006651901332554999 K0 0.006600429616110404 least overlap 0.9987915210503968
+parts, coarse start: gain by the rule True 0.22050727714076446
+parts, K0 in Node.js in this session over Chrome in the earlier one 1.1374442543613532 1.7267705124874753

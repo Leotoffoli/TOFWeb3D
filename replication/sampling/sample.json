@@ -1,0 +1,244 @@
+{
+ "files": [
+  {
+   "rank": 1,
+   "file": "311321",
+   "sha256": "f3c7c6e700a6d417934f9efaa103d61e075a563d32bce9a322186b0f64b02ddb",
+   "active_voxels": 253199,
+   "fixed_nodes": 2776,
+   "status": "used"
+  },
+  {
+   "rank": 2,
+   "file": "60222",
+   "sha256": "f1432cbcbd6f49f100d47345304b613a36d859b120fc0298e4e9f453cdac601f",
+   "active_voxels": 74614,
+   "fixed_nodes": 1134,
+   "status": "used"
+  },
+  {
+   "rank": 3,
+   "file": "37972",
+   "sha256": "2b3c20c683bd1e750b32dce03ed66dce4b37755e22eb220633111b77e9ce6232",
+   "active_voxels": 152992,
+   "fixed_nodes": 7692,
+   "status": "used"
+  },
+  {
+   "rank": 4,
+   "file": "48131",
+   "sha256": "f935360e68f1a46464aa4881f008998cd2babdd3fd1d253d4fb46f9e23dfc449",
+   "active_voxels": 237073,
+   "fixed_nodes": 503,
+   "status": "used"
+  },
+  {
+   "rank": 5,
+   "file": "1179043",
+   "sha256": "4ff038c3a6f33e04d498e7d54472ef2af331281170085adb8a9f9a73f353bf5b",
+   "active_voxels": 25279,
+   "fixed_nodes": 2442,
+   "status": "used"
+  },
+  {
+   "rank": 6,
+   "file": "39202",
+   "sha256": "797ff4a6911e6609cc72f35d59328806cf4afae80c1691f4ac7771c2ec67c343",
+   "active_voxels": 185943,
+   "fixed_nodes": 3006,
+   "status": "used"
+  },
+  {
+   "rank": 7,
+   "file": "85116",
+   "sha256": "d191c56981a48ef0332f6bbacc4f50fe57b341b3e9d43a49282a739898ee6c21",
+   "active_voxels": 152682,
+   "fixed_nodes": 1198,
+   "status": "used"
+  },
+  {
+   "rank": 8,
+   "file": "43149",
+   "sha256": "9f41599cb94a7ce9bb229fbf5e6ebc3f06f82b447b6a586deb9649e2b8aeafab",
+   "active_voxels": 198077,
+   "fixed_nodes": 882,
+   "status": "used"
+  },
+  {
+   "rank": 9,
+   "file": "39182",
+   "sha256": "9e6bf3046247884ffbcd31c4bc40a0136a5394719155f07d77e051e523d2b0cd",
+   "active_voxels": 419714,
+   "fixed_nodes": 9509,
+   "status": "used"
+  },
+  {
+   "rank": 10,
+   "file": "82257",
+   "sha256": "d2c9a0429983bedb37765e64a8e616ffb402d2da33cc643041e8070c964aad67",
+   "active_voxels": 256393,
+   "fixed_nodes": 4791,
+   "status": "used"
+  },
+  {
+   "rank": 11,
+   "file": "39179",
+   "sha256": "ce09ee16b9d0744900a9390cca9bcd2381946da4c282547374550cc102279482",
+   "active_voxels": 195886,
+   "fixed_nodes": 14493,
+   "status": "used"
+  },
+  {
+   "rank": 12,
+   "file": "498714",
+   "sha256": "89cd4402322f5ff6996752e838d825d8a7ccc526a90efafb3628a7eceaa2197f",
+   "active_voxels": 188260,
+   "fixed_nodes": 2169,
+   "status": "used"
+  },
+  {
+   "rank": 13,
+   "file": "100037",
+   "sha256": "ca7ef1645e6ad90f271edd59e0ba9873a23b179c2d2a33dc0d9979d270b2de2a",
+   "active_voxels": 260195,
+   "fixed_nodes": 293,
+   "status": "used"
+  },
+  {
+   "rank": 14,
+   "file": "86849",
+   "sha256": "bcbf021bc4692fcec976ea3a34a3a455c730bf3334ff1045a80708c418ed379f",
+   "active_voxels": 543954,
+   "fixed_nodes": 1310,
+   "status": "used"
+  },
+  {
+   "rank": 15,
+   "file": "39245",
+   "sha256": "1218051a23517ca34f95ad58ceca3116d1f2c70fa836e03619fb666d0f02c9d7",
+   "active_voxels": 255861,
+   "fixed_nodes": 1560,
+   "status": "used"
+  },
+  {
+   "rank": 16,
+   "file": "238421",
+   "sha256": "2e49180a6f17f10ec38a493dbd9222ad52237015c2a61237de4ef09823da9e8d",
+   "active_voxels": 230048,
+   "fixed_nodes": 5307,
+   "status": "used"
+  },
+  {
+   "rank": 17,
+   "file": "444375",
+   "sha256": "4d43567db88e6f75f3e7a8b24205d882cc177511eb4a23bb07f1f1faebd76ab8",
+   "active_voxels": 393764,
+   "fixed_nodes": 508,
+   "status": "discarded: the reference run was stopped at step 92"
+  },
+  {
+   "rank": 18,
+   "file": "138557",
+   "sha256": "f0891686edc0e6904daac2ec2bd8bc5fece367f241b90d93d52095a63472cad1",
+   "active_voxels": 76141,
+   "fixed_nodes": 334,
+   "status": "used"
+  },
+  {
+   "rank": 19,
+   "file": "39247",
+   "sha256": "84726b3cefe5ae8885d9f00bebecbbab56fc56d60ac76995232fafca31c32524",
+   "active_voxels": 309121,
+   "fixed_nodes": 762,
+   "status": "used"
+  },
+  {
+   "rank": 20,
+   "file": "79828",
+   "sha256": "c5e93739edd2c8cf734e8791c3abbe156274733c13bafc61cf869180a6e4dcdc",
+   "active_voxels": 96744,
+   "fixed_nodes": 7212,
+   "status": "used"
+  },
+  {
+   "rank": 21,
+   "file": "37772",
+   "sha256": "3117f7bb0c7b6beaf3acf0004fa03fffd8c02d78f86b9c12671cf3fa10fa4d5a",
+   "active_voxels": 593403,
+   "fixed_nodes": 1822,
+   "status": "used"
+  },
+  {
+   "rank": 22,
+   "file": "64444",
+   "sha256": "a0ea40ac308e8d4d0d2d6603271f04a74ec1cbb559cbce78102967ffe166f7cf",
+   "active_voxels": 353020,
+   "fixed_nodes": 962,
+   "status": "used"
+  },
+  {
+   "rank": 23,
+   "file": "37968",
+   "sha256": "489c689a36e5074124998676d5013b933f5ca27a39946ac01b2c9145e71f0906",
+   "active_voxels": 241749,
+   "fixed_nodes": 1675,
+   "status": "used"
+  },
+  {
+   "rank": 24,
+   "file": "150242",
+   "sha256": "93967cc46c29261224c1d06e0f27581a96a630de54418d077a071ad77400e299",
+   "active_voxels": 261961,
+   "fixed_nodes": 1062,
+   "status": "used"
+  },
+  {
+   "rank": 25,
+   "file": "237738",
+   "sha256": "4b845cca62af66f1f09697e7203045e117cb23878ab7a0024ce2b4de78e6c1d5",
+   "active_voxels": 57845,
+   "fixed_nodes": 1678,
+   "status": "used"
+  },
+  {
+   "rank": 26,
+   "file": "42940",
+   "sha256": "a2f67b5f90a581f0784a569b256f97a2b7197ac92bf7e5d8b048fa07f9a78163",
+   "active_voxels": 54979,
+   "fixed_nodes": 724,
+   "status": "discarded: the reference design left loaded nodes without material"
+  },
+  {
+   "rank": 27,
+   "file": "80908",
+   "sha256": "34d60859a25dcbf8c16dafb334e8ab18453a9758522b6bab1771eee66dbe2acf",
+   "active_voxels": 89947,
+   "fixed_nodes": 1232,
+   "status": "used"
+  },
+  {
+   "rank": 28,
+   "file": "80941",
+   "sha256": "ea9e58a91d55b9cc3139c3ac3bede52c3b600e8eda3dc49eff3314d9ef369714",
+   "active_voxels": 47782,
+   "fixed_nodes": 736,
+   "status": "discarded: the reference design left loaded nodes without material"
+  },
+  {
+   "rank": 29,
+   "file": "100035",
+   "sha256": "7cf597249d2681ff6989d4ac14cc179be4b214ed83ee8b50b810eca65393efbd",
+   "active_voxels": 185038,
+   "fixed_nodes": 3233,
+   "status": "used"
+  },
+  {
+   "rank": 30,
+   "file": "60745",
+   "sha256": "563338692288981fdd31f28096f35e1b1aec6b3ba271e50b61c779fbe36c9805",
+   "active_voxels": 173761,
+   "fixed_nodes": 2423,
+   "status": "used"
+  }
+ ]
+}

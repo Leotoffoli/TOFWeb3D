@@ -1,16 +1,18 @@
 import fs from 'node:fs';
-import {surfaceNets} from '../../../src/malha.js';
-import {parseTopVoxel,topVoxelProblem,occupancyFrom} from '../../../src/topvoxel.js';
+import {surfaceNets} from '../../src/malha.js';
+import {parseTopVoxel,topVoxelProblem,occupancyFrom} from '../../src/topvoxel.js';
 const w=1140,h=894,read=p=>fs.readFileSync(p,'utf8'),A='../';
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=a=>a.map(x=>x/Math.hypot(...a));
-for(const [id,az,el] of [['lug',-.48,.31],['43149',-.65,.42],['39202',-.65,.42]]){
+const only=process.argv.slice(2);
+for(const [id,az,el] of [['lug',-.48,.31],['237738',-.6,.38],['39202',1.4,.3]]){
+ if(only.length&&!only.includes(id))continue;
  const file='thingi_'+id+'.TopVoxel';
- const a=read(id=='lug'?'lug/olhal.TopVoxel':'../../../parts/'+file);
+ const a=read(id=='lug'?'../lug/lug_load1.TopVoxel':'../../parts/'+file);
  const p=topVoxelProblem(parseTopVoxel(a)),dims=[p.nx,p.ny,p.nz];
  const u=[Math.cos(az),0,-Math.sin(az)],v=[-Math.sin(az)*Math.sin(el),Math.cos(el),-Math.cos(az)*Math.sin(el)],z=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)];
  const project=t=>[dot(t,u),-dot(t,v),dot(t,z)];
  let center,scale;
- let inputs=id=='lug'?[a,read('lug/otimizado.TopVoxel')]:[a,read(A+'xl200/thingi_'+id+'/xl200.TopVoxel'),read(A+'jz/thingi_'+id+'/full.TopVoxel')];
+ let inputs=id=='lug'?[a,read('../lug/full_design.TopVoxel')]:[a,read(A+'designs/'+id+'/reference.TopVoxel'),read(A+'designs/'+id+'/full.TopVoxel')];
  for(let [j,s] of inputs.entries()){
   let occ=occupancyFrom(p,parseTopVoxel(s)),{pos,nrm,idx}=surfaceNets(dims,occ,{blur:1});
   let col=j===0?[164,182,194]:j===inputs.length-1?[38,129,175]:[80,99,122];
@@ -25,7 +27,7 @@ for(const [id,az,el] of [['lug',-.48,.31],['43149',-.65,.42],['39202',-.65,.42]]
   if(!j){center=lo.map((x,i)=>(x+hi[i])/2);scale=.94*Math.min(w/(hi[0]-lo[0]),h/(hi[1]-lo[1]));}
   const xy=t=>[(t[0]-center[0])*scale+w/2,(t[1]-center[1])*scale+h/2];
   for(let t of P)[t[0],t[1]]=xy(t);
-  if(id=='lug'&&!j)fs.writeFileSync('lug.json',JSON.stringify([[66,61,15],[84,85,15],[13,6,52],[99,6,52],[99,6,12],[13,6,12]].map(t=>xy(project(t)))));
+  if(id=='lug'&&!j)fs.writeFileSync('lug.json',JSON.stringify([[66,61,15],[84,85,15],[48,85,15],[13,6,52],[99,6,52],[99,6,12],[13,6,12]].map(t=>xy(project(t)))));
   let D=new Float32Array(w*h).fill(-10000),pix=new Uint8ClampedArray(3*w*h).fill(255);
   for(let i=0;i<idx.length;i+=3){
    let A=P[idx[i]],B=P[idx[i+1]],C=P[idx[i+2]],dx=B[0]-A[0],dy=B[1]-A[1],ex=C[0]-A[0],ey=C[1]-A[1],det=dx*ey-dy*ex;

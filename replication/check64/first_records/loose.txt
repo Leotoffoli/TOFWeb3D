@@ -1,0 +1,3 @@
+loose_0.01 difference inside  f.u 0.000443% low -0.000000% high 0.000001% | single low 0.000061% high 0.000083% | 96 + 107 ms 
+loose_0.0001 difference inside  f.u 0.002080% low -0.000000% high 0.000004% | single low 0.003071% high 0.006217% | 152 + 179 ms 
+loose_0.000001 difference inside  f.u 0.137170% low -0.000102% high 0.000477% | single low -0.084390% high -0.439951% | 224 + 50 ms reference 2.5e-9

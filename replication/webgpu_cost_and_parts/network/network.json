@@ -1,0 +1,169 @@
+{
+ "when": "2026-12-28T23:36:30.921Z",
+ "part": "l_beam.stl",
+ "bytes": 1084,
+ "marks": "Support\nForce\nDown\nUp\nPush the face\nPull the face\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward",
+ "ready": true,
+ "numbers": [
+  "Filtered compliance: 4.8875",
+  "Compliance of the saved part: 4.3288",
+  "Checked by further calculations: < 0.01%",
+  "Steps: 70",
+  "Largest change (Δx): 0.182",
+  "Relative residual: 9.2e-4",
+  "Voxels kept: 14,851 / 42,432",
+  "Time: 3.4 s",
+  "Graphics card: apple · metal-3"
+ ],
+ "saved": 1,
+ "requests": {
+  "opening": 11
+ },
+ "received": 250048,
+ "after": [],
+ "log": [
+  {
+   "t": 22,
+   "phase": "opening",
+   "kind": "Document",
+   "method": "GET",
+   "url": "http://localhost:8792/app.html",
+   "body": false
+  },
+  {
+   "t": 43,
+   "phase": "opening",
+   "kind": "Stylesheet",
+   "method": "GET",
+   "url": "http://localhost:8792/style.css",
+   "body": false
+  },
+  {
+   "t": 43,
+   "phase": "opening",
+   "kind": "Script",
+   "method": "GET",
+   "url": "http://localhost:8792/theme.js",
+   "body": false
+  },
+  {
+   "t": 43,
+   "phase": "opening",
+   "kind": "Script",
+   "method": "GET",
+   "url": "http://localhost:8792/app.js",
+   "body": false
+  },
+  {
+   "t": 43,
+   "phase": "opening",
+   "received": 8996
+  },
+  {
+   "t": 44,
+   "phase": "opening",
+   "received": 18678
+  },
+  {
+   "t": 44,
+   "phase": "opening",
+   "received": 475
+  },
+  {
+   "t": 56,
+   "phase": "opening",
+   "received": 137894
+  },
+  {
+   "t": 104,
+   "phase": "opening",
+   "kind": "Image",
+   "method": "GET",
+   "url": "http://localhost:8792/img/cantilever.webp",
+   "body": false
+  },
+  {
+   "t": 104,
+   "phase": "opening",
+   "kind": "Image",
+   "method": "GET",
+   "url": "http://localhost:8792/img/mbb.webp",
+   "body": false
+  },
+  {
+   "t": 105,
+   "phase": "opening",
+   "kind": "Image",
+   "method": "GET",
+   "url": "http://localhost:8792/img/lbeam.webp",
+   "body": false
+  },
+  {
+   "t": 105,
+   "phase": "opening",
+   "kind": "Image",
+   "method": "GET",
+   "url": "http://localhost:8792/img/ponte.webp",
+   "body": false
+  },
+  {
+   "t": 105,
+   "phase": "opening",
+   "kind": "Image",
+   "method": "GET",
+   "url": "http://localhost:8792/img/biela.webp",
+   "body": false
+  },
+  {
+   "t": 105,
+   "phase": "opening",
+   "kind": "Image",
+   "method": "GET",
+   "url": "http://localhost:8792/img/suporte.webp",
+   "body": false
+  },
+  {
+   "t": 105,
+   "phase": "opening",
+   "kind": "Image",
+   "method": "GET",
+   "url": "http://localhost:8792/img/balancim.webp",
+   "body": false
+  },
+  {
+   "t": 106,
+   "phase": "opening",
+   "received": 11203
+  },
+  {
+   "t": 107,
+   "phase": "opening",
+   "received": 12023
+  },
+  {
+   "t": 110,
+   "phase": "opening",
+   "received": 10779
+  },
+  {
+   "t": 111,
+   "phase": "opening",
+   "received": 15391
+  },
+  {
+   "t": 111,
+   "phase": "opening",
+   "received": 12273
+  },
+  {
+   "t": 112,
+   "phase": "opening",
+   "received": 12315
+  },
+  {
+   "t": 112,
+   "phase": "opening",
+   "received": 10021
+  }
+ ]
+}

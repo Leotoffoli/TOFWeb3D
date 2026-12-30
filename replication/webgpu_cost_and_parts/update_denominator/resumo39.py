@@ -1,0 +1,14 @@
+"""Item AD: reads the records of denominador39.mjs and writes the sentence of the article and the paragraph of the supplement. Usage: python3 out/painel39/resumo39.py"""
+import json; from pathlib import Path
+J = lambda f: json.loads(Path(f).read_text()); D = {n: J(f'out/painel39/denominador/{n}.json') for n in ('crank_384_0.5', 'bridge_4_0.3')}; F = {n: J(f'out/painel38/filtro/{n}.json') for n in D}
+for n, d in D.items():
+    a, b = d['runs']; assert (a['denominator'], b['denominator'], b['low'], b['high']) == ('filtered volume', 'one', 1, 1) and d['steps'] == 60 and a['kept'] == b['kept'] and a['holds'] and b['holds'] and not a['misses'] + b['misses'] and not a['design']['detached'] + b['design']['detached']
+    assert a['C'] == F[n]['runs'][0]['C'] and a['Cbin'] == F[n]['runs'][0]['Cbin'], n      # the first run repeats item AC
+    print(n, 'dC', d['dC'], 'dCbin', d['dCbin'], 'overlap', d['overlap'], 'change', a['change'], b['change'], 'filtered', [100*(r['meanFiltered']/d['V']-1) for r in (a, b)], 'range of the denominator', a['low'], a['high'], 'loose', a['design']['loose'], b['design']['loose'])
+c, b = (D[n]['dCbin'] for n in D); cf, bf = (D[n]['dC'] for n in D)
+top = max(abs(c), abs(b)); assert top < .04 and D['bridge_4_0.3']['dCbin'] < 0 and D['crank_384_0.5']['dCbin'] < 0
+dx = {f"{r['change']:.3f}" for d in D.values() for r in d['runs']}; assert dx == {'0.200'}
+S = " Both choices were tested on two structural parts. With the constraint on the filtered densities instead, the compliance of the binary designs rose by 0.2 and 0.3\\%; with the derivative of Eq.~\\eqref{eq:problem}, which is one for every free element, it changed by less than 0.04\\% (Section~S4.1)."
+P = f"A further test therefore changed the denominator. The same two parts were optimized with that of the article and with one for every free element, the derivative of the constraint of Eq.~(1), under the constraint of Eq.~(1) in both cases. The denominator of the article lay between {min(d['runs'][0]['low'] for d in D.values()):.2f} and {max(d['runs'][0]['high'] for d in D.values()):.2f}. With a denominator of one, the filtered compliance of the last step changed by ${cf:+.2f}$\\% in the bell crank and ${bf:+.2f}$\\% in the bridge, and the compliance of the binary designs by ${c:+.3f}$ and ${b:+.3f}$\\%. The designs overlapped by {D['crank_384_0.5']['overlap']:.3f} and {D['bridge_4_0.3']['overlap']:.3f}. All runs ended after 60 steps with $\\Delta x$ at the move limit, so the test compares designs that had not converged, on two parts only."
+R = f"O denominador também foi testado: com a derivada exata da Eq. (1), igual a 1 em todo elemento livre, a compliance dos dois projetos muda menos de 0,04 %."
+Path('out/painel39/den_frase.txt').write_text(S+'\n'); Path('out/painel39/den_paragrafo.txt').write_text(P+'\n'); Path('out/painel39/den_resposta.txt').write_text(R+'\n'); print(S); print(P); print(R)

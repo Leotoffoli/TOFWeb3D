@@ -1,0 +1,628 @@
+==========================Displaying Inputs==========================
+..............................................Volume Fraction: 0.4000
+..........................................Filter Radius: 1.7321 Cells
+................................................Cell Size: 1.0000e+00
+...............................................#MGCG Iterations:  800
+.....................................................V-cycle:Adapted
+...............................................Non-dyadic Strategy: 1
+...........................................Youngs Modulus: 1.0000e+00
+....................................Youngs Modulus (Min.): 1.0000e-06
+...........................................Poissons Ratio: 3.0000e-01
+Preparing Voxel-based FEA Model Costs        0.6s
+Mesh Hierarchy...
+             #Resolutions         #Elements   #DOFs
+...Level 1:  104 x   96 x  136      260195      884796
+...Level 2:   26 x   24 x   34        5608       23619
+...Level 3:   13 x   12 x   17         779        4206
+CG solver converged at iteration  169 to a solution with relative residual    9.365870e-04
+Compliance of Fully Solid Domain:     5.501442e+01
+ It.:    0 Assembling Time: 0.581501s; Solver Time: 112.817s.
+CG solver converged at iteration  169 to a solution with relative residual    9.421371e-04
+ It.:   1 Obj.:  8.59587702e+02 Vol.:4.0000e-01 Sharp.:8.2944e-01 Cons.:-1.51e-12 Ch.:2.00e-01
+ It.: 1 (Time)... Total per-It.: 1.05e+02s; Assemb.: 1.50e+00s; CG: 1.02e+02s; Opti.: 9.75e-01s; Filtering: 4.55e-01s.
+CG solver converged at iteration  162 to a solution with relative residual    9.645953e-04
+ It.:   2 Obj.:  2.68966686e+02 Vol.:4.0000e-01 Sharp.:5.4995e-01 Cons.:-5.15e-08 Ch.:2.00e-01
+ It.: 2 (Time)... Total per-It.: 1.02e+02s; Assemb.: 7.72e-01s; CG: 9.95e+01s; Opti.: 9.42e-01s; Filtering: 4.87e-01s.
+CG solver converged at iteration   89 to a solution with relative residual    9.315913e-04
+ It.:   3 Obj.:  1.20093758e+02 Vol.:4.0000e-01 Sharp.:3.3388e-01 Cons.:-8.94e-08 Ch.:2.00e-01
+ It.: 3 (Time)... Total per-It.: 5.07e+01s; Assemb.: 7.38e-01s; CG: 4.85e+01s; Opti.: 9.42e-01s; Filtering: 5.32e-01s.
+CG solver converged at iteration   89 to a solution with relative residual    8.913110e-04
+ It.:   4 Obj.:  6.93783640e+01 Vol.:4.0000e-01 Sharp.:2.7086e-01 Cons.:-1.89e-07 Ch.:2.00e-01
+ It.: 4 (Time)... Total per-It.: 5.00e+01s; Assemb.: 7.68e-01s; CG: 4.77e+01s; Opti.: 1.07e+00s; Filtering: 4.92e-01s.
+CG solver converged at iteration   87 to a solution with relative residual    9.805333e-04
+ It.:   5 Obj.:  6.53502925e+01 Vol.:4.0000e-01 Sharp.:2.1749e-01 Cons.:-2.33e-07 Ch.:2.00e-01
+ It.: 5 (Time)... Total per-It.: 4.77e+01s; Assemb.: 7.73e-01s; CG: 4.55e+01s; Opti.: 9.44e-01s; Filtering: 4.81e-01s.
+CG solver converged at iteration   95 to a solution with relative residual    9.655645e-04
+ It.:   6 Obj.:  6.38827155e+01 Vol.:4.0000e-01 Sharp.:1.8256e-01 Cons.:-2.78e-07 Ch.:2.00e-01
+ It.: 6 (Time)... Total per-It.: 4.99e+01s; Assemb.: 7.60e-01s; CG: 4.79e+01s; Opti.: 8.67e-01s; Filtering: 4.32e-01s.
+CG solver converged at iteration   89 to a solution with relative residual    9.730322e-04
+ It.:   7 Obj.:  6.30419027e+01 Vol.:4.0000e-01 Sharp.:1.5815e-01 Cons.:-3.57e-07 Ch.:2.00e-01
+ It.: 7 (Time)... Total per-It.: 4.66e+01s; Assemb.: 7.75e-01s; CG: 4.45e+01s; Opti.: 9.33e-01s; Filtering: 3.98e-01s.
+CG solver converged at iteration   92 to a solution with relative residual    9.724395e-04
+ It.:   8 Obj.:  6.25428218e+01 Vol.:4.0000e-01 Sharp.:1.4065e-01 Cons.:-4.08e-07 Ch.:2.00e-01
+ It.: 8 (Time)... Total per-It.: 5.10e+01s; Assemb.: 7.61e-01s; CG: 4.89e+01s; Opti.: 9.09e-01s; Filtering: 4.87e-01s.
+CG solver converged at iteration   86 to a solution with relative residual    9.841043e-04
+ It.:   9 Obj.:  6.21996766e+01 Vol.:4.0000e-01 Sharp.:1.2782e-01 Cons.:-4.50e-07 Ch.:2.00e-01
+ It.: 9 (Time)... Total per-It.: 4.57e+01s; Assemb.: 7.89e-01s; CG: 4.34e+01s; Opti.: 9.86e-01s; Filtering: 4.99e-01s.
+CG solver converged at iteration   86 to a solution with relative residual    9.357184e-04
+ It.:  10 Obj.:  6.19628920e+01 Vol.:4.0000e-01 Sharp.:1.1940e-01 Cons.:-4.67e-07 Ch.:2.00e-01
+ It.: 10 (Time)... Total per-It.: 4.57e+01s; Assemb.: 7.39e-01s; CG: 4.34e+01s; Opti.: 1.01e+00s; Filtering: 4.86e-01s.
+CG solver converged at iteration   84 to a solution with relative residual    8.933511e-04
+ It.:  11 Obj.:  6.18098262e+01 Vol.:4.0000e-01 Sharp.:1.1419e-01 Cons.:-4.32e-07 Ch.:1.35e-01
+ It.: 11 (Time)... Total per-It.: 4.46e+01s; Assemb.: 7.58e-01s; CG: 4.25e+01s; Opti.: 9.06e-01s; Filtering: 4.51e-01s.
+CG solver converged at iteration   80 to a solution with relative residual    9.294506e-04
+ It.:  12 Obj.:  6.17128255e+01 Vol.:4.0000e-01 Sharp.:1.1080e-01 Cons.:-4.30e-07 Ch.:1.15e-01
+ It.: 12 (Time)... Total per-It.: 4.72e+01s; Assemb.: 7.46e-01s; CG: 4.50e+01s; Opti.: 9.62e-01s; Filtering: 4.73e-01s.
+CG solver converged at iteration   78 to a solution with relative residual    9.382510e-04
+ It.:  13 Obj.:  6.16483427e+01 Vol.:4.0000e-01 Sharp.:1.0851e-01 Cons.:-4.43e-07 Ch.:9.26e-02
+ It.: 13 (Time)... Total per-It.: 3.98e+01s; Assemb.: 7.37e-01s; CG: 3.78e+01s; Opti.: 8.41e-01s; Filtering: 4.13e-01s.
+CG solver converged at iteration   74 to a solution with relative residual    9.297991e-04
+ It.:  14 Obj.:  6.16025565e+01 Vol.:4.0000e-01 Sharp.:1.0689e-01 Cons.:-4.60e-07 Ch.:8.60e-02
+ It.: 14 (Time)... Total per-It.: 3.84e+01s; Assemb.: 7.37e-01s; CG: 3.65e+01s; Opti.: 8.17e-01s; Filtering: 4.28e-01s.
+CG solver converged at iteration   57 to a solution with relative residual    9.626331e-04
+ It.:  15 Obj.:  6.15682497e+01 Vol.:4.0000e-01 Sharp.:1.0570e-01 Cons.:-4.18e-07 Ch.:9.25e-02
+ It.: 15 (Time)... Total per-It.: 2.71e+01s; Assemb.: 7.60e-01s; CG: 2.52e+01s; Opti.: 7.88e-01s; Filtering: 3.60e-01s.
+CG solver converged at iteration   70 to a solution with relative residual    9.379824e-04
+ It.:  16 Obj.:  6.15415381e+01 Vol.:4.0000e-01 Sharp.:1.0482e-01 Cons.:-3.61e-07 Ch.:9.60e-02
+ It.: 16 (Time)... Total per-It.: 3.28e+01s; Assemb.: 7.20e-01s; CG: 3.08e+01s; Opti.: 8.42e-01s; Filtering: 3.68e-01s.
+CG solver converged at iteration   44 to a solution with relative residual    9.806820e-04
+ It.:  17 Obj.:  6.15202635e+01 Vol.:4.0000e-01 Sharp.:1.0415e-01 Cons.:-3.53e-07 Ch.:9.77e-02
+ It.: 17 (Time)... Total per-It.: 2.13e+01s; Assemb.: 7.13e-01s; CG: 1.94e+01s; Opti.: 7.76e-01s; Filtering: 3.51e-01s.
+CG solver converged at iteration   47 to a solution with relative residual    9.879934e-04
+ It.:  18 Obj.:  6.15034294e+01 Vol.:4.0000e-01 Sharp.:1.0368e-01 Cons.:-3.63e-07 Ch.:9.01e-02
+ It.: 18 (Time)... Total per-It.: 2.26e+01s; Assemb.: 7.15e-01s; CG: 2.07e+01s; Opti.: 7.98e-01s; Filtering: 3.87e-01s.
+CG solver converged at iteration   42 to a solution with relative residual    9.583209e-04
+ It.:  19 Obj.:  6.14900833e+01 Vol.:4.0000e-01 Sharp.:1.0335e-01 Cons.:-3.17e-07 Ch.:8.42e-02
+ It.: 19 (Time)... Total per-It.: 1.93e+01s; Assemb.: 6.99e-01s; CG: 1.76e+01s; Opti.: 6.52e-01s; Filtering: 3.51e-01s.
+CG solver converged at iteration   41 to a solution with relative residual    9.574985e-04
+ It.:  20 Obj.:  6.14794495e+01 Vol.:4.0000e-01 Sharp.:1.0312e-01 Cons.:-2.63e-07 Ch.:7.67e-02
+ It.: 20 (Time)... Total per-It.: 1.80e+01s; Assemb.: 6.68e-01s; CG: 1.63e+01s; Opti.: 7.07e-01s; Filtering: 3.34e-01s.
+CG solver converged at iteration   39 to a solution with relative residual    9.748349e-04
+ It.:  21 Obj.:  6.14710959e+01 Vol.:4.0000e-01 Sharp.:1.0298e-01 Cons.:-2.46e-07 Ch.:7.20e-02
+ It.: 21 (Time)... Total per-It.: 1.71e+01s; Assemb.: 6.52e-01s; CG: 1.54e+01s; Opti.: 7.15e-01s; Filtering: 3.24e-01s.
+CG solver converged at iteration   39 to a solution with relative residual    9.556874e-04
+ It.:  22 Obj.:  6.14643944e+01 Vol.:4.0000e-01 Sharp.:1.0288e-01 Cons.:-2.34e-07 Ch.:7.16e-02
+ It.: 22 (Time)... Total per-It.: 1.71e+01s; Assemb.: 6.58e-01s; CG: 1.55e+01s; Opti.: 6.54e-01s; Filtering: 3.19e-01s.
+CG solver converged at iteration   37 to a solution with relative residual    9.808793e-04
+ It.:  23 Obj.:  6.14590505e+01 Vol.:4.0000e-01 Sharp.:1.0283e-01 Cons.:-2.37e-07 Ch.:7.04e-02
+ It.: 23 (Time)... Total per-It.: 1.85e+01s; Assemb.: 6.54e-01s; CG: 1.68e+01s; Opti.: 7.16e-01s; Filtering: 3.56e-01s.
+CG solver converged at iteration   37 to a solution with relative residual    9.643081e-04
+ It.:  24 Obj.:  6.14547318e+01 Vol.:4.0000e-01 Sharp.:1.0280e-01 Cons.:-2.13e-07 Ch.:6.88e-02
+ It.: 24 (Time)... Total per-It.: 1.66e+01s; Assemb.: 6.75e-01s; CG: 1.48e+01s; Opti.: 7.05e-01s; Filtering: 3.63e-01s.
+CG solver converged at iteration   35 to a solution with relative residual    9.837699e-04
+ It.:  25 Obj.:  6.14512698e+01 Vol.:4.0000e-01 Sharp.:1.0278e-01 Cons.:-2.22e-07 Ch.:6.79e-02
+ It.: 25 (Time)... Total per-It.: 1.58e+01s; Assemb.: 6.67e-01s; CG: 1.41e+01s; Opti.: 6.56e-01s; Filtering: 3.27e-01s.
+CG solver converged at iteration   35 to a solution with relative residual    9.938962e-04
+ It.:  26 Obj.:  6.14483334e+01 Vol.:4.0000e-01 Sharp.:1.0278e-01 Cons.:-2.18e-07 Ch.:6.55e-02
+ It.: 26 (Time)... Total per-It.: 1.68e+01s; Assemb.: 6.72e-01s; CG: 1.46e+01s; Opti.: 9.86e-01s; Filtering: 5.32e-01s.
+CG solver converged at iteration   33 to a solution with relative residual    9.990151e-04
+ It.:  27 Obj.:  6.14458677e+01 Vol.:4.0000e-01 Sharp.:1.0278e-01 Cons.:-2.70e-07 Ch.:6.28e-02
+ It.: 27 (Time)... Total per-It.: 1.61e+01s; Assemb.: 1.06e+00s; CG: 1.41e+01s; Opti.: 6.85e-01s; Filtering: 3.32e-01s.
+CG solver converged at iteration   33 to a solution with relative residual    9.906573e-04
+ It.:  28 Obj.:  6.14437885e+01 Vol.:4.0000e-01 Sharp.:1.0278e-01 Cons.:-2.54e-07 Ch.:6.08e-02
+ It.: 28 (Time)... Total per-It.: 1.49e+01s; Assemb.: 6.57e-01s; CG: 1.32e+01s; Opti.: 7.01e-01s; Filtering: 3.49e-01s.
+CG solver converged at iteration   32 to a solution with relative residual    9.776427e-04
+ It.:  29 Obj.:  6.14420055e+01 Vol.:4.0000e-01 Sharp.:1.0278e-01 Cons.:-1.98e-07 Ch.:5.86e-02
+ It.: 29 (Time)... Total per-It.: 1.44e+01s; Assemb.: 6.75e-01s; CG: 1.28e+01s; Opti.: 6.14e-01s; Filtering: 3.04e-01s.
+CG solver converged at iteration   32 to a solution with relative residual    9.648417e-04
+ It.:  30 Obj.:  6.14405008e+01 Vol.:4.0000e-01 Sharp.:1.0279e-01 Cons.:-2.02e-07 Ch.:5.57e-02
+ It.: 30 (Time)... Total per-It.: 1.45e+01s; Assemb.: 6.75e-01s; CG: 1.28e+01s; Opti.: 6.79e-01s; Filtering: 3.58e-01s.
+CG solver converged at iteration   31 to a solution with relative residual    9.460551e-04
+ It.:  31 Obj.:  6.14392058e+01 Vol.:4.0000e-01 Sharp.:1.0280e-01 Cons.:-1.71e-07 Ch.:5.39e-02
+ It.: 31 (Time)... Total per-It.: 1.51e+01s; Assemb.: 6.64e-01s; CG: 1.34e+01s; Opti.: 7.36e-01s; Filtering: 3.63e-01s.
+CG solver converged at iteration   31 to a solution with relative residual    9.552087e-04
+ It.:  32 Obj.:  6.14381070e+01 Vol.:4.0000e-01 Sharp.:1.0281e-01 Cons.:-1.27e-07 Ch.:5.19e-02
+ It.: 32 (Time)... Total per-It.: 1.45e+01s; Assemb.: 7.00e-01s; CG: 1.28e+01s; Opti.: 6.21e-01s; Filtering: 3.52e-01s.
+CG solver converged at iteration   30 to a solution with relative residual    9.641413e-04
+ It.:  33 Obj.:  6.14371661e+01 Vol.:4.0000e-01 Sharp.:1.0282e-01 Cons.:-1.78e-07 Ch.:4.98e-02
+ It.: 33 (Time)... Total per-It.: 1.77e+01s; Assemb.: 6.70e-01s; CG: 1.55e+01s; Opti.: 1.03e+00s; Filtering: 5.34e-01s.
+CG solver converged at iteration   31 to a solution with relative residual    9.441785e-04
+ It.:  34 Obj.:  6.14363635e+01 Vol.:4.0000e-01 Sharp.:1.0283e-01 Cons.:-2.00e-07 Ch.:4.77e-02
+ It.: 34 (Time)... Total per-It.: 1.64e+01s; Assemb.: 1.08e+00s; CG: 1.39e+01s; Opti.: 8.97e-01s; Filtering: 5.35e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.988440e-04
+ It.:  35 Obj.:  6.14356722e+01 Vol.:4.0000e-01 Sharp.:1.0284e-01 Cons.:-1.64e-07 Ch.:4.60e-02
+ It.: 35 (Time)... Total per-It.: 1.33e+01s; Assemb.: 1.09e+00s; CG: 1.12e+01s; Opti.: 6.96e-01s; Filtering: 3.20e-01s.
+CG solver converged at iteration   30 to a solution with relative residual    9.743435e-04
+ It.:  36 Obj.:  6.14350649e+01 Vol.:4.0000e-01 Sharp.:1.0285e-01 Cons.:-1.68e-07 Ch.:4.41e-02
+ It.: 36 (Time)... Total per-It.: 1.41e+01s; Assemb.: 6.88e-01s; CG: 1.23e+01s; Opti.: 6.91e-01s; Filtering: 3.42e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.717859e-04
+ It.:  37 Obj.:  6.14346052e+01 Vol.:4.0000e-01 Sharp.:1.0286e-01 Cons.:-1.20e-07 Ch.:4.20e-02
+ It.: 37 (Time)... Total per-It.: 1.34e+01s; Assemb.: 6.77e-01s; CG: 1.16e+01s; Opti.: 7.12e-01s; Filtering: 3.52e-01s.
+CG solver converged at iteration   32 to a solution with relative residual    9.859112e-04
+ It.:  38 Obj.:  6.14342525e+01 Vol.:4.0000e-01 Sharp.:1.0287e-01 Cons.:-1.17e-07 Ch.:4.09e-02
+ It.: 38 (Time)... Total per-It.: 1.49e+01s; Assemb.: 7.02e-01s; CG: 1.32e+01s; Opti.: 7.09e-01s; Filtering: 3.19e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.663452e-04
+ It.:  39 Obj.:  6.14339889e+01 Vol.:4.0000e-01 Sharp.:1.0288e-01 Cons.:-1.71e-07 Ch.:3.95e-02
+ It.: 39 (Time)... Total per-It.: 1.22e+01s; Assemb.: 6.81e-01s; CG: 1.05e+01s; Opti.: 6.99e-01s; Filtering: 3.18e-01s.
+CG solver converged at iteration   31 to a solution with relative residual    9.500411e-04
+ It.:  40 Obj.:  6.14337830e+01 Vol.:4.0000e-01 Sharp.:1.0290e-01 Cons.:-1.59e-07 Ch.:3.82e-02
+ It.: 40 (Time)... Total per-It.: 1.41e+01s; Assemb.: 6.96e-01s; CG: 1.24e+01s; Opti.: 6.95e-01s; Filtering: 3.42e-01s.
+CG solver converged at iteration   25 to a solution with relative residual    9.860977e-04
+ It.:  41 Obj.:  6.14336565e+01 Vol.:4.0000e-01 Sharp.:1.0291e-01 Cons.:-1.53e-07 Ch.:3.70e-02
+ It.: 41 (Time)... Total per-It.: 1.17e+01s; Assemb.: 6.93e-01s; CG: 9.96e+00s; Opti.: 7.14e-01s; Filtering: 3.60e-01s.
+CG solver converged at iteration   31 to a solution with relative residual    9.996702e-04
+ It.:  42 Obj.:  6.14335683e+01 Vol.:4.0000e-01 Sharp.:1.0292e-01 Cons.:-9.77e-08 Ch.:3.63e-02
+ It.: 42 (Time)... Total per-It.: 1.45e+01s; Assemb.: 6.71e-01s; CG: 1.28e+01s; Opti.: 6.99e-01s; Filtering: 3.47e-01s.
+CG solver converged at iteration   25 to a solution with relative residual    9.944484e-04
+ It.:  43 Obj.:  6.14335753e+01 Vol.:4.0000e-01 Sharp.:1.0293e-01 Cons.:-1.33e-07 Ch.:3.50e-02
+ It.: 43 (Time)... Total per-It.: 1.25e+01s; Assemb.: 6.97e-01s; CG: 1.07e+01s; Opti.: 7.99e-01s; Filtering: 3.70e-01s.
+CG solver converged at iteration   31 to a solution with relative residual    9.705766e-04
+ It.:  44 Obj.:  6.14336162e+01 Vol.:4.0000e-01 Sharp.:1.0294e-01 Cons.:-1.69e-07 Ch.:3.43e-02
+ It.: 44 (Time)... Total per-It.: 1.47e+01s; Assemb.: 7.23e-01s; CG: 1.29e+01s; Opti.: 6.99e-01s; Filtering: 3.78e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.563208e-04
+ It.:  45 Obj.:  6.14337148e+01 Vol.:4.0000e-01 Sharp.:1.0295e-01 Cons.:-2.18e-07 Ch.:3.32e-02
+ It.: 45 (Time)... Total per-It.: 1.24e+01s; Assemb.: 6.89e-01s; CG: 1.07e+01s; Opti.: 6.42e-01s; Filtering: 3.39e-01s.
+CG solver converged at iteration   31 to a solution with relative residual    9.460704e-04
+ It.:  46 Obj.:  6.14337920e+01 Vol.:4.0000e-01 Sharp.:1.0296e-01 Cons.:-2.47e-07 Ch.:3.21e-02
+ It.: 46 (Time)... Total per-It.: 1.45e+01s; Assemb.: 6.64e-01s; CG: 1.27e+01s; Opti.: 7.22e-01s; Filtering: 3.77e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.907491e-04
+ It.:  47 Obj.:  6.14338977e+01 Vol.:4.0000e-01 Sharp.:1.0296e-01 Cons.:-2.40e-07 Ch.:3.07e-02
+ It.: 47 (Time)... Total per-It.: 1.47e+01s; Assemb.: 7.73e-01s; CG: 1.29e+01s; Opti.: 7.45e-01s; Filtering: 3.39e-01s.
+CG solver converged at iteration   30 to a solution with relative residual    9.750928e-04
+ It.:  48 Obj.:  6.14339842e+01 Vol.:4.0000e-01 Sharp.:1.0296e-01 Cons.:-2.56e-07 Ch.:3.08e-02
+ It.: 48 (Time)... Total per-It.: 1.41e+01s; Assemb.: 7.28e-01s; CG: 1.24e+01s; Opti.: 6.95e-01s; Filtering: 3.47e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.342059e-04
+ It.:  49 Obj.:  6.14340746e+01 Vol.:4.0000e-01 Sharp.:1.0296e-01 Cons.:-2.72e-07 Ch.:3.07e-02
+ It.: 49 (Time)... Total per-It.: 1.33e+01s; Assemb.: 6.76e-01s; CG: 1.15e+01s; Opti.: 7.61e-01s; Filtering: 3.55e-01s.
+CG solver converged at iteration   30 to a solution with relative residual    9.462037e-04
+ It.:  50 Obj.:  6.14341281e+01 Vol.:4.0000e-01 Sharp.:1.0296e-01 Cons.:-2.28e-07 Ch.:3.05e-02
+ It.: 50 (Time)... Total per-It.: 1.41e+01s; Assemb.: 6.74e-01s; CG: 1.25e+01s; Opti.: 6.63e-01s; Filtering: 3.30e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.874461e-04
+ It.:  51 Obj.:  6.14341953e+01 Vol.:4.0000e-01 Sharp.:1.0296e-01 Cons.:-1.83e-07 Ch.:3.08e-02
+ It.: 51 (Time)... Total per-It.: 1.89e+01s; Assemb.: 1.09e+00s; CG: 1.63e+01s; Opti.: 1.03e+00s; Filtering: 5.07e-01s.
+CG solver converged at iteration   29 to a solution with relative residual    9.985348e-04
+ It.:  52 Obj.:  6.14342700e+01 Vol.:4.0000e-01 Sharp.:1.0295e-01 Cons.:-1.74e-07 Ch.:3.08e-02
+ It.: 52 (Time)... Total per-It.: 1.74e+01s; Assemb.: 1.13e+00s; CG: 1.52e+01s; Opti.: 7.42e-01s; Filtering: 3.67e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.719167e-04
+ It.:  53 Obj.:  6.14343437e+01 Vol.:4.0000e-01 Sharp.:1.0294e-01 Cons.:-1.50e-07 Ch.:3.06e-02
+ It.: 53 (Time)... Total per-It.: 1.32e+01s; Assemb.: 6.82e-01s; CG: 1.16e+01s; Opti.: 6.48e-01s; Filtering: 3.13e-01s.
+CG solver converged at iteration   29 to a solution with relative residual    9.995299e-04
+ It.:  54 Obj.:  6.14343888e+01 Vol.:4.0000e-01 Sharp.:1.0293e-01 Cons.:-1.32e-07 Ch.:3.00e-02
+ It.: 54 (Time)... Total per-It.: 1.40e+01s; Assemb.: 6.89e-01s; CG: 1.21e+01s; Opti.: 8.16e-01s; Filtering: 3.77e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.401652e-04
+ It.:  55 Obj.:  6.14344201e+01 Vol.:4.0000e-01 Sharp.:1.0292e-01 Cons.:-1.17e-07 Ch.:2.92e-02
+ It.: 55 (Time)... Total per-It.: 1.31e+01s; Assemb.: 6.90e-01s; CG: 1.13e+01s; Opti.: 7.28e-01s; Filtering: 3.44e-01s.
+CG solver converged at iteration   29 to a solution with relative residual    9.754351e-04
+ It.:  56 Obj.:  6.14344313e+01 Vol.:4.0000e-01 Sharp.:1.0291e-01 Cons.:-7.26e-08 Ch.:2.80e-02
+ It.: 56 (Time)... Total per-It.: 1.45e+01s; Assemb.: 6.98e-01s; CG: 1.27e+01s; Opti.: 7.41e-01s; Filtering: 3.43e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.253479e-04
+ It.:  57 Obj.:  6.14344706e+01 Vol.:4.0000e-01 Sharp.:1.0289e-01 Cons.:-9.75e-08 Ch.:2.73e-02
+ It.: 57 (Time)... Total per-It.: 1.45e+01s; Assemb.: 7.17e-01s; CG: 1.27e+01s; Opti.: 7.30e-01s; Filtering: 3.66e-01s.
+CG solver converged at iteration   29 to a solution with relative residual    9.518935e-04
+ It.:  58 Obj.:  6.14345228e+01 Vol.:4.0000e-01 Sharp.:1.0288e-01 Cons.:-8.79e-08 Ch.:2.71e-02
+ It.: 58 (Time)... Total per-It.: 1.50e+01s; Assemb.: 7.09e-01s; CG: 1.32e+01s; Opti.: 7.18e-01s; Filtering: 3.65e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    8.968723e-04
+ It.:  59 Obj.:  6.14346025e+01 Vol.:4.0000e-01 Sharp.:1.0286e-01 Cons.:-1.45e-07 Ch.:2.69e-02
+ It.: 59 (Time)... Total per-It.: 1.39e+01s; Assemb.: 7.21e-01s; CG: 1.21e+01s; Opti.: 7.31e-01s; Filtering: 3.81e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.737569e-04
+ It.:  60 Obj.:  6.14347112e+01 Vol.:4.0000e-01 Sharp.:1.0285e-01 Cons.:-9.45e-08 Ch.:2.67e-02
+ It.: 60 (Time)... Total per-It.: 1.42e+01s; Assemb.: 7.23e-01s; CG: 1.23e+01s; Opti.: 7.96e-01s; Filtering: 3.60e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.344916e-04
+ It.:  61 Obj.:  6.14348516e+01 Vol.:4.0000e-01 Sharp.:1.0283e-01 Cons.:-5.09e-08 Ch.:2.63e-02
+ It.: 61 (Time)... Total per-It.: 1.37e+01s; Assemb.: 7.10e-01s; CG: 1.19e+01s; Opti.: 7.43e-01s; Filtering: 3.68e-01s.
+CG solver converged at iteration   29 to a solution with relative residual    9.185715e-04
+ It.:  62 Obj.:  6.14350013e+01 Vol.:4.0000e-01 Sharp.:1.0281e-01 Cons.:-6.58e-08 Ch.:2.58e-02
+ It.: 62 (Time)... Total per-It.: 1.48e+01s; Assemb.: 7.12e-01s; CG: 1.29e+01s; Opti.: 7.45e-01s; Filtering: 3.53e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    8.446033e-04
+ It.:  63 Obj.:  6.14351688e+01 Vol.:4.0000e-01 Sharp.:1.0280e-01 Cons.:-5.12e-08 Ch.:2.51e-02
+ It.: 63 (Time)... Total per-It.: 1.37e+01s; Assemb.: 6.98e-01s; CG: 1.19e+01s; Opti.: 7.54e-01s; Filtering: 4.04e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.624608e-04
+ It.:  64 Obj.:  6.14353672e+01 Vol.:4.0000e-01 Sharp.:1.0278e-01 Cons.:-3.73e-08 Ch.:2.45e-02
+ It.: 64 (Time)... Total per-It.: 1.37e+01s; Assemb.: 6.93e-01s; CG: 1.19e+01s; Opti.: 7.65e-01s; Filtering: 3.55e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.988515e-04
+ It.:  65 Obj.:  6.14355868e+01 Vol.:4.0000e-01 Sharp.:1.0277e-01 Cons.:-2.20e-08 Ch.:2.42e-02
+ It.: 65 (Time)... Total per-It.: 1.36e+01s; Assemb.: 7.18e-01s; CG: 1.18e+01s; Opti.: 7.11e-01s; Filtering: 3.22e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.205392e-04
+ It.:  66 Obj.:  6.14358206e+01 Vol.:4.0000e-01 Sharp.:1.0275e-01 Cons.:-8.69e-10 Ch.:2.39e-02
+ It.: 66 (Time)... Total per-It.: 1.38e+01s; Assemb.: 7.32e-01s; CG: 1.20e+01s; Opti.: 7.18e-01s; Filtering: 3.41e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    8.728802e-04
+ It.:  67 Obj.:  6.14360649e+01 Vol.:4.0000e-01 Sharp.:1.0273e-01 Cons.:1.78e-08 Ch.:2.35e-02
+ It.: 67 (Time)... Total per-It.: 1.41e+01s; Assemb.: 7.13e-01s; CG: 1.23e+01s; Opti.: 7.66e-01s; Filtering: 3.48e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.389796e-04
+ It.:  68 Obj.:  6.14363176e+01 Vol.:4.0000e-01 Sharp.:1.0272e-01 Cons.:6.84e-08 Ch.:2.31e-02
+ It.: 68 (Time)... Total per-It.: 1.42e+01s; Assemb.: 7.20e-01s; CG: 1.23e+01s; Opti.: 7.78e-01s; Filtering: 4.08e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.763204e-04
+ It.:  69 Obj.:  6.14365775e+01 Vol.:4.0000e-01 Sharp.:1.0270e-01 Cons.:1.13e-07 Ch.:2.30e-02
+ It.: 69 (Time)... Total per-It.: 1.30e+01s; Assemb.: 7.05e-01s; CG: 1.12e+01s; Opti.: 7.37e-01s; Filtering: 3.60e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.261833e-04
+ It.:  70 Obj.:  6.14368457e+01 Vol.:4.0000e-01 Sharp.:1.0268e-01 Cons.:1.42e-07 Ch.:2.29e-02
+ It.: 70 (Time)... Total per-It.: 1.33e+01s; Assemb.: 7.04e-01s; CG: 1.14e+01s; Opti.: 7.73e-01s; Filtering: 3.62e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.827204e-04
+ It.:  71 Obj.:  6.14371034e+01 Vol.:4.0000e-01 Sharp.:1.0266e-01 Cons.:1.42e-07 Ch.:2.28e-02
+ It.: 71 (Time)... Total per-It.: 1.33e+01s; Assemb.: 7.07e-01s; CG: 1.12e+01s; Opti.: 9.13e-01s; Filtering: 5.43e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.042694e-04
+ It.:  72 Obj.:  6.14373619e+01 Vol.:4.0000e-01 Sharp.:1.0264e-01 Cons.:1.07e-07 Ch.:2.44e-02
+ It.: 72 (Time)... Total per-It.: 1.67e+01s; Assemb.: 1.12e+00s; CG: 1.39e+01s; Opti.: 1.13e+00s; Filtering: 5.72e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.608808e-04
+ It.:  73 Obj.:  6.14376127e+01 Vol.:4.0000e-01 Sharp.:1.0262e-01 Cons.:1.03e-07 Ch.:2.60e-02
+ It.: 73 (Time)... Total per-It.: 1.92e+01s; Assemb.: 1.25e+00s; CG: 1.62e+01s; Opti.: 1.15e+00s; Filtering: 5.96e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.958681e-04
+ It.:  74 Obj.:  6.14378559e+01 Vol.:4.0000e-01 Sharp.:1.0260e-01 Cons.:1.32e-07 Ch.:2.75e-02
+ It.: 74 (Time)... Total per-It.: 1.11e+01s; Assemb.: 1.29e+00s; CG: 9.10e+00s; Opti.: 4.98e-01s; Filtering: 2.38e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.912438e-04
+ It.:  75 Obj.:  6.14380861e+01 Vol.:4.0000e-01 Sharp.:1.0258e-01 Cons.:8.53e-08 Ch.:2.91e-02
+ It.: 75 (Time)... Total per-It.: 9.67e+00s; Assemb.: 5.73e-01s; CG: 8.37e+00s; Opti.: 4.92e-01s; Filtering: 2.39e-01s.
+CG solver converged at iteration   28 to a solution with relative residual    9.046364e-04
+ It.:  76 Obj.:  6.14383136e+01 Vol.:4.0000e-01 Sharp.:1.0255e-01 Cons.:1.34e-07 Ch.:3.05e-02
+ It.: 76 (Time)... Total per-It.: 9.21e+00s; Assemb.: 5.94e-01s; CG: 7.94e+00s; Opti.: 4.48e-01s; Filtering: 2.34e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.211149e-04
+ It.:  77 Obj.:  6.14385539e+01 Vol.:4.0000e-01 Sharp.:1.0253e-01 Cons.:1.57e-07 Ch.:3.19e-02
+ It.: 77 (Time)... Total per-It.: 8.72e+00s; Assemb.: 5.35e-01s; CG: 7.56e+00s; Opti.: 4.12e-01s; Filtering: 2.15e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.919158e-04
+ It.:  78 Obj.:  6.14388216e+01 Vol.:4.0000e-01 Sharp.:1.0251e-01 Cons.:1.51e-07 Ch.:3.33e-02
+ It.: 78 (Time)... Total per-It.: 8.67e+00s; Assemb.: 5.30e-01s; CG: 7.54e+00s; Opti.: 3.88e-01s; Filtering: 2.11e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.481945e-04
+ It.:  79 Obj.:  6.14390728e+01 Vol.:4.0000e-01 Sharp.:1.0249e-01 Cons.:1.69e-07 Ch.:3.45e-02
+ It.: 79 (Time)... Total per-It.: 8.08e+00s; Assemb.: 5.16e-01s; CG: 6.94e+00s; Opti.: 4.08e-01s; Filtering: 2.19e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.693646e-04
+ It.:  80 Obj.:  6.14393152e+01 Vol.:4.0000e-01 Sharp.:1.0246e-01 Cons.:1.85e-07 Ch.:3.53e-02
+ It.: 80 (Time)... Total per-It.: 8.01e+00s; Assemb.: 5.19e-01s; CG: 6.88e+00s; Opti.: 3.96e-01s; Filtering: 2.11e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.510793e-04
+ It.:  81 Obj.:  6.14395626e+01 Vol.:4.0000e-01 Sharp.:1.0244e-01 Cons.:1.63e-07 Ch.:3.57e-02
+ It.: 81 (Time)... Total per-It.: 8.05e+00s; Assemb.: 5.17e-01s; CG: 6.93e+00s; Opti.: 3.90e-01s; Filtering: 2.12e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.568465e-04
+ It.:  82 Obj.:  6.14398157e+01 Vol.:4.0000e-01 Sharp.:1.0242e-01 Cons.:1.95e-07 Ch.:3.56e-02
+ It.: 82 (Time)... Total per-It.: 8.00e+00s; Assemb.: 5.09e-01s; CG: 6.94e+00s; Opti.: 3.59e-01s; Filtering: 1.84e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.972938e-04
+ It.:  83 Obj.:  6.14400752e+01 Vol.:4.0000e-01 Sharp.:1.0239e-01 Cons.:1.96e-07 Ch.:3.72e-02
+ It.: 83 (Time)... Total per-It.: 7.80e+00s; Assemb.: 5.14e-01s; CG: 6.65e+00s; Opti.: 4.08e-01s; Filtering: 2.19e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    9.482112e-04
+ It.:  84 Obj.:  6.14403221e+01 Vol.:4.0000e-01 Sharp.:1.0237e-01 Cons.:2.38e-07 Ch.:3.84e-02
+ It.: 84 (Time)... Total per-It.: 8.11e+00s; Assemb.: 5.07e-01s; CG: 6.97e+00s; Opti.: 4.16e-01s; Filtering: 2.12e-01s.
+CG solver converged at iteration   27 to a solution with relative residual    8.658681e-04
+ It.:  85 Obj.:  6.14405540e+01 Vol.:4.0000e-01 Sharp.:1.0234e-01 Cons.:2.13e-07 Ch.:3.90e-02
+ It.: 85 (Time)... Total per-It.: 8.01e+00s; Assemb.: 5.19e-01s; CG: 6.88e+00s; Opti.: 3.99e-01s; Filtering: 2.11e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.736891e-04
+ It.:  86 Obj.:  6.14407931e+01 Vol.:4.0000e-01 Sharp.:1.0232e-01 Cons.:1.75e-07 Ch.:3.90e-02
+ It.: 86 (Time)... Total per-It.: 7.43e+00s; Assemb.: 5.21e-01s; CG: 6.34e+00s; Opti.: 3.73e-01s; Filtering: 1.96e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.781815e-04
+ It.:  87 Obj.:  6.14410253e+01 Vol.:4.0000e-01 Sharp.:1.0230e-01 Cons.:1.72e-07 Ch.:3.83e-02
+ It.: 87 (Time)... Total per-It.: 8.12e+00s; Assemb.: 5.06e-01s; CG: 6.99e+00s; Opti.: 4.09e-01s; Filtering: 2.11e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.820859e-04
+ It.:  88 Obj.:  6.14412669e+01 Vol.:4.0000e-01 Sharp.:1.0228e-01 Cons.:1.27e-07 Ch.:3.78e-02
+ It.: 88 (Time)... Total per-It.: 7.78e+00s; Assemb.: 5.22e-01s; CG: 6.64e+00s; Opti.: 3.95e-01s; Filtering: 2.16e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.795770e-04
+ It.:  89 Obj.:  6.14415387e+01 Vol.:4.0000e-01 Sharp.:1.0226e-01 Cons.:1.02e-07 Ch.:3.74e-02
+ It.: 89 (Time)... Total per-It.: 8.12e+00s; Assemb.: 5.15e-01s; CG: 6.98e+00s; Opti.: 4.09e-01s; Filtering: 2.12e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.636125e-04
+ It.:  90 Obj.:  6.14418171e+01 Vol.:4.0000e-01 Sharp.:1.0224e-01 Cons.:6.12e-08 Ch.:3.65e-02
+ It.: 90 (Time)... Total per-It.: 7.73e+00s; Assemb.: 5.14e-01s; CG: 6.64e+00s; Opti.: 3.67e-01s; Filtering: 2.05e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.446743e-04
+ It.:  91 Obj.:  6.14420848e+01 Vol.:4.0000e-01 Sharp.:1.0222e-01 Cons.:9.58e-08 Ch.:3.52e-02
+ It.: 91 (Time)... Total per-It.: 7.52e+00s; Assemb.: 5.02e-01s; CG: 6.43e+00s; Opti.: 3.71e-01s; Filtering: 2.10e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.453859e-04
+ It.:  92 Obj.:  6.14423528e+01 Vol.:4.0000e-01 Sharp.:1.0220e-01 Cons.:1.32e-07 Ch.:3.47e-02
+ It.: 92 (Time)... Total per-It.: 7.45e+00s; Assemb.: 4.96e-01s; CG: 6.35e+00s; Opti.: 3.93e-01s; Filtering: 2.07e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.417751e-04
+ It.:  93 Obj.:  6.14426226e+01 Vol.:4.0000e-01 Sharp.:1.0218e-01 Cons.:1.48e-07 Ch.:3.55e-02
+ It.: 93 (Time)... Total per-It.: 7.55e+00s; Assemb.: 5.17e-01s; CG: 6.43e+00s; Opti.: 3.81e-01s; Filtering: 2.12e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.464990e-04
+ It.:  94 Obj.:  6.14428976e+01 Vol.:4.0000e-01 Sharp.:1.0217e-01 Cons.:1.71e-07 Ch.:3.60e-02
+ It.: 94 (Time)... Total per-It.: 7.47e+00s; Assemb.: 5.24e-01s; CG: 6.36e+00s; Opti.: 3.81e-01s; Filtering: 2.11e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.287449e-04
+ It.:  95 Obj.:  6.14431816e+01 Vol.:4.0000e-01 Sharp.:1.0215e-01 Cons.:1.99e-07 Ch.:3.61e-02
+ It.: 95 (Time)... Total per-It.: 7.53e+00s; Assemb.: 5.14e-01s; CG: 6.42e+00s; Opti.: 3.81e-01s; Filtering: 2.13e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.334334e-04
+ It.:  96 Obj.:  6.14434628e+01 Vol.:4.0000e-01 Sharp.:1.0213e-01 Cons.:1.80e-07 Ch.:3.60e-02
+ It.: 96 (Time)... Total per-It.: 7.48e+00s; Assemb.: 5.15e-01s; CG: 6.37e+00s; Opti.: 3.92e-01s; Filtering: 2.10e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.229497e-04
+ It.:  97 Obj.:  6.14437347e+01 Vol.:4.0000e-01 Sharp.:1.0212e-01 Cons.:1.49e-07 Ch.:3.55e-02
+ It.: 97 (Time)... Total per-It.: 7.54e+00s; Assemb.: 5.15e-01s; CG: 6.42e+00s; Opti.: 3.92e-01s; Filtering: 2.11e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.166944e-04
+ It.:  98 Obj.:  6.14439932e+01 Vol.:4.0000e-01 Sharp.:1.0210e-01 Cons.:1.04e-07 Ch.:3.48e-02
+ It.: 98 (Time)... Total per-It.: 7.49e+00s; Assemb.: 5.01e-01s; CG: 6.37e+00s; Opti.: 4.05e-01s; Filtering: 2.09e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.110427e-04
+ It.:  99 Obj.:  6.14442367e+01 Vol.:4.0000e-01 Sharp.:1.0208e-01 Cons.:6.89e-08 Ch.:3.38e-02
+ It.: 99 (Time)... Total per-It.: 7.55e+00s; Assemb.: 5.04e-01s; CG: 6.43e+00s; Opti.: 4.00e-01s; Filtering: 2.14e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.019730e-04
+ It.: 100 Obj.:  6.14444690e+01 Vol.:4.0000e-01 Sharp.:1.0207e-01 Cons.:1.34e-08 Ch.:3.30e-02
+ It.: 100 (Time)... Total per-It.: 7.51e+00s; Assemb.: 4.99e-01s; CG: 6.40e+00s; Opti.: 3.92e-01s; Filtering: 2.15e-01s.
+CG solver converged at iteration   25 to a solution with relative residual    9.819688e-04
+ It.: 101 Obj.:  6.14446875e+01 Vol.:4.0000e-01 Sharp.:1.0205e-01 Cons.:-3.29e-08 Ch.:3.25e-02
+ It.: 101 (Time)... Total per-It.: 7.27e+00s; Assemb.: 5.07e-01s; CG: 6.16e+00s; Opti.: 3.86e-01s; Filtering: 2.13e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.184303e-04
+ It.: 102 Obj.:  6.14448900e+01 Vol.:4.0000e-01 Sharp.:1.0203e-01 Cons.:4.70e-09 Ch.:3.17e-02
+ It.: 102 (Time)... Total per-It.: 7.46e+00s; Assemb.: 5.16e-01s; CG: 6.33e+00s; Opti.: 3.92e-01s; Filtering: 2.13e-01s.
+CG solver converged at iteration   25 to a solution with relative residual    9.979421e-04
+ It.: 103 Obj.:  6.14450845e+01 Vol.:4.0000e-01 Sharp.:1.0202e-01 Cons.:1.72e-08 Ch.:3.08e-02
+ It.: 103 (Time)... Total per-It.: 7.93e+00s; Assemb.: 5.14e-01s; CG: 6.78e+00s; Opti.: 4.25e-01s; Filtering: 2.15e-01s.
+CG solver converged at iteration   26 to a solution with relative residual    9.021394e-04
+ It.: 104 Obj.:  6.14452579e+01 Vol.:4.0000e-01 Sharp.:1.0200e-01 Cons.:3.17e-08 Ch.:3.09e-02
+ It.: 104 (Time)... Total per-It.: 7.81e+00s; Assemb.: 5.20e-01s; CG: 6.75e+00s; Opti.: 3.52e-01s; Filtering: 1.84e-01s.
+CG solver converged at iteration   25 to a solution with relative residual    9.109869e-04
+ It.: 105 Obj.:  6.14454332e+01 Vol.:4.0000e-01 Sharp.:1.0198e-01 Cons.:3.58e-08 Ch.:3.12e-02
+ It.: 105 (Time)... Total per-It.: 7.85e+00s; Assemb.: 5.23e-01s; CG: 6.74e+00s; Opti.: 3.90e-01s; Filtering: 2.04e-01s.
+CG solver converged at iteration   25 to a solution with relative residual    9.444652e-04
+ It.: 106 Obj.:  6.14455839e+01 Vol.:4.0000e-01 Sharp.:1.0197e-01 Cons.:5.42e-08 Ch.:3.12e-02
+ It.: 106 (Time)... Total per-It.: 7.53e+00s; Assemb.: 5.11e-01s; CG: 6.39e+00s; Opti.: 4.08e-01s; Filtering: 2.16e-01s.
+CG solver converged at iteration   24 to a solution with relative residual    9.752646e-04
+ It.: 107 Obj.:  6.14457212e+01 Vol.:4.0000e-01 Sharp.:1.0195e-01 Cons.:1.02e-07 Ch.:3.11e-02
+ It.: 107 (Time)... Total per-It.: 7.70e+00s; Assemb.: 5.10e-01s; CG: 6.52e+00s; Opti.: 4.40e-01s; Filtering: 2.26e-01s.
+CG solver converged at iteration   25 to a solution with relative residual    9.583924e-04
+ It.: 108 Obj.:  6.14458389e+01 Vol.:4.0000e-01 Sharp.:1.0193e-01 Cons.:9.80e-08 Ch.:3.13e-02
+ It.: 108 (Time)... Total per-It.: 7.76e+00s; Assemb.: 5.51e-01s; CG: 6.60e+00s; Opti.: 3.92e-01s; Filtering: 2.12e-01s.
+CG solver converged at iteration   24 to a solution with relative residual    9.810980e-04
+ It.: 109 Obj.:  6.14459527e+01 Vol.:4.0000e-01 Sharp.:1.0192e-01 Cons.:4.47e-08 Ch.:3.13e-02
+ It.: 109 (Time)... Total per-It.: 7.00e+00s; Assemb.: 5.25e-01s; CG: 5.87e+00s; Opti.: 3.90e-01s; Filtering: 2.11e-01s.
+CG solver converged at iteration   24 to a solution with relative residual    9.811489e-04
+ It.: 110 Obj.:  6.14460525e+01 Vol.:4.0000e-01 Sharp.:1.0190e-01 Cons.:2.50e-08 Ch.:3.11e-02
+ It.: 110 (Time)... Total per-It.: 6.88e+00s; Assemb.: 5.01e-01s; CG: 5.78e+00s; Opti.: 3.87e-01s; Filtering: 2.10e-01s.
+CG solver converged at iteration   24 to a solution with relative residual    9.208609e-04
+ It.: 111 Obj.:  6.14461501e+01 Vol.:4.0000e-01 Sharp.:1.0188e-01 Cons.:-2.28e-08 Ch.:3.08e-02
+ It.: 111 (Time)... Total per-It.: 6.99e+00s; Assemb.: 5.01e-01s; CG: 5.89e+00s; Opti.: 3.85e-01s; Filtering: 2.13e-01s.
+CG solver converged at iteration   23 to a solution with relative residual    9.823444e-04
+ It.: 112 Obj.:  6.14462460e+01 Vol.:4.0000e-01 Sharp.:1.0187e-01 Cons.:-2.12e-08 Ch.:3.04e-02
+ It.: 112 (Time)... Total per-It.: 6.71e+00s; Assemb.: 4.99e-01s; CG: 5.60e+00s; Opti.: 3.95e-01s; Filtering: 2.12e-01s.
+CG solver converged at iteration   24 to a solution with relative residual    8.888928e-04
+ It.: 113 Obj.:  6.14463289e+01 Vol.:4.0000e-01 Sharp.:1.0185e-01 Cons.:3.55e-08 Ch.:2.98e-02
+ It.: 113 (Time)... Total per-It.: 7.58e+00s; Assemb.: 5.02e-01s; CG: 6.46e+00s; Opti.: 4.11e-01s; Filtering: 2.13e-01s.
+CG solver converged at iteration   23 to a solution with relative residual    9.008469e-04
+ It.: 114 Obj.:  6.14464249e+01 Vol.:4.0000e-01 Sharp.:1.0184e-01 Cons.:7.39e-08 Ch.:2.92e-02
+ It.: 114 (Time)... Total per-It.: 7.05e+00s; Assemb.: 5.25e-01s; CG: 5.90e+00s; Opti.: 4.21e-01s; Filtering: 2.07e-01s.
+CG solver converged at iteration   23 to a solution with relative residual    9.373846e-04
+ It.: 115 Obj.:  6.14465304e+01 Vol.:4.0000e-01 Sharp.:1.0183e-01 Cons.:1.29e-07 Ch.:2.84e-02
+ It.: 115 (Time)... Total per-It.: 7.00e+00s; Assemb.: 5.11e-01s; CG: 5.85e+00s; Opti.: 4.15e-01s; Filtering: 2.20e-01s.
+CG solver converged at iteration   22 to a solution with relative residual    9.561189e-04
+ It.: 116 Obj.:  6.14466550e+01 Vol.:4.0000e-01 Sharp.:1.0181e-01 Cons.:7.72e-08 Ch.:2.75e-02
+ It.: 116 (Time)... Total per-It.: 6.80e+00s; Assemb.: 5.03e-01s; CG: 5.65e+00s; Opti.: 4.23e-01s; Filtering: 2.21e-01s.
+CG solver converged at iteration   22 to a solution with relative residual    9.807506e-04
+ It.: 117 Obj.:  6.14467849e+01 Vol.:4.0000e-01 Sharp.:1.0180e-01 Cons.:7.20e-08 Ch.:2.68e-02
+ It.: 117 (Time)... Total per-It.: 6.48e+00s; Assemb.: 5.02e-01s; CG: 5.36e+00s; Opti.: 4.07e-01s; Filtering: 2.11e-01s.
+CG solver converged at iteration   22 to a solution with relative residual    9.393617e-04
+ It.: 118 Obj.:  6.14469204e+01 Vol.:4.0000e-01 Sharp.:1.0179e-01 Cons.:3.03e-08 Ch.:2.67e-02
+ It.: 118 (Time)... Total per-It.: 6.43e+00s; Assemb.: 4.95e-01s; CG: 5.35e+00s; Opti.: 3.79e-01s; Filtering: 2.09e-01s.
+CG solver converged at iteration   21 to a solution with relative residual    9.566592e-04
+ It.: 119 Obj.:  6.14470627e+01 Vol.:4.0000e-01 Sharp.:1.0178e-01 Cons.:6.51e-08 Ch.:2.75e-02
+ It.: 119 (Time)... Total per-It.: 6.21e+00s; Assemb.: 5.03e-01s; CG: 5.11e+00s; Opti.: 3.80e-01s; Filtering: 2.11e-01s.
+CG solver converged at iteration   22 to a solution with relative residual    9.693018e-04
+ It.: 120 Obj.:  6.14471962e+01 Vol.:4.0000e-01 Sharp.:1.0177e-01 Cons.:8.35e-08 Ch.:2.81e-02
+ It.: 120 (Time)... Total per-It.: 6.44e+00s; Assemb.: 4.96e-01s; CG: 5.33e+00s; Opti.: 3.95e-01s; Filtering: 2.12e-01s.
+CG solver converged at iteration   21 to a solution with relative residual    9.424651e-04
+ It.: 121 Obj.:  6.14473477e+01 Vol.:4.0000e-01 Sharp.:1.0176e-01 Cons.:9.29e-08 Ch.:2.85e-02
+ It.: 121 (Time)... Total per-It.: 6.27e+00s; Assemb.: 4.93e-01s; CG: 5.19e+00s; Opti.: 3.78e-01s; Filtering: 2.08e-01s.
+CG solver converged at iteration   20 to a solution with relative residual    9.794020e-04
+ It.: 122 Obj.:  6.14475120e+01 Vol.:4.0000e-01 Sharp.:1.0175e-01 Cons.:1.13e-07 Ch.:2.87e-02
+ It.: 122 (Time)... Total per-It.: 5.92e+00s; Assemb.: 5.03e-01s; CG: 4.89e+00s; Opti.: 3.45e-01s; Filtering: 1.84e-01s.
+CG solver converged at iteration   22 to a solution with relative residual    9.486681e-04
+ It.: 123 Obj.:  6.14476524e+01 Vol.:4.0000e-01 Sharp.:1.0174e-01 Cons.:1.55e-07 Ch.:2.88e-02
+ It.: 123 (Time)... Total per-It.: 7.06e+00s; Assemb.: 5.07e-01s; CG: 5.93e+00s; Opti.: 4.05e-01s; Filtering: 2.10e-01s.
+CG solver converged at iteration   20 to a solution with relative residual    9.636827e-04
+ It.: 124 Obj.:  6.14478210e+01 Vol.:4.0000e-01 Sharp.:1.0174e-01 Cons.:1.89e-07 Ch.:2.86e-02
+ It.: 124 (Time)... Total per-It.: 6.22e+00s; Assemb.: 5.18e-01s; CG: 5.15e+00s; Opti.: 3.56e-01s; Filtering: 1.89e-01s.
+CG solver converged at iteration   20 to a solution with relative residual    9.676411e-04
+ It.: 125 Obj.:  6.14479886e+01 Vol.:4.0000e-01 Sharp.:1.0173e-01 Cons.:2.17e-07 Ch.:2.82e-02
+ It.: 125 (Time)... Total per-It.: 6.27e+00s; Assemb.: 5.19e-01s; CG: 5.16e+00s; Opti.: 3.91e-01s; Filtering: 2.06e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.818492e-04
+ It.: 126 Obj.:  6.14481661e+01 Vol.:4.0000e-01 Sharp.:1.0172e-01 Cons.:1.80e-07 Ch.:2.78e-02
+ It.: 126 (Time)... Total per-It.: 6.03e+00s; Assemb.: 5.07e-01s; CG: 4.95e+00s; Opti.: 3.68e-01s; Filtering: 2.03e-01s.
+CG solver converged at iteration   21 to a solution with relative residual    9.859995e-04
+ It.: 127 Obj.:  6.14483212e+01 Vol.:4.0000e-01 Sharp.:1.0172e-01 Cons.:1.75e-07 Ch.:2.71e-02
+ It.: 127 (Time)... Total per-It.: 6.29e+00s; Assemb.: 5.11e-01s; CG: 5.18e+00s; Opti.: 3.87e-01s; Filtering: 2.15e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.847735e-04
+ It.: 128 Obj.:  6.14485163e+01 Vol.:4.0000e-01 Sharp.:1.0171e-01 Cons.:1.39e-07 Ch.:2.66e-02
+ It.: 128 (Time)... Total per-It.: 5.82e+00s; Assemb.: 5.10e-01s; CG: 4.74e+00s; Opti.: 3.65e-01s; Filtering: 1.99e-01s.
+CG solver converged at iteration   20 to a solution with relative residual    9.325125e-04
+ It.: 129 Obj.:  6.14486977e+01 Vol.:4.0000e-01 Sharp.:1.0171e-01 Cons.:1.79e-07 Ch.:2.62e-02
+ It.: 129 (Time)... Total per-It.: 6.52e+00s; Assemb.: 5.16e-01s; CG: 5.37e+00s; Opti.: 4.12e-01s; Filtering: 2.15e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.034557e-04
+ It.: 130 Obj.:  6.14488964e+01 Vol.:4.0000e-01 Sharp.:1.0170e-01 Cons.:2.18e-07 Ch.:2.58e-02
+ It.: 130 (Time)... Total per-It.: 6.07e+00s; Assemb.: 5.24e-01s; CG: 4.93e+00s; Opti.: 4.02e-01s; Filtering: 2.10e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.485249e-04
+ It.: 131 Obj.:  6.14490964e+01 Vol.:4.0000e-01 Sharp.:1.0170e-01 Cons.:2.11e-07 Ch.:2.53e-02
+ It.: 131 (Time)... Total per-It.: 6.01e+00s; Assemb.: 5.24e-01s; CG: 4.86e+00s; Opti.: 3.99e-01s; Filtering: 2.16e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.813095e-04
+ It.: 132 Obj.:  6.14492907e+01 Vol.:4.0000e-01 Sharp.:1.0169e-01 Cons.:2.31e-07 Ch.:2.48e-02
+ It.: 132 (Time)... Total per-It.: 6.03e+00s; Assemb.: 5.20e-01s; CG: 4.92e+00s; Opti.: 3.81e-01s; Filtering: 2.10e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.999281e-04
+ It.: 133 Obj.:  6.14494821e+01 Vol.:4.0000e-01 Sharp.:1.0169e-01 Cons.:2.49e-07 Ch.:2.43e-02
+ It.: 133 (Time)... Total per-It.: 5.73e+00s; Assemb.: 5.21e-01s; CG: 4.62e+00s; Opti.: 3.78e-01s; Filtering: 2.12e-01s.
+CG solver converged at iteration   20 to a solution with relative residual    9.275001e-04
+ It.: 134 Obj.:  6.14496544e+01 Vol.:4.0000e-01 Sharp.:1.0168e-01 Cons.:2.16e-07 Ch.:2.38e-02
+ It.: 134 (Time)... Total per-It.: 6.10e+00s; Assemb.: 5.15e-01s; CG: 4.97e+00s; Opti.: 4.00e-01s; Filtering: 2.14e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.148100e-04
+ It.: 135 Obj.:  6.14498333e+01 Vol.:4.0000e-01 Sharp.:1.0168e-01 Cons.:2.23e-07 Ch.:2.35e-02
+ It.: 135 (Time)... Total per-It.: 6.25e+00s; Assemb.: 5.27e-01s; CG: 5.13e+00s; Opti.: 3.76e-01s; Filtering: 2.09e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.549769e-04
+ It.: 136 Obj.:  6.14499903e+01 Vol.:4.0000e-01 Sharp.:1.0167e-01 Cons.:2.68e-07 Ch.:2.42e-02
+ It.: 136 (Time)... Total per-It.: 5.99e+00s; Assemb.: 5.05e-01s; CG: 4.94e+00s; Opti.: 3.54e-01s; Filtering: 1.91e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.569249e-04
+ It.: 137 Obj.:  6.14501352e+01 Vol.:4.0000e-01 Sharp.:1.0167e-01 Cons.:2.82e-07 Ch.:2.52e-02
+ It.: 137 (Time)... Total per-It.: 5.81e+00s; Assemb.: 5.10e-01s; CG: 4.73e+00s; Opti.: 3.69e-01s; Filtering: 1.94e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.753644e-04
+ It.: 138 Obj.:  6.14502661e+01 Vol.:4.0000e-01 Sharp.:1.0166e-01 Cons.:2.73e-07 Ch.:2.60e-02
+ It.: 138 (Time)... Total per-It.: 6.23e+00s; Assemb.: 5.17e-01s; CG: 5.13e+00s; Opti.: 3.81e-01s; Filtering: 1.97e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.738122e-04
+ It.: 139 Obj.:  6.14503790e+01 Vol.:4.0000e-01 Sharp.:1.0166e-01 Cons.:2.69e-07 Ch.:2.66e-02
+ It.: 139 (Time)... Total per-It.: 6.08e+00s; Assemb.: 5.21e-01s; CG: 4.92e+00s; Opti.: 4.14e-01s; Filtering: 2.19e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.866831e-04
+ It.: 140 Obj.:  6.14504826e+01 Vol.:4.0000e-01 Sharp.:1.0165e-01 Cons.:2.68e-07 Ch.:2.71e-02
+ It.: 140 (Time)... Total per-It.: 6.09e+00s; Assemb.: 5.10e-01s; CG: 5.02e+00s; Opti.: 3.69e-01s; Filtering: 1.87e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.713252e-04
+ It.: 141 Obj.:  6.14505822e+01 Vol.:4.0000e-01 Sharp.:1.0164e-01 Cons.:2.72e-07 Ch.:2.73e-02
+ It.: 141 (Time)... Total per-It.: 5.63e+00s; Assemb.: 5.22e-01s; CG: 4.62e+00s; Opti.: 3.20e-01s; Filtering: 1.63e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.676368e-04
+ It.: 142 Obj.:  6.14506794e+01 Vol.:4.0000e-01 Sharp.:1.0164e-01 Cons.:2.47e-07 Ch.:2.74e-02
+ It.: 142 (Time)... Total per-It.: 5.39e+00s; Assemb.: 5.03e-01s; CG: 4.36e+00s; Opti.: 3.39e-01s; Filtering: 1.86e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.430415e-04
+ It.: 143 Obj.:  6.14507736e+01 Vol.:4.0000e-01 Sharp.:1.0163e-01 Cons.:2.99e-07 Ch.:2.73e-02
+ It.: 143 (Time)... Total per-It.: 5.25e+00s; Assemb.: 4.98e-01s; CG: 4.24e+00s; Opti.: 3.31e-01s; Filtering: 1.79e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.913259e-04
+ It.: 144 Obj.:  6.14508836e+01 Vol.:4.0000e-01 Sharp.:1.0163e-01 Cons.:3.32e-07 Ch.:2.71e-02
+ It.: 144 (Time)... Total per-It.: 5.00e+00s; Assemb.: 4.98e-01s; CG: 4.03e+00s; Opti.: 3.12e-01s; Filtering: 1.67e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.751554e-04
+ It.: 145 Obj.:  6.14509882e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:2.76e-07 Ch.:2.67e-02
+ It.: 145 (Time)... Total per-It.: 5.27e+00s; Assemb.: 4.95e-01s; CG: 4.23e+00s; Opti.: 3.56e-01s; Filtering: 1.82e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    8.546811e-04
+ It.: 146 Obj.:  6.14510996e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:2.84e-07 Ch.:2.62e-02
+ It.: 146 (Time)... Total per-It.: 5.48e+00s; Assemb.: 5.13e-01s; CG: 4.43e+00s; Opti.: 3.47e-01s; Filtering: 1.83e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.556105e-04
+ It.: 147 Obj.:  6.14512382e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:3.08e-07 Ch.:2.56e-02
+ It.: 147 (Time)... Total per-It.: 5.44e+00s; Assemb.: 4.99e-01s; CG: 4.39e+00s; Opti.: 3.60e-01s; Filtering: 1.84e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.760289e-04
+ It.: 148 Obj.:  6.14513796e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:3.20e-07 Ch.:2.49e-02
+ It.: 148 (Time)... Total per-It.: 5.26e+00s; Assemb.: 5.03e-01s; CG: 4.23e+00s; Opti.: 3.48e-01s; Filtering: 1.81e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.967180e-04
+ It.: 149 Obj.:  6.14515310e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:2.82e-07 Ch.:2.43e-02
+ It.: 149 (Time)... Total per-It.: 5.18e+00s; Assemb.: 5.00e-01s; CG: 4.15e+00s; Opti.: 3.48e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.604172e-04
+ It.: 150 Obj.:  6.14516905e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:2.39e-07 Ch.:2.36e-02
+ It.: 150 (Time)... Total per-It.: 5.04e+00s; Assemb.: 4.98e-01s; CG: 4.01e+00s; Opti.: 3.41e-01s; Filtering: 1.87e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.772161e-04
+ It.: 151 Obj.:  6.14518555e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:1.82e-07 Ch.:2.29e-02
+ It.: 151 (Time)... Total per-It.: 4.93e+00s; Assemb.: 4.83e-01s; CG: 3.94e+00s; Opti.: 3.37e-01s; Filtering: 1.78e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.454082e-04
+ It.: 152 Obj.:  6.14520128e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:1.92e-07 Ch.:2.22e-02
+ It.: 152 (Time)... Total per-It.: 4.96e+00s; Assemb.: 4.86e-01s; CG: 3.95e+00s; Opti.: 3.36e-01s; Filtering: 1.85e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.663916e-04
+ It.: 153 Obj.:  6.14521691e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:2.12e-07 Ch.:2.23e-02
+ It.: 153 (Time)... Total per-It.: 4.91e+00s; Assemb.: 4.77e-01s; CG: 3.92e+00s; Opti.: 3.29e-01s; Filtering: 1.77e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.361276e-04
+ It.: 154 Obj.:  6.14523251e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:2.15e-07 Ch.:2.23e-02
+ It.: 154 (Time)... Total per-It.: 5.14e+00s; Assemb.: 4.86e-01s; CG: 4.15e+00s; Opti.: 3.30e-01s; Filtering: 1.79e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.638733e-04
+ It.: 155 Obj.:  6.14524748e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:2.41e-07 Ch.:2.25e-02
+ It.: 155 (Time)... Total per-It.: 5.16e+00s; Assemb.: 4.89e-01s; CG: 4.17e+00s; Opti.: 3.22e-01s; Filtering: 1.75e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.491153e-04
+ It.: 156 Obj.:  6.14526171e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:2.02e-07 Ch.:2.33e-02
+ It.: 156 (Time)... Total per-It.: 4.95e+00s; Assemb.: 4.88e-01s; CG: 3.94e+00s; Opti.: 3.35e-01s; Filtering: 1.83e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.857390e-04
+ It.: 157 Obj.:  6.14527494e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:1.61e-07 Ch.:2.41e-02
+ It.: 157 (Time)... Total per-It.: 4.95e+00s; Assemb.: 4.83e-01s; CG: 3.95e+00s; Opti.: 3.25e-01s; Filtering: 1.86e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.805816e-04
+ It.: 158 Obj.:  6.14528623e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:2.16e-07 Ch.:2.47e-02
+ It.: 158 (Time)... Total per-It.: 4.97e+00s; Assemb.: 4.83e-01s; CG: 3.96e+00s; Opti.: 3.42e-01s; Filtering: 1.87e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.162736e-04
+ It.: 159 Obj.:  6.14529570e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:1.83e-07 Ch.:2.53e-02
+ It.: 159 (Time)... Total per-It.: 5.22e+00s; Assemb.: 4.82e-01s; CG: 4.20e+00s; Opti.: 3.53e-01s; Filtering: 1.85e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.676097e-04
+ It.: 160 Obj.:  6.14530594e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:1.76e-07 Ch.:2.58e-02
+ It.: 160 (Time)... Total per-It.: 4.97e+00s; Assemb.: 4.76e-01s; CG: 3.98e+00s; Opti.: 3.31e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    8.764028e-04
+ It.: 161 Obj.:  6.14531214e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:2.06e-07 Ch.:2.61e-02
+ It.: 161 (Time)... Total per-It.: 5.20e+00s; Assemb.: 4.88e-01s; CG: 4.17e+00s; Opti.: 3.49e-01s; Filtering: 1.87e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.962266e-04
+ It.: 162 Obj.:  6.14532013e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:1.62e-07 Ch.:2.62e-02
+ It.: 162 (Time)... Total per-It.: 4.95e+00s; Assemb.: 4.78e-01s; CG: 3.96e+00s; Opti.: 3.30e-01s; Filtering: 1.77e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.500552e-04
+ It.: 163 Obj.:  6.14532463e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:1.79e-07 Ch.:2.63e-02
+ It.: 163 (Time)... Total per-It.: 5.16e+00s; Assemb.: 4.88e-01s; CG: 4.19e+00s; Opti.: 3.13e-01s; Filtering: 1.66e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.948779e-04
+ It.: 164 Obj.:  6.14533117e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:2.02e-07 Ch.:2.61e-02
+ It.: 164 (Time)... Total per-It.: 4.97e+00s; Assemb.: 4.76e-01s; CG: 3.98e+00s; Opti.: 3.35e-01s; Filtering: 1.79e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.697637e-04
+ It.: 165 Obj.:  6.14533513e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:2.57e-07 Ch.:2.59e-02
+ It.: 165 (Time)... Total per-It.: 5.34e+00s; Assemb.: 4.81e-01s; CG: 4.35e+00s; Opti.: 3.31e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.467409e-04
+ It.: 166 Obj.:  6.14534123e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:3.13e-07 Ch.:2.55e-02
+ It.: 166 (Time)... Total per-It.: 5.19e+00s; Assemb.: 4.87e-01s; CG: 4.17e+00s; Opti.: 3.44e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   19 to a solution with relative residual    9.400744e-04
+ It.: 167 Obj.:  6.14534607e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:3.20e-07 Ch.:2.49e-02
+ It.: 167 (Time)... Total per-It.: 5.15e+00s; Assemb.: 4.92e-01s; CG: 4.15e+00s; Opti.: 3.30e-01s; Filtering: 1.76e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.575909e-04
+ It.: 168 Obj.:  6.14535363e+01 Vol.:4.0000e-01 Sharp.:1.0159e-01 Cons.:2.98e-07 Ch.:2.43e-02
+ It.: 168 (Time)... Total per-It.: 4.95e+00s; Assemb.: 4.88e-01s; CG: 3.95e+00s; Opti.: 3.33e-01s; Filtering: 1.79e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.673173e-04
+ It.: 169 Obj.:  6.14536060e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:2.95e-07 Ch.:2.36e-02
+ It.: 169 (Time)... Total per-It.: 4.94e+00s; Assemb.: 4.85e-01s; CG: 3.94e+00s; Opti.: 3.35e-01s; Filtering: 1.84e-01s.
+CG solver converged at iteration   17 to a solution with relative residual    9.978700e-04
+ It.: 170 Obj.:  6.14536961e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:2.43e-07 Ch.:2.29e-02
+ It.: 170 (Time)... Total per-It.: 4.78e+00s; Assemb.: 4.82e-01s; CG: 3.78e+00s; Opti.: 3.37e-01s; Filtering: 1.84e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.299658e-04
+ It.: 171 Obj.:  6.14537671e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:2.56e-07 Ch.:2.31e-02
+ It.: 171 (Time)... Total per-It.: 4.97e+00s; Assemb.: 4.79e-01s; CG: 3.98e+00s; Opti.: 3.34e-01s; Filtering: 1.81e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    8.697391e-04
+ It.: 172 Obj.:  6.14538594e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:2.54e-07 Ch.:2.32e-02
+ It.: 172 (Time)... Total per-It.: 4.98e+00s; Assemb.: 4.85e-01s; CG: 3.97e+00s; Opti.: 3.38e-01s; Filtering: 1.87e-01s.
+CG solver converged at iteration   17 to a solution with relative residual    9.799893e-04
+ It.: 173 Obj.:  6.14539637e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:2.55e-07 Ch.:2.30e-02
+ It.: 173 (Time)... Total per-It.: 4.75e+00s; Assemb.: 4.79e-01s; CG: 3.75e+00s; Opti.: 3.34e-01s; Filtering: 1.81e-01s.
+CG solver converged at iteration   17 to a solution with relative residual    9.743488e-04
+ It.: 174 Obj.:  6.14540667e+01 Vol.:4.0000e-01 Sharp.:1.0160e-01 Cons.:2.77e-07 Ch.:2.28e-02
+ It.: 174 (Time)... Total per-It.: 4.71e+00s; Assemb.: 4.82e-01s; CG: 3.75e+00s; Opti.: 3.08e-01s; Filtering: 1.66e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.515547e-04
+ It.: 175 Obj.:  6.14541574e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:3.10e-07 Ch.:2.28e-02
+ It.: 175 (Time)... Total per-It.: 5.20e+00s; Assemb.: 4.81e-01s; CG: 4.19e+00s; Opti.: 3.46e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    8.520170e-04
+ It.: 176 Obj.:  6.14542555e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:3.60e-07 Ch.:2.27e-02
+ It.: 176 (Time)... Total per-It.: 5.13e+00s; Assemb.: 4.86e-01s; CG: 4.12e+00s; Opti.: 3.42e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   17 to a solution with relative residual    9.622835e-04
+ It.: 177 Obj.:  6.14543657e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:3.48e-07 Ch.:2.32e-02
+ It.: 177 (Time)... Total per-It.: 4.72e+00s; Assemb.: 4.84e-01s; CG: 3.72e+00s; Opti.: 3.32e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.109128e-04
+ It.: 178 Obj.:  6.14544493e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:3.57e-07 Ch.:2.40e-02
+ It.: 178 (Time)... Total per-It.: 4.96e+00s; Assemb.: 4.85e-01s; CG: 3.94e+00s; Opti.: 3.39e-01s; Filtering: 1.87e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    8.895497e-04
+ It.: 179 Obj.:  6.14545342e+01 Vol.:4.0000e-01 Sharp.:1.0161e-01 Cons.:3.41e-07 Ch.:2.47e-02
+ It.: 179 (Time)... Total per-It.: 4.99e+00s; Assemb.: 4.83e-01s; CG: 3.99e+00s; Opti.: 3.28e-01s; Filtering: 1.88e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.244079e-04
+ It.: 180 Obj.:  6.14546129e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:2.98e-07 Ch.:2.52e-02
+ It.: 180 (Time)... Total per-It.: 4.96e+00s; Assemb.: 4.80e-01s; CG: 3.96e+00s; Opti.: 3.38e-01s; Filtering: 1.85e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.375070e-04
+ It.: 181 Obj.:  6.14546721e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:3.54e-07 Ch.:2.56e-02
+ It.: 181 (Time)... Total per-It.: 4.92e+00s; Assemb.: 4.84e-01s; CG: 3.92e+00s; Opti.: 3.31e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.675966e-04
+ It.: 182 Obj.:  6.14547261e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:3.28e-07 Ch.:2.59e-02
+ It.: 182 (Time)... Total per-It.: 4.97e+00s; Assemb.: 4.85e-01s; CG: 3.98e+00s; Opti.: 3.28e-01s; Filtering: 1.76e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.569926e-04
+ It.: 183 Obj.:  6.14547670e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:3.31e-07 Ch.:2.60e-02
+ It.: 183 (Time)... Total per-It.: 4.91e+00s; Assemb.: 4.84e-01s; CG: 3.90e+00s; Opti.: 3.44e-01s; Filtering: 1.77e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.972422e-04
+ It.: 184 Obj.:  6.14547976e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:3.35e-07 Ch.:2.59e-02
+ It.: 184 (Time)... Total per-It.: 4.96e+00s; Assemb.: 4.80e-01s; CG: 4.00e+00s; Opti.: 3.10e-01s; Filtering: 1.64e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.760054e-04
+ It.: 185 Obj.:  6.14548251e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:2.79e-07 Ch.:2.56e-02
+ It.: 185 (Time)... Total per-It.: 5.16e+00s; Assemb.: 4.77e-01s; CG: 4.16e+00s; Opti.: 3.40e-01s; Filtering: 1.79e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.979193e-04
+ It.: 186 Obj.:  6.14548472e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:2.69e-07 Ch.:2.53e-02
+ It.: 186 (Time)... Total per-It.: 4.94e+00s; Assemb.: 4.80e-01s; CG: 3.93e+00s; Opti.: 3.38e-01s; Filtering: 1.86e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.618376e-04
+ It.: 187 Obj.:  6.14548655e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:2.98e-07 Ch.:2.49e-02
+ It.: 187 (Time)... Total per-It.: 4.99e+00s; Assemb.: 4.83e-01s; CG: 3.99e+00s; Opti.: 3.38e-01s; Filtering: 1.85e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.844006e-04
+ It.: 188 Obj.:  6.14548869e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:2.73e-07 Ch.:2.44e-02
+ It.: 188 (Time)... Total per-It.: 4.94e+00s; Assemb.: 4.80e-01s; CG: 3.95e+00s; Opti.: 3.30e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.519583e-04
+ It.: 189 Obj.:  6.14549096e+01 Vol.:4.0000e-01 Sharp.:1.0162e-01 Cons.:2.25e-07 Ch.:2.39e-02
+ It.: 189 (Time)... Total per-It.: 5.00e+00s; Assemb.: 4.87e-01s; CG: 4.00e+00s; Opti.: 3.34e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.614198e-04
+ It.: 190 Obj.:  6.14549401e+01 Vol.:4.0000e-01 Sharp.:1.0163e-01 Cons.:2.08e-07 Ch.:2.32e-02
+ It.: 190 (Time)... Total per-It.: 4.91e+00s; Assemb.: 4.80e-01s; CG: 3.93e+00s; Opti.: 3.31e-01s; Filtering: 1.76e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.172015e-04
+ It.: 191 Obj.:  6.14549752e+01 Vol.:4.0000e-01 Sharp.:1.0163e-01 Cons.:1.90e-07 Ch.:2.28e-02
+ It.: 191 (Time)... Total per-It.: 4.92e+00s; Assemb.: 4.86e-01s; CG: 3.92e+00s; Opti.: 3.33e-01s; Filtering: 1.82e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.250518e-04
+ It.: 192 Obj.:  6.14550174e+01 Vol.:4.0000e-01 Sharp.:1.0163e-01 Cons.:1.85e-07 Ch.:2.29e-02
+ It.: 192 (Time)... Total per-It.: 4.95e+00s; Assemb.: 4.81e-01s; CG: 3.96e+00s; Opti.: 3.31e-01s; Filtering: 1.78e-01s.
+CG solver converged at iteration   17 to a solution with relative residual    9.954930e-04
+ It.: 193 Obj.:  6.14550727e+01 Vol.:4.0000e-01 Sharp.:1.0163e-01 Cons.:2.11e-07 Ch.:2.30e-02
+ It.: 193 (Time)... Total per-It.: 4.73e+00s; Assemb.: 4.85e-01s; CG: 3.72e+00s; Opti.: 3.38e-01s; Filtering: 1.86e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.379626e-04
+ It.: 194 Obj.:  6.14551213e+01 Vol.:4.0000e-01 Sharp.:1.0164e-01 Cons.:1.80e-07 Ch.:2.31e-02
+ It.: 194 (Time)... Total per-It.: 4.95e+00s; Assemb.: 4.77e-01s; CG: 3.96e+00s; Opti.: 3.31e-01s; Filtering: 1.80e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    8.727311e-04
+ It.: 195 Obj.:  6.14551841e+01 Vol.:4.0000e-01 Sharp.:1.0164e-01 Cons.:1.59e-07 Ch.:2.30e-02
+ It.: 195 (Time)... Total per-It.: 4.89e+00s; Assemb.: 4.73e-01s; CG: 3.89e+00s; Opti.: 3.40e-01s; Filtering: 1.85e-01s.
+CG solver converged at iteration   17 to a solution with relative residual    9.573810e-04
+ It.: 196 Obj.:  6.14552637e+01 Vol.:4.0000e-01 Sharp.:1.0164e-01 Cons.:1.38e-07 Ch.:2.30e-02
+ It.: 196 (Time)... Total per-It.: 5.19e+00s; Assemb.: 4.90e-01s; CG: 4.17e+00s; Opti.: 3.51e-01s; Filtering: 1.81e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.148041e-04
+ It.: 197 Obj.:  6.14553153e+01 Vol.:4.0000e-01 Sharp.:1.0165e-01 Cons.:1.78e-07 Ch.:2.26e-02
+ It.: 197 (Time)... Total per-It.: 5.16e+00s; Assemb.: 5.03e-01s; CG: 4.13e+00s; Opti.: 3.49e-01s; Filtering: 1.79e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    8.587260e-04
+ It.: 198 Obj.:  6.14553736e+01 Vol.:4.0000e-01 Sharp.:1.0165e-01 Cons.:1.83e-07 Ch.:2.33e-02
+ It.: 198 (Time)... Total per-It.: 5.22e+00s; Assemb.: 4.98e-01s; CG: 4.19e+00s; Opti.: 3.48e-01s; Filtering: 1.84e-01s.
+CG solver converged at iteration   17 to a solution with relative residual    9.643735e-04
+ It.: 199 Obj.:  6.14554387e+01 Vol.:4.0000e-01 Sharp.:1.0165e-01 Cons.:2.02e-07 Ch.:2.38e-02
+ It.: 199 (Time)... Total per-It.: 5.17e+00s; Assemb.: 5.01e-01s; CG: 4.13e+00s; Opti.: 3.58e-01s; Filtering: 1.84e-01s.
+CG solver converged at iteration   18 to a solution with relative residual    9.598951e-04
+ It.: 200 Obj.:  6.14554814e+01 Vol.:4.0000e-01 Sharp.:1.0166e-01 Cons.:1.51e-07 Ch.:2.44e-02
+ It.: 200 (Time)... Total per-It.: 5.21e+00s; Assemb.: 5.00e-01s; CG: 4.19e+00s; Opti.: 3.36e-01s; Filtering: 1.80e-01s.
+..........Solving FEA Costs: 2.3137e+03s.
+..........Optimization (inc. sentivity analysis, update) Costs: 1.0439e+02s.
+..........Performing PDE Filtering Costs: 5.3500e+01s.
+..........Performing Topology Optimization Costs (in total): 2.5907e+03s.
+error: no graphics toolkits are available!
+error: called from
+    figure at line 96 column 7
+    TOP3D_XL>TOP3D_XL_TO at line 212 column 2
+    TOP3D_XL at line 14 column 4

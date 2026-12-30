@@ -1,0 +1,88 @@
+==========================Displaying Inputs==========================
+..............................................Volume Fraction: 0.4000
+..........................................Filter Radius: 1.7321 Cells
+................................................Cell Size: 1.0000e+00
+...............................................#MGCG Iterations:  800
+.....................................................V-cycle:Adapted
+...............................................Non-dyadic Strategy: 1
+...........................................Youngs Modulus: 1.0000e+00
+....................................Youngs Modulus (Min.): 1.0000e-06
+...........................................Poissons Ratio: 3.0000e-01
+Preparing Voxel-based FEA Model Costs        0.4s
+Mesh Hierarchy...
+             #Resolutions         #Elements   #DOFs
+...Level 1:  104 x   96 x  136      260195      884796
+...Level 2:   26 x   24 x   34        5608       23619
+...Level 3:   13 x   12 x   17         779        4206
+CG solver converged at iteration  169 to a solution with relative residual    9.365870e-04
+Compliance of Fully Solid Domain:     5.501442e+01
+ It.:    0 Assembling Time: 0.557796s; Solver Time: 46.3714s.
+CG solver converged at iteration  169 to a solution with relative residual    9.421371e-04
+ Neg.:   1 energies 0 4.169e-09 filtered 0 0.000e+00 scale 4.477e-02 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   1 passes 0 final 0
+ It.:   1 Obj.:  8.59587702e+02 Vol.:4.0000e-01 Sharp.:8.2944e-01 Cons.:-1.51e-12 Ch.:2.00e-01
+ It.: 1 (Time)... Total per-It.: 4.76e+01s; Assemb.: 5.59e-01s; CG: 4.53e+01s; Opti.: 4.14e-01s; Filtering: 1.27e+00s.
+CG solver converged at iteration  163 to a solution with relative residual    9.247811e-04
+ Neg.:   2 energies 0 1.171e-07 filtered 0 0.000e+00 scale 9.149e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   2 passes 0 final 0
+ It.:   2 Obj.:  2.68966793e+02 Vol.:4.0000e-01 Sharp.:5.4995e-01 Cons.:4.41e-08 Ch.:2.00e-01
+ It.: 2 (Time)... Total per-It.: 4.59e+01s; Assemb.: 5.46e-01s; CG: 4.36e+01s; Opti.: 3.91e-01s; Filtering: 1.29e+00s.
+CG solver converged at iteration   89 to a solution with relative residual    9.319810e-04
+ Neg.:   3 energies 0 7.229e-07 filtered 0 0.000e+00 scale 3.032e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   3 passes 0 final 0
+ It.:   3 Obj.:  1.20093880e+02 Vol.:4.0000e-01 Sharp.:3.3388e-01 Cons.:1.29e-07 Ch.:2.00e-01
+ It.: 3 (Time)... Total per-It.: 2.50e+01s; Assemb.: 5.32e-01s; CG: 2.29e+01s; Opti.: 3.95e-01s; Filtering: 1.21e+00s.
+CG solver converged at iteration   89 to a solution with relative residual    9.022697e-04
+ Neg.:   4 energies 0 8.345e-08 filtered 0 0.000e+00 scale 1.348e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   4 passes 0 final 0
+ It.:   4 Obj.:  6.93784105e+01 Vol.:4.0000e-01 Sharp.:2.7087e-01 Cons.:2.26e-07 Ch.:2.00e-01
+ It.: 4 (Time)... Total per-It.: 2.69e+01s; Assemb.: 5.25e-01s; CG: 2.48e+01s; Opti.: 4.03e-01s; Filtering: 1.24e+00s.
+CG solver converged at iteration   84 to a solution with relative residual    9.889021e-04
+ Neg.:   5 energies 0 1.059e-08 filtered 0 0.000e+00 scale 1.325e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   5 passes 0 final 0
+ It.:   5 Obj.:  6.53505257e+01 Vol.:4.0000e-01 Sharp.:2.1750e-01 Cons.:1.50e-07 Ch.:2.00e-01
+ It.: 5 (Time)... Total per-It.: 2.47e+01s; Assemb.: 5.47e-01s; CG: 2.25e+01s; Opti.: 4.31e-01s; Filtering: 1.26e+00s.
+CG solver converged at iteration   94 to a solution with relative residual    9.277574e-04
+ Neg.:   6 energies 0 7.956e-09 filtered 0 0.000e+00 scale 1.293e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   6 passes 0 final 0
+ It.:   6 Obj.:  6.38830155e+01 Vol.:4.0000e-01 Sharp.:1.8258e-01 Cons.:1.94e-07 Ch.:2.00e-01
+ It.: 6 (Time)... Total per-It.: 2.74e+01s; Assemb.: 5.41e-01s; CG: 2.52e+01s; Opti.: 4.08e-01s; Filtering: 1.29e+00s.
+CG solver converged at iteration   89 to a solution with relative residual    9.755780e-04
+ Neg.:   7 energies 0 6.174e-09 filtered 0 0.000e+00 scale 1.278e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   7 passes 0 final 0
+ It.:   7 Obj.:  6.30422239e+01 Vol.:4.0000e-01 Sharp.:1.5816e-01 Cons.:2.35e-07 Ch.:2.00e-01
+ It.: 7 (Time)... Total per-It.: 2.56e+01s; Assemb.: 5.44e-01s; CG: 2.36e+01s; Opti.: 3.64e-01s; Filtering: 1.10e+00s.
+CG solver converged at iteration   92 to a solution with relative residual    9.703372e-04
+ Neg.:   8 energies 0 1.544e-09 filtered 49 1.349e-157 scale 1.266e-03 density 4.716e-68 tight 49 1.349e-160
+ Cpx.:   8 passes 0 final 0
+ It.:   8 Obj.:  6.25431040e+01 Vol.:4.0000e-01 Sharp.:1.3117e-01 Cons.:2.51e-07 Ch.:2.00e-01
+ It.: 8 (Time)... Total per-It.: 2.43e+01s; Assemb.: 5.02e-01s; CG: 2.19e+01s; Opti.: 7.45e-01s; Filtering: 1.12e+00s.
+CG solver converged at iteration   92 to a solution with relative residual    9.131497e-04
+ Neg.:   9 energies 0 9.843e-10 filtered 0 0.000e+00 scale 1.257e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   9 passes 0 final 0
+ It.:   9 Obj.:  6.20399068e+01 Vol.:4.0000e-01 Sharp.:1.2070e-01 Cons.:2.61e-07 Ch.:2.00e-01
+ It.: 9 (Time)... Total per-It.: 2.36e+01s; Assemb.: 5.16e-01s; CG: 2.17e+01s; Opti.: 3.65e-01s; Filtering: 1.08e+00s.
+CG solver converged at iteration   86 to a solution with relative residual    9.779138e-04
+ Neg.:  10 energies 0 9.882e-10 filtered 0 0.000e+00 scale 1.254e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  10 passes 0 final 0
+ It.:  10 Obj.:  6.18619604e+01 Vol.:4.0000e-01 Sharp.:1.1329e-01 Cons.:2.08e-07 Ch.:2.00e-01
+ It.: 10 (Time)... Total per-It.: 2.19e+01s; Assemb.: 5.13e-01s; CG: 2.00e+01s; Opti.: 3.48e-01s; Filtering: 1.05e+00s.
+CG solver converged at iteration   81 to a solution with relative residual    9.100006e-04
+ Neg.:  11 energies 0 6.854e-10 filtered 0 0.000e+00 scale 1.376e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  11 passes 0 final 0
+ It.:  11 Obj.:  6.17224732e+01 Vol.:4.0000e-01 Sharp.:1.0840e-01 Cons.:2.22e-07 Ch.:1.35e-01
+ It.: 11 (Time)... Total per-It.: 2.05e+01s; Assemb.: 5.04e-01s; CG: 1.86e+01s; Opti.: 3.53e-01s; Filtering: 1.02e+00s.
+CG solver converged at iteration   81 to a solution with relative residual    9.798533e-04
+ Neg.:  12 energies 0 1.090e-09 filtered 0 0.000e+00 scale 1.483e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  12 passes 0 final 0
+ It.:  12 Obj.:  6.16315472e+01 Vol.:4.0000e-01 Sharp.:1.0510e-01 Cons.:1.74e-07 Ch.:1.14e-01
+ It.: 12 (Time)... Total per-It.: 2.05e+01s; Assemb.: 5.05e-01s; CG: 1.86e+01s; Opti.: 3.52e-01s; Filtering: 1.05e+00s.
+..........Solving FEA Costs: 3.1487e+02s.
+..........Optimization (inc. sentivity analysis, update) Costs: 4.9694e+00s.
+..........Performing PDE Filtering Costs: 1.3984e+01s.
+..........Performing Topology Optimization Costs (in total): 3.8548e+02s.
+error: no graphics toolkits are available!
+error: called from
+    figure at line 96 column 7
+    TOP3D_XL>TOP3D_XL_TO at line 215 column 2
+    TOP3D_XL at line 14 column 4

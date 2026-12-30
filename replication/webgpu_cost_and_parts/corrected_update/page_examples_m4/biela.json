@@ -1,0 +1,15 @@
+{
+ "key": "biela",
+ "when": "2026-12-28T23:36:03.532Z",
+ "numbers": {
+  "Filtered compliance": "0.49262",
+  "Compliance of the saved part": "0.44908",
+  "Checked by further calculations": "< 0.01%",
+  "Steps": "70",
+  "Largest change (Δx)": "0.193",
+  "Relative residual": "7.2e-4",
+  "Voxels kept": "12,684 / 25,368",
+  "Time": "4.5 s",
+  "Graphics card": "apple · metal-3"
+ }
+}

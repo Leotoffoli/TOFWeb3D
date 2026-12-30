@@ -1,0 +1,5 @@
+// Compliance of the solid part (every active voxel full) for the structural parts on the large grids. Usage: node solido32.mjs <out.json> name:q...
+import fs from 'node:fs'; import { gpu } from '../verification/lib.mjs'; import { BandSimp } from '../../src/band.js'; import { check } from '../../src/check.js'; import { PARTS, part } from './familia.mjs';
+const [out, ...jobs] = process.argv.slice(2), device = await gpu(), b = fs.readFileSync('site/src-app/exemplo-balancim.stl'), stl = b.buffer.slice(b.byteOffset, b.byteOffset + b.length), r = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out)) : {};
+for (const j of jobs) { if (r[j]) continue; const [n, q] = j.split(':'), p = part(n, +(q || PARTS[n].q), PARTS[n].V, stl), t = performance.now(), o = new BandSimp(device, p, {}); await o.analyse(Float32Array.from(p.type, (v) => +!!v)); const c = await check(o); o.destroy(); r[j] = { C: c.compliance, high: c.high, holds: c.holds, nAct: p.nAct, seconds: (performance.now() - t) / 1000 }; console.log(j, r[j].C, r[j].holds, r[j].seconds.toFixed(1)); fs.writeFileSync(out, JSON.stringify(r)); }
+process.exit(0);

@@ -1,0 +1,10 @@
+// One optimization of a part of familia.mjs with its check; the same code runs in Node.js and in the browser.
+import { BandSimp } from '../../src/band.js'; import { Studio } from '../../src/estudio.js'; import { check } from '../../src/check.js'; import { binaryDesign, checkDesign } from '../../site/src-app/src/voxel.js';
+export async function run(device, prob, mode, { solid = false, steps = 60 } = {}) {
+  await device.queue.onSubmittedWorkDone(); const t = performance.now(), hist = []; let opt, st, last = t; const rec = (r, level) => { const c = performance.now(); hist.push([level, r.c, r.change, r.cg, r.relres, +(c - last).toFixed(1)]); last = c; };
+  if (mode === 'two') { st = new Studio(device); opt = (await st.design(prob, { onStep: (r) => rec(r, r.level) })).opt; } else { opt = new BandSimp(device, prob, {}); for (let k = 0; k < steps; k++) rec(await opt.step({ tol: 1e-3, maxit: 300 }), 0); }
+  await device.queue.onSubmittedWorkDone(); const seconds = (performance.now() - t) / 1000, x = await opt.readX('xPhys'), occ = binaryDesign(prob, x), t2 = performance.now(); await opt.analyse(Float32Array.from(occ)); const bin = await check(opt), checkSeconds = (performance.now() - t2) / 1000; let full;
+  if (solid) { await opt.analyse(Float32Array.from(prob.type, (v) => +!!v)); full = await check(opt); }
+  const design = checkDesign({ ...prob, cases: undefined }, occ), brief = (c) => c && { C: c.compliance, first: c.first, second: c.second, high: c.high, holds: c.holds, met: c.met }; if (st) for (const { opt: o } of st.kept.values()) o.destroy(); else opt.destroy(); const h = hist[hist.length - 1];
+  return { r: { name: prob.name, q: prob.q, V: prob.V, mode, when: new Date().toISOString(), grid: [prob.nx, prob.ny, prob.nz], nAct: prob.nAct, nPas: prob.nPas, nSup: prob.nSup, nLoad: prob.nLoad, seconds, checkSeconds, cg: hist.reduce((s, q) => s + q[3], 0), misses: hist.filter((q) => q[0] === 0 && q[4] > (mode === 'two' ? 3e-2 : 1e-3)).length, C: h[1], change: h[2], relres: h[4], binary: brief(bin), solid: brief(full), design, hist }, x, occ };
+}

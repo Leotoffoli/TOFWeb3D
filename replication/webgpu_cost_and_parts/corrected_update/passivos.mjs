@@ -1,0 +1,4 @@
+// Item U1 of PROTOCOL.md: passive elements of the 27 test files, counted in the files and in the problem that the optimizer receives. Usage: node passivos.mjs <out.json>
+import fs from 'node:fs'; import { createHash } from 'node:crypto'; import { parseTopVoxel, topVoxelProblem } from '../../../src/topvoxel.js';
+const r = {}; for (const f of fs.readdirSync('parts').filter((n) => /^thingi_\d+\.TopVoxel$/.test(n)).sort()) { const b = fs.readFileSync('parts/' + f), t = parseTopVoxel(b.toString('utf8')), p = topVoxelProblem(t, { v0Active: .4 }); let two = 0; for (const v of p.type) two += v === 2; r[f] = { sha256: createHash('sha256').update(b).digest('hex'), listed: t.passive.length, nPas: p.nPas, type2: two, nAct: p.nAct }; }
+fs.writeFileSync(process.argv[2], JSON.stringify(r, null, 1)); console.log(Object.keys(r).length, 'files; passive elements:', Object.values(r).reduce((s, v) => s + v.listed + v.nPas + v.type2, 0));

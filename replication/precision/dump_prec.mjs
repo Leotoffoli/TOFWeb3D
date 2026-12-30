@@ -1,5 +1,6 @@
 // Precision check on the same density field: dumps, at selected design steps, the modulus field, the f32 displacement of
 // the run (warm start, difference form) and two cold solves on the same field (difference form and direct form).
+// VF: volume fraction of the active voxels (default 0.40)
 // Usage: node dump_prec.mjs <repo> <part.TopVoxel> <outdir> <full|site> [steps]
 const [repo, file, outd, mode, stepsS] = process.argv.slice(2);
 const { create, globals } = await import(repo + '/node_modules/webgpu/index.js'), fs = await import('node:fs');
@@ -8,7 +9,7 @@ const { BandSimp } = await import(repo + '/src/band.js'), { Studio } = await imp
 Object.assign(globalThis, globals);
 const steps = (stepsS || (mode === 'full' ? '1,30,60' : '70')).split(',').map(Number);
 fs.mkdirSync(outd, { recursive: true });
-const prob = topVoxelProblem(parseTopVoxel(fs.readFileSync(file, 'utf8')), { v0Active: 0.40 });
+const prob = topVoxelProblem(parseTopVoxel(fs.readFileSync(file, 'utf8')), { v0Active: +(process.env.VF || 0.40) });
 const gpu = create([]); globalThis.__keep = gpu; const ad = await gpu.requestAdapter();
 const device = await ad.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: ad.limits.maxStorageBufferBindingSize, maxBufferSize: ad.limits.maxBufferSize } });
 device.addEventListener('uncapturederror', (e) => { console.error(e.error.message); process.exit(3); });

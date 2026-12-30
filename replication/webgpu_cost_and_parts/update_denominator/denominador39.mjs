@@ -1,0 +1,15 @@
+// Item AD of PROTOCOL.md: single-grid runs with the denominator of the article (derivative of the filtered volume) and with that of Eq. (1) (one for every free element).
+// Usage: node denominador39.mjs <out dir> <name:q:V>...
+import fs from 'node:fs'; import { gpu } from '../../verification/lib.mjs'; import { part } from '../familia.mjs'; import { BandSimp } from '../../../src/band.js'; import { check } from '../../../src/check.js'; import { binaryDesign, checkDesign } from '../../../site/src-app/src/voxel.js';
+const [dir, ...jobs] = process.argv.slice(2), b = fs.readFileSync('site/src-app/exemplo-balancim.stl'), stl = b.buffer.slice(b.byteOffset, b.byteOffset + b.length), device = await gpu(), steps = +(process.env.STEPS ?? 60); fs.mkdirSync(dir, { recursive: true });
+for (const j of jobs) { const [n, q, V] = j.split(':'), prob = part(n, +q, +V, stl), occs = [], res = [];
+  for (const f of [false, true]) { const opt = new BandSimp(device, prob, {}), before = await opt.readX('dvx');
+    if (f) device.queue.writeBuffer(opt.dvx, 0, Float32Array.from(prob.type, (t) => +(t === 1)));   // derivative of the sum of the design densities
+    const after = await opt.readX('dvx'); let low = 9, high = 0; for (let e = 0; e < prob.nel; e++) if (prob.type[e] === 1) { low = Math.min(low, after[e]); high = Math.max(high, after[e]); } if (f && (low !== 1 || high !== 1)) throw Error('denominator');
+    const t = performance.now(), hist = []; for (let k = 0; k < steps; k++) { const r = await opt.step({ tol: 1e-3, maxit: 300 }); hist.push([r.c, r.change, r.cg, r.relres]); }
+    const end = await opt.readX('dvx'); for (let e = 0; e < prob.nel; e++) if (end[e] !== after[e]) throw Error('denominator changed'); const seconds = (performance.now() - t) / 1000, x = await opt.readX('x'), y = await opt.readX('xPhys'), occ = binaryDesign(prob, y); let sx = 0, sy = 0, kept = 0; for (let e = 0; e < prob.nel; e++) if (prob.type[e]) { sx += x[e]; sy += y[e]; kept += occ[e]; }
+    await opt.analyse(Float32Array.from(occ)); const c = await check(opt), design = checkDesign({ ...prob, cases: undefined }, occ); opt.destroy(); occs.push(occ);
+    res.push({ denominator: f ? 'one' : 'filtered volume', low, high, C: hist.at(-1)[0], change: hist.at(-1)[1], cg: hist.reduce((s, h) => s + h[2], 0), misses: hist.filter((h) => h[3] > 1e-3).length, seconds, meanDesign: sx / prob.nAct, meanFiltered: sy / prob.nAct, kept, Cbin: c.compliance, holds: c.holds, met: c.met, design, hist }); console.log(n, JSON.stringify({ ...res.at(-1), hist: undefined })); }
+  let i = 0, u = 0; for (let e = 0; e < prob.nel; e++) { i += occs[0][e] & occs[1][e]; u += occs[0][e] | occs[1][e]; }
+  const o = { name: n, q: +q, V: +V, steps, when: new Date().toISOString(), nAct: prob.nAct, nPas: prob.nPas, runs: res, overlap: i / u, dC: 100 * (res[1].C / res[0].C - 1), dCbin: 100 * (res[1].Cbin / res[0].Cbin - 1) }; fs.writeFileSync(`${dir}/${n}_${q}_${V}.json`, JSON.stringify(o)); console.log(n, 'overlap', o.overlap, 'dC', o.dC, 'dCbin', o.dCbin); }
+process.exit(0);

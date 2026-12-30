@@ -1,0 +1,14 @@
+// Note to item V of PROTOCOL.md: MBB beam and then bell crank in one visit to the page, default settings. Usage: node sequencia.mjs <devtools port> <page url> <out dir>
+import fs from 'node:fs'; const [port, url, out] = process.argv.slice(2), W = (ms) => new Promise((r) => setTimeout(r, ms)); fs.mkdirSync(out, { recursive: true });
+const t = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: 'PUT' })).json(), ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; }); let n = 0; const p = new Map(); ws.onmessage = ({ data }) => { const m = JSON.parse(data); p.get(m.id)?.(m.result ?? m.error); };
+const S = (method, params = {}) => new Promise((r) => { p.set(++n, r); ws.send(JSON.stringify({ id: n, method, params })); }), run = async (c) => { const r = await S('Runtime.evaluate', { expression: `(async()=>{const $=i=>document.getElementById(i),w=ms=>new Promise(r=>setTimeout(r,ms));${c}})()`, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.exceptionDetails) throw Error(r.exceptionDetails.exception?.description); return r.result.value; };
+const until = async (c, ms) => { const a = Date.now(); while (!(await run('return ' + c))) { if (Date.now() - a > ms) throw Error('timeout: ' + c); await W(100); } };
+await S('Page.enable'); await S('Emulation.setDeviceMetricsOverride', { width: 1000, height: 700, deviceScaleFactor: 1, mobile: false }); await S('Page.addScriptToEvaluateOnNewDocument', { source: "localStorage.setItem('tof_lang','en');window.__b=[];{const o=URL.createObjectURL;URL.createObjectURL=x=>{window.__b.push(x);return o.call(URL,x)};HTMLAnchorElement.prototype.click=function(){}}" });
+await S('Page.navigate', { url: url + '/app.html' }); await W(1000); await until(`document.querySelectorAll('.card:not(.own)').length===7`, 20000);
+for (const [key, name] of [['mbb', 'MBB'], ['balancim', 'crank']]) {
+  await run(`document.querySelector('[data-go=part]')?.click();await w(200);[...document.querySelectorAll('.card:not(.own)')].find(c=>c.textContent.includes('${name}')).click()`); await until(`document.body.dataset.step==='marks'&&!$('main').disabled&&$('wait').hidden`, 60000); await W(1000);
+  await run(`$('main').click();await w(50);while(!(document.body.dataset.step==='result'&&!$('pResult').hidden&&/\\d/.test($('stiff').textContent)))await w(20)`); await W(500);
+  const r = await run(`window.__b=[];$('saveTv').click();await w(500);return {text:await window.__b.at(-1).text(),numbers:Object.fromEntries([...document.querySelectorAll('#nums dt')].map(x=>[x.textContent,x.nextElementSibling.textContent]))}`);
+  fs.writeFileSync(`${out}/${key}.TopVoxel`, r.text); fs.writeFileSync(`${out}/${key}.json`, JSON.stringify({ key, when: new Date().toISOString(), numbers: r.numbers }, null, 1)); console.log(key, JSON.stringify(r.numbers));
+}
+process.exit(0);

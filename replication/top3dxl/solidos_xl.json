@@ -1,0 +1,27 @@
+{
+ "60745": {
+  "J_guard_reference": 0.9973274710116815,
+  "solid": 69504,
+  "reference_solid": 69504
+ },
+ "150242": {
+  "J_guard_reference": 0.940983606557377,
+  "solid": 104784,
+  "reference_solid": 104784
+ },
+ "100037": {
+  "J_guard_reference": 0.9944236315381004,
+  "solid": 104078,
+  "reference_solid": 104078
+ },
+ "39202": {
+  "J_guard_reference": 0.8866397788093245,
+  "solid": 74377,
+  "reference_solid": 74377
+ },
+ "60222": {
+  "J_guard_reference": 0.8524081429990069,
+  "solid": 29846,
+  "reference_solid": 29846
+ }
+}

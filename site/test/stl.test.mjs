@@ -162,6 +162,14 @@ test('the layer kept at a bore is one closed ring and the exported surface keeps
   }
 });
 
+test('the thickness of the layer kept at the bores can be chosen', () => {
+  const { m, a } = sample(), seg = patches(m, a), g = makeGrid(m.V, 128), w = toVoxelMesh(m, g), N = analyse(w).N, occ = voxelize(w, g.dims, true);
+  const bore = (X, Z) => cover(faceOf(pick(w, g.toVoxel([X, 12, Z]), [1, 0, 0]).tri, seg), w, N, occ, g.dims), part = { occ, dims: g.dims, supports: [bore(28, 30)], loads: [{ cover: bore(142, 24), force: [0, -1, 0] }] };
+  const kept = [2, 4, 6].map((ring) => buildProblem({ ...part, ring }).nPassive);
+  assert.equal(buildProblem(part).nPassive, kept[0]); assert.ok(kept[0] < kept[1] && kept[1] < kept[2]);
+  assert.equal(buildProblem({ ...part, ring: 6, keepInterfaces: false }).nPassive, 0);
+});
+
 test('ready-made parts: same voxels as the presets, usable marks, exact flat supports', () => {
   for (const key of Object.keys(BASES)) for (const mid of key === 'ponte' ? [false, true] : [false]) {
     const b = baseStl(key, mid), { m, a } = load(b.stl), seg = patches(m, a), g = makeGrid(m.V, b.res, b.box), w = toVoxelMesh(m, g), N = analyse(w).N, occ = voxelize(w, g.dims, true);

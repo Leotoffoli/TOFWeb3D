@@ -1,0 +1,13 @@
+// Item A of PROTOCOL.md: single-grid design of the present code against the design of TOP3D_XL with its square root protected, files 444375 and 60222.
+// Usage: node raiz31.mjs <out.json>, after raiz31.py has written <id>_xl.bin (one byte per solid voxel of the file, in its order)
+import fs from 'node:fs'; import { gpu, problem, BandSimp, setE, Op64, solve64, f32 } from '../verification/lib.mjs'; import { components } from '../../site/src-app/src/voxel.js';
+const [out] = process.argv.slice(2), res = {}, device = await gpu(), Q = 'replication/grid_error/', F = { 444375: 'parts/thingi_444375.TopVoxel', 60222: 'parts/thingi_60222.TopVoxel' };
+for (const id of ['444375', '60222']) {
+  const p = problem(F[id]), act = []; for (let e = 0; e < p.nel; e++) if (p.type[e]) act.push(e); const n = Math.round(.4 * p.nAct), { x0, y0, z0, nelx, nely } = p.crop, r = res[id] = { voxels: p.nAct, design: n, C: {}, J: {} }, D = {};
+  const rank = (x) => { const s = new Uint8Array(p.nel); for (const e of [...act].sort((a, b) => (x[b] - x[a]) || (a - b)).slice(0, n)) s[e] = 1; return s; }, box = (ids) => { const s = new Uint8Array(p.nel); for (const v of ids) { const k = v - 1, y = nely - 1 - k % nely - y0, x = Math.floor(k / nely) % nelx - x0, z = Math.floor(k / (nely * nelx)) - z0; s[(x * p.ny + y) * p.nz + z] = 1; } return s; };
+  D.own = rank(f32(`replication/fields/m4/1_full_thingi_${id}.f32`)); D.protected = box(new Int32Array(new Uint8Array(fs.readFileSync(`${Q}${id}_xl.bin`)).buffer)); const xl = `replication/verification/xl/${id}_xl.f32`; { const v = f32(xl), s = new Float32Array(p.nel); act.forEach((e, i) => { s[e] = v[i]; }); D.formulation = rank(s); }
+  for (const [k, s] of Object.entries(D)) { const c = s.reduce((a, b) => a + b, 0); if (c !== n) throw Error(`${id} ${k} ${c}`); const q = { ...p, type: s, nAct: n, nFree: n, nPas: 0 }, one = Float32Array.from(s), op = new Op64(q, one); let loose = 0; for (let i = 0; i < q.f.length; i++) if (q.f[i] && !op.free[i] && !q.fixed[i]) loose++; const bodies = components(s, [p.nx, p.ny, p.nz]).sizes.length; if (loose) { r.C[k] = { loose, bodies }; continue; }
+    const o = new BandSimp(device, q, {}); setE(o, one, one); await o.solve({ tol: 1e-3, maxit: 600 }); const [u] = await o.readU(), z = await solve64(o, op, q.f, u); o.destroy(); r.C[k] = { C64: z.c, relres64: z.relres, loose, bodies }; }
+  const K = Object.keys(D); for (const a of K) for (const b of K) if (a < b) { let i = 0, u = 0; for (let e = 0; e < p.nel; e++) { i += D[a][e] & D[b][e]; u += D[a][e] | D[b][e]; } r.J[`${a}-${b}`] = i / u; } r.R = r.C.own.C64 / r.C.protected.C64; console.log(id, JSON.stringify(r));
+}
+fs.writeFileSync(out, JSON.stringify(res, null, 1)); process.exit(0);

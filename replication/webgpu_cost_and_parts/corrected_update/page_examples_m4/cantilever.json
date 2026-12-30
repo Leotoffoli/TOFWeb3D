@@ -1,0 +1,15 @@
+{
+ "key": "cantilever",
+ "when": "2026-12-28T23:35:25.368Z",
+ "numbers": {
+  "Filtered compliance": "3.4745",
+  "Compliance of the saved part": "3.1015",
+  "Checked by further calculations": "< 0.01%",
+  "Steps": "70",
+  "Largest change (Δx)": "0.139",
+  "Relative residual": "7.6e-4",
+  "Voxels kept": "19,661 / 65,536",
+  "Time": "1.4 s",
+  "Graphics card": "apple · metal-3"
+ }
+}

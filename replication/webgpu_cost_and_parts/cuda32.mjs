@@ -1,0 +1,18 @@
+// Item C of PROTOCOL.md, present code. Usage: node cuda32.mjs <src dir> <out dir> [field]   (field: writes the design fields and stops)
+import fs from 'node:fs'; import path from 'node:path'; import { create, globals } from 'webgpu'; const [src, out, what] = process.argv.slice(2), { BandSimp } = await import(path.resolve(src, 'band.js')); Object.assign(globalThis, globals); fs.mkdirSync(out, { recursive: true });
+const g = create([]); globalThis.__keep = g; const ad = await g.requestAdapter({ powerPreference: 'high-performance' }), l = ad.limits, device = await ad.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: l.maxStorageBufferBindingSize, maxBufferSize: l.maxBufferSize } });
+const about = [ad.info?.vendor, ad.info?.architecture, ad.info?.device, ad.info?.description].filter(Boolean).join(' / ');
+function beam(nx, ny, nz, V) { const nel = nx * ny * nz, nn = (nx + 1) * (ny + 1) * (nz + 1), type = new Uint8Array(nel).fill(1), fixed = new Uint8Array(3 * nn), f = new Float32Array(3 * nn), node = (x, y, z) => (x * (ny + 1) + y) * (nz + 1) + z;
+  for (let y = 0; y <= ny; y++) for (let z = 0; z <= nz; z++) { for (let c = 0; c < 3; c++) fixed[3 * node(0, y, z) + c] = 1; f[3 * node(nx, y, z) + 2] = -1 / ((ny + 1) * (nz + 1)); } return { nx, ny, nz, nel, nn, type, fixed, f, nAct: nel, nPas: 0, nFree: nel, vfFree: V }; }
+const G = [[64, 32, 32], [96, 48, 48], [128, 64, 64], [160, 80, 80]], idle = () => device.queue.onSubmittedWorkDone(), res = { device: about, when: new Date().toISOString(), grids: {} };
+for (const [a, b, c] of G) {
+  const id = `${a}x${b}x${c}`, prob = beam(a, b, c, .3), o = new BandSimp(device, prob, {}), file = `${out}/E_${id}.f32`;
+  if (what === 'field') { let r; for (let k = 0; k < 60; k++) r = await o.step({ tol: 1e-3, maxit: 300 }); const x = await o.readX('xPhys'); fs.writeFileSync(file, Buffer.from(Float32Array.from(x, (v) => 1e-4 + (1 - 1e-4) * v ** 3).buffer)); console.log(id, 'C', r.c.toFixed(4), 'cg', r.cg); o.destroy(); continue; }
+  const R = res.grids[id] = {}, E1 = new Float32Array(prob.nel).fill(1), Ed = new Float32Array(new Uint8Array(fs.readFileSync(file)).buffer), L0 = o.levels[0], k = o.k;
+  device.queue.writeBuffer(o.E, 0, E1); await o.solve({ tol: 1e-3, maxit: 2 }); const prod = [];
+  for (let q = 0; q <= 10; q++) { await idle(); const t = performance.now(), enc = device.createCommandEncoder(); for (let i = 0; i < 200; i++) { const p = enc.beginComputePass(); o.run(p, k.apply, [[0, o.ke], [1, o.E], [2, o.p], [3, o.q], [5, o.free]], L0); p.end(); } device.queue.submit([enc.finish()]); await idle(); if (q) prod.push((performance.now() - t) / 200); }
+  R.product_ms = prod;
+  for (const [name, E] of [['solid', E1], ['design', Ed]]) { const S = R[name] = { solve_ms: [], setup_ms: [] }; device.queue.writeBuffer(o.E, 0, E); for (let q = 0; q <= 10; q++) { await idle(); let t = performance.now(); o.setup(); await idle(); const s = performance.now() - t; t = performance.now(); const r = await o.solveCase(o.cases[0], { tol: 1e-3, maxit: 300, warm: false }); await idle(); if (q) { S.setup_ms.push(s); S.solve_ms.push(performance.now() - t); } S.iters = r.iters; S.relres = r.relres; } const [u] = await o.readU(); let c = 0; for (let i = 0; i < u.length; i++) c += u[i] * prob.f[i]; S.fu = c; }
+  const md = (v) => [...v].sort((p, q) => p - q)[v.length >> 1]; console.log(id, 'produto', md(prod).toFixed(4), 'ms |', ...['solid', 'design'].flatMap((n) => [n, 'montagem', md(R[n].setup_ms).toFixed(1), 'solucao', md(R[n].solve_ms).toFixed(1), 'ms', R[n].iters, 'it', R[n].fu.toFixed(5), '|'])); o.destroy();
+}
+if (what !== 'field') fs.writeFileSync(`${out}/webgpu.json`, JSON.stringify(res)); process.exit(0);

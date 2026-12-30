@@ -65,9 +65,10 @@
 <div id="pMore">
 <div class="pair" id="again" hidden><button type="button" id="refine" data-t="refine"></button><button type="button" id="finer" data-t="finer"></button><button type="button" id="edit" data-t="edit"></button></div>
 <details id="options"><summary data-t="more"></summary>
-<div class="opt"><span data-t="detail"></span><div class="seg four" id="res"><button type="button" data-r="48"></button><button type="button" data-r="64"></button><button type="button" data-r="96"></button><button type="button" data-r="128"></button></div><p class="note" id="gridinfo"></p></div>
+<div class="opt"><span data-t="detail"></span><div class="seg seven" id="res"><button type="button" data-r="48"></button><button type="button" data-r="64"></button><button type="button" data-r="96"></button><button type="button" data-r="128"></button><button type="button" data-r="192"></button><button type="button" data-r="256"></button><button type="button" data-r="384"></button></div><p class="note" id="gridinfo"></p></div>
 <div class="opt"><span data-t="effort"></span><div class="seg" id="effort"><button type="button" data-n="30"></button><button type="button" data-n="60"></button><button type="button" data-n="0"></button></div><p class="note" data-t="effortNote"></p></div>
 <label class="check"><input id="skin" type="checkbox" checked><span data-t="skin"></span></label>
+<label class="opt" id="ringRow"><span class="line"><span data-t="ring"></span><output id="ringSize"></output></span><input id="ring" type="range" min="2" max="24" step="1" value="2"></label>
 </details>
 <details id="numbers" hidden><summary data-t="numbers"></summary><dl id="nums"></dl>
 <svg id="graph" viewBox="0 0 300 65" width="100%" height="65" preserveAspectRatio="none" role="img"><path d="M0 4H300M0 32H300M0 61H300"/><polyline id="curve" fill="none"/></svg>

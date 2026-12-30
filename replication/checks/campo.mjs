@@ -1,0 +1,20 @@
+// Single against double precision on the density fields of a run, with the 64-bit solution of f64.mjs.
+// Usage: node campo.mjs <part.TopVoxel> <out.json> <steps> [direct]   (direct: only the solves from zero with the direct form, on the saved fields)
+import { create, globals } from 'webgpu'; import fs from 'node:fs'; import { parseTopVoxel, topVoxelProblem } from '../../src/topvoxel.js'; import { BandSimp } from '../../src/band.js'; import { Op64, solve64, dot } from './f64.mjs';
+Object.assign(globalThis, globals); const [file, out, stepsS, direct] = process.argv.slice(2), steps = stepsS.split(',').map(Number), tmp = process.env.TMPF || 'fields'; fs.mkdirSync(tmp, { recursive: true });
+const gpu = create([]); globalThis.__keep = gpu; const ad = await gpu.requestAdapter({ powerPreference: 'high-performance' }), device = await ad.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: ad.limits.maxStorageBufferBindingSize, maxBufferSize: ad.limits.maxBufferSize } });
+device.addEventListener('uncapturederror', (e) => { console.error(e.error.message); process.exit(3); });
+const prob = topVoxelProblem(parseTopVoxel(fs.readFileSync(file, 'utf8')), { v0Active: .4 }), key = file.split('/').pop().replace('.TopVoxel', ''), old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out)) : { file: key, nAct: prob.nAct, grid: [prob.nx, prob.ny, prob.nz], steps: {} };
+if (direct) { let n = 0; const real = device.createShaderModule.bind(device); device.createShaderModule = (d) => real({ code: d.code.replace(/(u\[k\] = ld\([^;]*\)) - u0;/, (_, a) => { n++; return a + ';'; }) }); globalThis.edits = () => n; }
+const opt = new BandSimp(device, prob, {}); if (direct && edits() !== 1) throw Error('edits ' + edits());
+const cold = async (op, C, name, rec) => { const q = await opt.solve({ tol: 1e-3, maxit: 300 }), [d] = await opt.readU(), D = Float64Array.from(d), r = op.apply(D); let s = 0, nb = 0; for (let i = 0; i < r.length; i++) if (op.free[i]) { s += (prob.f[i] - r[i]) ** 2; nb += prob.f[i] ** 2; } rec[name] = { cg: q.iters, relres_logged: q.relres, relres_true: Math.sqrt(s / nb), C_rel: dot(prob.f, D) / C - 1 }; };
+if (direct) for (const k of steps) { const E = new Float32Array(new Uint8Array(fs.readFileSync(`${tmp}/${key}_${k}.f32`)).buffer); device.queue.writeBuffer(opt.E, 0, E); const op = new Op64(prob, E); await cold(op, old.steps[k].C64, 'colddirect', old.steps[k]); console.log(key, k, 'direta', JSON.stringify(old.steps[k].colddirect)); }
+else for (let k = 1; k <= Math.max(...steps); k++) {
+  const r = await opt.step({ tol: 1e-3, maxit: 300 }); if (!steps.includes(k)) continue; const t0 = performance.now(), E = await opt.read(opt.E, prob.nel), [up] = await opt.readU(), dc = await opt.readX('dc'), xp = await opt.readX('xPhys'); fs.writeFileSync(`${tmp}/${key}_${k}.f32`, Buffer.from(E.buffer));
+  const op = new Op64(prob, E), s = await solve64(opt, op, prob.f, up), rec = { C64: s.c, relres64: s.relres, trace: s.trace, c_logged_rel: r.c / s.c - 1, cg: r.cg, relres_logged: r.relres };
+  const P = Float64Array.from(up, (v, i) => op.free[i] ? v : 0), Ku = op.apply(P), du = P.map((v, i) => v - s.u[i]), Kd = op.apply(du); let a = 0, nb = 0; for (let i = 0; i < Ku.length; i++) if (op.free[i]) { a += (prob.f[i] - Ku[i]) ** 2; nb += prob.f[i] ** 2; }
+  rec.prod = { relres_true: Math.sqrt(a / nb), C_rel: dot(prob.f, P) / s.c - 1, err_energy: Math.sqrt(dot(du, Kd) / dot(s.u, op.apply(s.u))) };
+  const q = new Float64Array(op.n); op.apply(s.u, q); let n1 = 0, n2 = 0; for (let i = 0; i < op.n; i++) { const e = op.ids[i]; if (prob.type[e] !== 1) continue; const g = -3 * (1 - 1e-4) * xp[e] ** 2 * q[i]; n1 += (dc[e] - g) ** 2; n2 += g * g; } rec.sens_relL2 = Math.sqrt(n1 / n2);
+  await cold(op, s.c, 'colddiff', rec); device.queue.writeBuffer(opt.cases[0].x, 0, up); rec.seconds = +((performance.now() - t0) / 1000).toFixed(1); old.steps[k] = rec; console.log(key, k, JSON.stringify({ ...rec, trace: rec.trace.length }));
+}
+fs.writeFileSync(out, JSON.stringify(old, null, 1)); process.exit(0);

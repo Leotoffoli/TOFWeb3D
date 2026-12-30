@@ -1,0 +1,4 @@
+w/A_cpu80_levels3.json levels 3 sweeps tol 0.001 C1 28354.7798 C80 2453.5769 CG 1196 first step above 0.1: 66 12 s
+w/A_cpu80_levels4_direct.json levels 4 direct tol 0.001 C1 28354.7799 C80 2453.6899 CG 1526 first step above 0.1: 68 13 s
+w/A_cpu80_levels4.json levels 4 sweeps tol 0.001 C1 28354.7798 C80 2431.9452 CG 1580 first step above 0.1: 20 13 s
+w/A_cpu80_levels3_direct.json levels 3 direct tol 0.001 C1 28354.7799 C80 2453.5543 CG 1080 first step above 0.1: 66 14 s

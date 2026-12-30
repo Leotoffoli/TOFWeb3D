@@ -1,11 +1,6 @@
 import fs from 'node:fs';
-import zlib from 'node:zlib';
 import crypto from 'node:crypto';
 import * as esbuild from 'esbuild';
-import { bridge } from './src-app/bridge.mjs';
-import { rod, angles } from './src-app/rod.mjs';
-import { bracket, offsets } from './src-app/bracket.mjs';
-import { cantilever, mbb, lbeam } from './src-app/classicos.mjs';
 
 fs.rmSync('dist', { recursive: true, force: true });
 fs.mkdirSync('dist', { recursive: true });
@@ -45,33 +40,11 @@ for (const f of [
   fs.copyFileSync(`src-app/${f}`, `dist/${f}`);
 }
 
-const examples = JSON.parse(fs.readFileSync('gen/examples.json', 'utf8'));
-const gens = {
-  'exemplo.txt': () => bridge(48),
-  'biela.txt': () => rod(angles[1]),
-  'suporte.txt': () => bracket(offsets[1]),
-  'cantilever.txt': () => cantilever(0),
-  'mbb.txt': () => mbb(32),
-  'lbeam.txt': () => lbeam(13),
-};
-
-for (const [key, s] of Object.entries(examples)) {
-  const name = key;
-  const buf = zlib.inflateSync(Buffer.from(s.b64, 'base64'));
-  const nums = [];
-  for (let i = 0; i < buf.length; i++) {
-    const b = buf[i];
-    if (!b) continue;
-    for (let bit = 0; bit < 8; bit++) {
-      if (b & (1 << bit)) nums.push((i << 3) + bit);
-    }
-  }
-  const raw = gens[name]();
-  const idx = raw.indexOf('\nPassive elements:');
-  const footer = raw.slice(idx) + (s.extraNl ? '\n' : '');
-  const out = s.header.join('\n') + '\n' + nums.join('\n') + footer;
-  const sha = crypto.createHash('sha256').update(out, 'utf8').digest('hex');
-  if (sha !== s.sha256) throw new Error(`Checksum mismatch for ${name}: ${sha} !== ${s.sha256}`);
-  fs.writeFileSync(`dist/${name}`, out, 'utf8');
+// designs computed beforehand, shown when the browser cannot calculate; gen/examples.json holds their checksums
+for (const [name, sha256] of Object.entries(JSON.parse(fs.readFileSync('gen/examples.json', 'utf8')))) {
+  const out = fs.readFileSync(`src-app/${name}`);
+  const sha = crypto.createHash('sha256').update(out).digest('hex');
+  if (sha !== sha256) throw new Error(`Checksum mismatch for ${name}: ${sha} !== ${sha256}`);
+  fs.writeFileSync(`dist/${name}`, out);
   console.log(`Built dist/${name} (${out.length} bytes, sha256 verified)`);
 }

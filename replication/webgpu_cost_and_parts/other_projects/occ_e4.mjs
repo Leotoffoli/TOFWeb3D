@@ -1,0 +1,3 @@
+// Binary designs of the largest grid of item E4 as one byte per voxel, for the figure. Usage: node occ_e4.mjs <dir with the .f32> <name>...
+import fs from 'node:fs'; import { estrutura, deX } from './casos.mjs'; import { binaryDesign } from '../../../site/src-app/src/voxel.js'; const [dir, ...names] = process.argv.slice(2);
+for (const n of names) { const rec = JSON.parse(fs.readFileSync(`${dir}/${n}.json`)), b = fs.readFileSync(`${dir}/${n}.f32`), v = new Float32Array(new Uint8Array(b).buffer), p = estrutura(rec.grid[0] / 64), o = binaryDesign(p, rec.code === 'tofweb3d' ? v : deX(p, v, rec.grid)); fs.writeFileSync(`${dir}/${n}.occ`, Buffer.from(Uint8Array.from(o, (q) => +(q > .5)))); console.log(n, o.reduce((a, q) => a + +(q > .5), 0)); }

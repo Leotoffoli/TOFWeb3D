@@ -1,0 +1,22 @@
+{
+ "v_rows": "Final and refined fields, difference form & 60 & 0.003 & $10^{-8}$ & $10^{-4}$ & 60 \\\\\nFinal and refined fields, direct form & 60 & 50 & $10^{-5}$ & 2.6 & 60 \\\\\nFinal fields on the RTX 3060, both forms$^{\\rm a}$ & 76 & 1.8 & $10^{-9}$ & 0.010 & 76 \\\\\nBinary designs, as in the page & 27 & 0.0009 & $10^{-9}$ & $10^{-4}$ & 27 \\\\\nSolves stopped after 2 to 20 iterations & 40 & 95 & $10^{-4}$ & 95 & 40 \\\\\nDirect form in both solves & 10 & 70 & 0.042 & 2.0 & 10 \\\\\nBeams of length 80 to 640, difference form & 5 & 0.014 & $10^{-6}$ & 0.019 & 5 \\\\\nBeams of length 80 to 640, direct form & 5 & 9,052 & 0.019 & 100 & 5 \\\\\nBlocks joined by a weak layer & 3 & 0.14 & 0.0002 & 0.0006 & 3 \\\\",
+ "v_errall": "0.042",
+ "v_strict": "233 of the 286",
+ "v_err": "$10^{-5}$",
+ "v_cg": "26",
+ "v_wdif": "$10^{-4}$",
+ "v_wdir": "2.6",
+ "v_err32": "0.0004",
+ "v_in32": "12",
+ "v_loose32": "0.08",
+ "v_hard_text": "Stopping the first solve early only widened the range. After two iterations its compliance was 28 to 95\\% too low, and the checked value still erred by at most $10^{-4}$\\%. The check also held when the direct form was used in both solves, because the products in JavaScript alone decide the limits. Its largest error in this test, 0.042\\%, occurred on the uniform field of file 100037, where the first solve had erred by 70\\%, and a distance of 2.0\\% between the limits revealed it.\n\nSlender beams were the hardest case. From a length of 160 voxels on, the direct form gave compliances that were wrong by 47\\% or more, two of them negative, yet the checked value erred by at most 0.019\\%. The distance between the limits then approached the compliance itself, which shows that the first solution was useless. The difference form erred by up to 0.014\\%, with both signs. The energy that the rounded matrix assigns to rotations (Section~\\ref{sec:operator}) predicts up to 0.011\\%, always positive, so it accounts for only part of this error.",
+ "v_cost_text": "The check costs more than the solve that it verifies. On the M4, it took 0.7 to 1.8~s on the five files of the precision study, against 0.2 to 1.1~s for one solve from zero. One product in JavaScript took 25 to 108~ms, acceptable twice at the end of a run but not at every CG iteration.",
+ "v_refnote": "Six references, among them those of the four longest beams, stalled at residuals of up to $4\\times10^{-8}$.",
+ "v_negcount": "one to three",
+ "v_60222n": "889",
+ "v_60222e": "0.007",
+ "v_guard_text": "With the square root protected, the history of \\XL{} stayed within 0.008\\% of that of the present solver during the 200 steps of the four files, and the final designs overlapped by at least 0.999.",
+ "v_concl_guard": "In the remaining files the tolerance of the filter of \\XL{} had left sensitivities of the wrong sign, and the agreement returned, within 0.008\\%, when the square root of its update was protected.",
+ "v_effect_text": "In the four files, the designs of \\XL{} with and without the protection overlapped by 0.887 to 0.997, although their compliances differed by at most 0.25\\%.",
+ "v_crank_text": "The check gave a compliance of 0.30517 for the binary design, with its limits less than $10^{-6}$\\% apart."
+}

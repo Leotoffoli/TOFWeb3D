@@ -1,0 +1,69 @@
+{
+ "click": [
+  69.01,
+  63.03,
+  62.36
+ ],
+ "shown": [
+  44.0,
+  40.5,
+  39.6
+ ],
+ "nAct": 3818024,
+ "same": true,
+ "numbers": [
+  "Filtered compliance: 0.10165",
+  "Compliance of the saved part: 0.099126",
+  "Checked by further calculations: < 0.01%",
+  "Steps: 110",
+  "Largest change (Δx): 0.200",
+  "Relative residual: 6.1e-4",
+  "Voxels kept: 1,909,012 / 3,818,024",
+  "Time: 44.0 s",
+  "Graphics card: apple · metal-3"
+ ],
+ "checks": [
+  [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape was still changing at the end. “Refine more” continues the calculation."
+  ],
+  [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape was still changing at the end. “Refine more” continues the calculation."
+  ],
+  [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape was still changing at the end. “Refine more” continues the calculation."
+  ]
+ ],
+ "errors": [
+  [],
+  [],
+  []
+ ],
+ "ring": "7.5",
+ "volume": "50%",
+ "detail": "3,818,024 small cubes of 0.417, about 2.7 GB of graphics memory.",
+ "256": [
+  {
+   "click": 20.79,
+   "numbers": [
+    "Filtered compliance: 0.15613",
+    "Compliance of the saved part: 0.15056",
+    "Checked by further calculations: < 0.01%",
+    "Steps: 110",
+    "Largest change (Δx): 0.200",
+    "Relative residual: 8.3e-4",
+    "Voxels kept: 556,035 / 1,112,070",
+    "Time: 13.6 s",
+    "Graphics card: apple · metal-3"
+   ]
+  }
+ ]
+}

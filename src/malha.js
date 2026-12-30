@@ -5,7 +5,7 @@
 // [1 2 1]/4 kernel (`blur` passes) and contoured at `iso`. One vertex per dual cell crossed by
 // the surface, placed at the mean of the edge crossings; one quad per crossed primal edge.
 
-export function surfaceNets(dims, occ, { iso = 0.5, blur = 1 } = {}) {
+export function surfaceNets(dims, occ, { iso = 0.5, blur = 1, keep = false } = {}) {
   const [nx, ny, nz] = dims;
   const X = nx + 2, Y = ny + 2, Z = nz + 2;           // padded sample grid
   let f = new Float32Array(X * Y * Z);
@@ -23,6 +23,11 @@ export function surfaceNets(dims, occ, { iso = 0.5, blur = 1 } = {}) {
       }
       f = g;
     }
+  }
+  // keep: the blur may not flip any voxel, so thin members stay and gaps stay open
+  if (keep) for (let x = 0; x < X; x++) for (let y = 0; y < Y; y++) for (let z = 0; z < Z; z++) {
+    const inside = x > 0 && y > 0 && z > 0 && x <= nx && y <= ny && z <= nz && occ[((x - 1) * ny + y - 1) * nz + z - 1], p = at(x, y, z);
+    f[p] = inside ? Math.max(f[p], iso + 0.1) : Math.min(f[p], iso - 0.1);
   }
   // dual cells: (i, j, k) has corners (i..i+1, j..j+1, k..k+1) of the padded grid
   const cX = X - 1, cY = Y - 1, cZ = Z - 1;
@@ -55,11 +60,11 @@ export function surfaceNets(dims, occ, { iso = 0.5, blur = 1 } = {}) {
     if (flip) idx.push(a, b, c, a, c, d); else idx.push(a, c, b, a, d, c);
   };
   // primal edge from sample (i,j,k) along axis; the 4 dual cells around it
-  for (let i = 1; i < X - 1; i++) for (let j = 1; j < Y - 1; j++) for (let k = 1; k < Z - 1; k++) {
+  for (let i = 0; i < X - 1; i++) for (let j = 0; j < Y - 1; j++) for (let k = 0; k < Z - 1; k++) {
     const p0 = f[at(i, j, k)] > iso;
-    if (i < X - 1) { const p1 = f[at(i + 1, j, k)] > iso; if (p0 !== p1) quad(cell[cid(i, j - 1, k - 1)], cell[cid(i, j, k - 1)], cell[cid(i, j, k)], cell[cid(i, j - 1, k)], p0); }
-    if (j < Y - 1) { const p1 = f[at(i, j + 1, k)] > iso; if (p0 !== p1) quad(cell[cid(i - 1, j, k - 1)], cell[cid(i - 1, j, k)], cell[cid(i, j, k)], cell[cid(i, j, k - 1)], p0); }
-    if (k < Z - 1) { const p1 = f[at(i, j, k + 1)] > iso; if (p0 !== p1) quad(cell[cid(i - 1, j - 1, k)], cell[cid(i, j - 1, k)], cell[cid(i, j, k)], cell[cid(i - 1, j, k)], p0); }
+    if (j > 0 && k > 0) { const p1 = f[at(i + 1, j, k)] > iso; if (p0 !== p1) quad(cell[cid(i, j - 1, k - 1)], cell[cid(i, j, k - 1)], cell[cid(i, j, k)], cell[cid(i, j - 1, k)], p0); }
+    if (i > 0 && k > 0) { const p1 = f[at(i, j + 1, k)] > iso; if (p0 !== p1) quad(cell[cid(i - 1, j, k - 1)], cell[cid(i - 1, j, k)], cell[cid(i, j, k)], cell[cid(i, j, k - 1)], p0); }
+    if (i > 0 && j > 0) { const p1 = f[at(i, j, k + 1)] > iso; if (p0 !== p1) quad(cell[cid(i - 1, j - 1, k)], cell[cid(i, j - 1, k)], cell[cid(i, j, k)], cell[cid(i - 1, j, k)], p0); }
   }
   const P = Float32Array.from(pos), I = Uint32Array.from(idx);
   // smooth normals: area-weighted face normals accumulated at vertices

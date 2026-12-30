@@ -1,0 +1,6 @@
+// Item T of PROTOCOL.md: number and time of the reads of a coarse-start run. Usage: node leituras33.mjs <out.json> <name:q:V> [runs]
+import fs from 'node:fs'; import { gpu } from '../verification/lib.mjs'; import { part } from './familia.mjs'; import { BandSimp } from '../../src/band.js'; import { Studio } from '../../src/estudio.js';
+const [file, job, runs = '3'] = process.argv.slice(2), [n, q, V] = job.split(':'), b = fs.readFileSync('site/src-app/exemplo-balancim.stl'), stl = b.buffer.slice(b.byteOffset, b.byteOffset + b.length), device = await gpu(), out = [];
+const read = BandSimp.prototype.read; let log = []; BandSimp.prototype.read = async function (buf, m) { const t = performance.now(), r = await read.call(this, buf, m); log.push([m, performance.now() - t]); return r; };
+for (let r = 0; r < +runs; r++) { const prob = part(n, +q, +V, stl), st = new Studio(device); log = []; const t = performance.now(); await st.design(prob); const s = (performance.now() - t) / 1000; out.push({ seconds: s, reads: log.length, numbers: log.map((l) => l[0]), ms: log.map((l) => l[1]) }); for (const { opt } of st.kept.values()) opt.destroy(); console.log(s.toFixed(2), 's', log.length, 'reads', log.reduce((a, l) => a + l[1], 0).toFixed(0), 'ms'); }
+fs.writeFileSync(file, JSON.stringify({ job, runs: out })); process.exit(0);

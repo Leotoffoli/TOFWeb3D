@@ -1,0 +1,5 @@
+// Item N of PROTOCOL.md, control: files without passive elements give the archived histories bit by bit. Usage: node controle33.mjs <dir of archived records> <id>...
+import fs from 'node:fs'; import { gpu, BandSimp, parseTopVoxel, topVoxelProblem } from '../verification/lib.mjs'; const [dir, ...ids] = process.argv.slice(2), device = await gpu(), out = {};
+for (const id of ids) { const old = JSON.parse(fs.readFileSync(`${dir}/${id}`)), n = id.match(/thingi_(\d+)/)[1], p = topVoxelProblem(parseTopVoxel(fs.readFileSync(`parts/thingi_${n}.TopVoxel`, 'utf8')), { v0Active: .4 }), o = new BandSimp(device, p, {}), h = []; for (let k = 0; k < 60; k++) h.push((await o.step({ tol: 1e-3, maxit: 300 })).c); o.destroy();
+  const g = old.hist.map((q) => q[1]); out[n] = { passive: p.nPas, steps: h.length, equal: h.every((v, i) => v === g[i]), first: [h[0], g[0]], last: [h[59], g[59]] }; console.log(n, JSON.stringify(out[n])); }
+fs.writeFileSync('replication/webgpu_cost_and_parts/controle33.json', JSON.stringify(out, null, 1)); process.exit(0);

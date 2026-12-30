@@ -1,0 +1,15 @@
+Final and refined fields, difference form: strict 47, within rounding 60 of 60; second solve above the tolerance 0; worst reference residual 1.4e-10; check error 1.29e-11
+Final and refined fields, direct form: strict 53, within rounding 60 of 60; second solve above the tolerance 0; worst reference residual 1.4e-10; check error 1.41e-08
+Final fields on the RTX 3060, both forms$^{\rm a}$: strict 49, within rounding 76 of 76; second solve above the tolerance 0; worst reference residual 1.3e-11; check error 6.00e-12
+Binary designs, as in the page: strict 21, within rounding 27 of 27; second solve above the tolerance 0; worst reference residual 4.7e-11; check error 3.76e-12
+Solves stopped after 2 to 20 iterations: strict 40, within rounding 40 of 40; second solve above the tolerance 0; worst reference residual 6.1e-11; check error 8.23e-07
+Direct form in both solves: strict 10, within rounding 10 of 10; second solve above the tolerance 0; worst reference residual 6.1e-11; check error 4.15e-04
+Beams of length 80 to 640, difference form: strict 5, within rounding 5 of 5; second solve above the tolerance 0; worst reference residual 3.9e-08; check error 7.90e-09
+Beams of length 80 to 640, direct form: strict 5, within rounding 5 of 5; second solve above the tolerance 0; worst reference residual 3.9e-08; check error 1.90e-04
+Blocks joined by a weak layer: strict 3, within rounding 3 of 3; second solve above the tolerance 0; worst reference residual 2.5e-09; check error 1.02e-06
+strict 233 of 286, largest excess 8.7e-13
+median CG: first 26.0, second 26
+largest direct error 49.8%
+reference above 1e-10: [('beam_160', 1.186468412872121e-10), ('43149_x2_1', 1.4322725405205446e-10), ('beam_320', 1.3621793380666476e-09), ('loose_0.000001', 2.5362689568555737e-09), ('beam_480', 1.2072469017010204e-08), ('beam_640', 3.8937355138621366e-08)]
+guard x ours, J [1, 0.9999045701361784, 0.9999807838276694, 0.9998924456514432]
+reference x guard: J [0.9973274710116815, 0.940983606557377, 0.9944236315381004, 0.8866397788093245], C [0.016076154716759827, 0.1617039506321305, 0.026528972687478447, 0.2439703099626822]

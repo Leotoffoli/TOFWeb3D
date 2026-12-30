@@ -1,0 +1,277 @@
+==========================Displaying Inputs==========================
+..............................................Volume Fraction: 0.4000
+..........................................Filter Radius: 1.7321 Cells
+................................................Cell Size: 1.0000e+00
+...............................................#MGCG Iterations:  800
+.....................................................V-cycle:Adapted
+...............................................Non-dyadic Strategy: 1
+...........................................Youngs Modulus: 1.0000e+00
+....................................Youngs Modulus (Min.): 1.0000e-06
+...........................................Poissons Ratio: 3.0000e-01
+Preparing Voxel-based FEA Model Costs        0.6s
+Mesh Hierarchy...
+             #Resolutions         #Elements   #DOFs
+...Level 1:  104 x   96 x  136      260195      884796
+...Level 2:   26 x   24 x   34        5608       23619
+...Level 3:   13 x   12 x   17         779        4206
+CG solver converged at iteration  169 to a solution with relative residual    9.365870e-04
+Compliance of Fully Solid Domain:     5.501442e+01
+ It.:    0 Assembling Time: 1.23723s; Solver Time: 147.346s.
+CG solver converged at iteration  169 to a solution with relative residual    9.421371e-04
+ Neg.:   1 energies 0 4.169e-09 filtered 0 0.000e+00 scale 4.477e-02 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   1 passes 0 final 0
+ It.:   1 Obj.:  8.59587702e+02 Vol.:4.0000e-01 Sharp.:8.2944e-01 Cons.:-1.51e-12 Ch.:2.00e-01
+ It.: 1 (Time)... Total per-It.: 1.51e+02s; Assemb.: 1.47e+00s; CG: 1.46e+02s; Opti.: 1.57e+00s; Filtering: 2.81e+00s.
+CG solver converged at iteration  162 to a solution with relative residual    9.645953e-04
+ Neg.:   2 energies 0 1.168e-07 filtered 0 0.000e+00 scale 9.149e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   2 passes 0 final 0
+ It.:   2 Obj.:  2.68966686e+02 Vol.:4.0000e-01 Sharp.:5.4995e-01 Cons.:-5.15e-08 Ch.:2.00e-01
+ It.: 2 (Time)... Total per-It.: 1.44e+02s; Assemb.: 1.47e+00s; CG: 1.39e+02s; Opti.: 1.54e+00s; Filtering: 2.87e+00s.
+CG solver converged at iteration   89 to a solution with relative residual    9.315913e-04
+ Neg.:   3 energies 0 7.268e-07 filtered 0 0.000e+00 scale 3.032e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   3 passes 0 final 0
+ It.:   3 Obj.:  1.20093758e+02 Vol.:4.0000e-01 Sharp.:3.3388e-01 Cons.:-8.94e-08 Ch.:2.00e-01
+ It.: 3 (Time)... Total per-It.: 7.62e+01s; Assemb.: 1.46e+00s; CG: 7.06e+01s; Opti.: 1.47e+00s; Filtering: 2.64e+00s.
+CG solver converged at iteration   89 to a solution with relative residual    8.913110e-04
+ Neg.:   4 energies 0 8.351e-08 filtered 0 0.000e+00 scale 1.348e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   4 passes 0 final 0
+ It.:   4 Obj.:  6.93783640e+01 Vol.:4.0000e-01 Sharp.:2.7086e-01 Cons.:-1.89e-07 Ch.:2.00e-01
+ It.: 4 (Time)... Total per-It.: 7.73e+01s; Assemb.: 1.41e+00s; CG: 7.17e+01s; Opti.: 1.38e+00s; Filtering: 2.78e+00s.
+CG solver converged at iteration   87 to a solution with relative residual    9.805333e-04
+ Neg.:   5 energies 0 1.079e-08 filtered 0 0.000e+00 scale 1.325e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   5 passes 0 final 0
+ It.:   5 Obj.:  6.53502925e+01 Vol.:4.0000e-01 Sharp.:2.1749e-01 Cons.:-2.33e-07 Ch.:2.00e-01
+ It.: 5 (Time)... Total per-It.: 7.40e+01s; Assemb.: 1.42e+00s; CG: 6.84e+01s; Opti.: 1.48e+00s; Filtering: 2.67e+00s.
+CG solver converged at iteration   95 to a solution with relative residual    9.655645e-04
+ Neg.:   6 energies 0 8.287e-09 filtered 0 0.000e+00 scale 1.293e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   6 passes 0 final 0
+ It.:   6 Obj.:  6.38827155e+01 Vol.:4.0000e-01 Sharp.:1.8256e-01 Cons.:-2.78e-07 Ch.:2.00e-01
+ It.: 6 (Time)... Total per-It.: 8.03e+01s; Assemb.: 1.42e+00s; CG: 7.47e+01s; Opti.: 1.39e+00s; Filtering: 2.78e+00s.
+CG solver converged at iteration   89 to a solution with relative residual    9.730322e-04
+ Neg.:   7 energies 0 6.182e-09 filtered 0 0.000e+00 scale 1.278e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:   7 passes 0 final 0
+ It.:   7 Obj.:  6.30419027e+01 Vol.:4.0000e-01 Sharp.:1.5815e-01 Cons.:-3.57e-07 Ch.:2.00e-01
+ It.: 7 (Time)... Total per-It.: 7.53e+01s; Assemb.: 1.46e+00s; CG: 7.05e+01s; Opti.: 1.11e+00s; Filtering: 2.19e+00s.
+CG solver converged at iteration   92 to a solution with relative residual    9.724395e-04
+ Neg.:   8 energies 0 1.683e-09 filtered 0 0.000e+00 scale 1.266e-03 density 0.000e+00 tight 49 1.345e-160
+ Cpx.:   8 passes 0 final 0
+ It.:   8 Obj.:  6.25428218e+01 Vol.:4.0000e-01 Sharp.:1.4065e-01 Cons.:-4.08e-07 Ch.:2.00e-01
+ It.: 8 (Time)... Total per-It.: 6.59e+01s; Assemb.: 1.25e+00s; CG: 6.07e+01s; Opti.: 1.16e+00s; Filtering: 2.80e+00s.
+CG solver converged at iteration   86 to a solution with relative residual    9.841043e-04
+ Neg.:   9 energies 0 2.190e-09 filtered 1 4.784e-35 scale 1.259e-03 density 1.200e-18 tight 0 0.000e+00
+ Cpx.:   9 passes 0 final 0
+ It.:   9 Obj.:  6.21996766e+01 Vol.:4.0000e-01 Sharp.:1.1758e-01 Cons.:-4.50e-07 Ch.:2.00e-01
+ It.: 9 (Time)... Total per-It.: 5.93e+01s; Assemb.: 1.23e+00s; CG: 5.34e+01s; Opti.: 2.10e+00s; Filtering: 2.58e+00s.
+CG solver converged at iteration   94 to a solution with relative residual    9.717848e-04
+ Neg.:  10 energies 0 1.586e-09 filtered 0 0.000e+00 scale 1.252e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  10 passes 0 final 0
+ It.:  10 Obj.:  6.17987487e+01 Vol.:4.0000e-01 Sharp.:1.1121e-01 Cons.:-4.42e-07 Ch.:2.00e-01
+ It.: 10 (Time)... Total per-It.: 5.89e+01s; Assemb.: 1.27e+00s; CG: 5.56e+01s; Opti.: 6.97e-01s; Filtering: 1.38e+00s.
+CG solver converged at iteration   83 to a solution with relative residual    9.548552e-04
+ Neg.:  11 energies 0 1.312e-09 filtered 0 0.000e+00 scale 1.248e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  11 passes 0 final 0
+ It.:  11 Obj.:  6.16959475e+01 Vol.:4.0000e-01 Sharp.:1.0683e-01 Cons.:-3.90e-07 Ch.:1.36e-01
+ It.: 11 (Time)... Total per-It.: 3.57e+01s; Assemb.: 7.05e-01s; CG: 3.30e+01s; Opti.: 6.41e-01s; Filtering: 1.31e+00s.
+CG solver converged at iteration   78 to a solution with relative residual    9.948676e-04
+ Neg.:  12 energies 0 6.049e-10 filtered 1 3.678e-20 scale 1.357e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  12 passes 0 final 0
+ It.:  12 Obj.:  6.16099902e+01 Vol.:4.0000e-01 Sharp.:1.0373e-01 Cons.:-4.32e-07 Ch.:1.14e-01
+ It.: 12 (Time)... Total per-It.: 3.69e+01s; Assemb.: 6.71e-01s; CG: 3.36e+01s; Opti.: 9.58e-01s; Filtering: 1.62e+00s.
+CG solver converged at iteration   78 to a solution with relative residual    9.688954e-04
+ Neg.:  13 energies 0 7.771e-10 filtered 1 3.222e-21 scale 1.512e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  13 passes 0 final 0
+ It.:  13 Obj.:  6.15505122e+01 Vol.:4.0000e-01 Sharp.:1.0149e-01 Cons.:-3.75e-07 Ch.:9.45e-02
+ It.: 13 (Time)... Total per-It.: 4.24e+01s; Assemb.: 1.08e+00s; CG: 3.91e+01s; Opti.: 8.02e-01s; Filtering: 1.40e+00s.
+CG solver converged at iteration   74 to a solution with relative residual    9.876129e-04
+ Neg.:  14 energies 0 1.186e-09 filtered 1 3.079e-22 scale 1.691e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  14 passes 0 final 0
+ It.:  14 Obj.:  6.15055335e+01 Vol.:4.0000e-01 Sharp.:9.9836e-02 Cons.:-3.53e-07 Ch.:8.62e-02
+ It.: 14 (Time)... Total per-It.: 3.21e+01s; Assemb.: 6.68e-01s; CG: 2.92e+01s; Opti.: 8.20e-01s; Filtering: 1.36e+00s.
+CG solver converged at iteration   59 to a solution with relative residual    9.447474e-04
+ Neg.:  15 energies 0 6.510e-10 filtered 1 3.675e-23 scale 1.963e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  15 passes 0 final 0
+ It.:  15 Obj.:  6.14708989e+01 Vol.:4.0000e-01 Sharp.:9.8576e-02 Cons.:-3.81e-07 Ch.:9.26e-02
+ It.: 15 (Time)... Total per-It.: 2.60e+01s; Assemb.: 6.71e-01s; CG: 2.33e+01s; Opti.: 8.03e-01s; Filtering: 1.25e+00s.
+CG solver converged at iteration   68 to a solution with relative residual    9.830597e-04
+ Neg.:  16 energies 0 9.018e-10 filtered 1 5.070e-24 scale 2.179e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  16 passes 0 final 0
+ It.:  16 Obj.:  6.14433357e+01 Vol.:4.0000e-01 Sharp.:9.7590e-02 Cons.:-4.32e-07 Ch.:9.60e-02
+ It.: 16 (Time)... Total per-It.: 3.15e+01s; Assemb.: 6.67e-01s; CG: 2.87e+01s; Opti.: 7.79e-01s; Filtering: 1.34e+00s.
+CG solver converged at iteration   44 to a solution with relative residual    9.976174e-04
+ Neg.:  17 energies 0 5.583e-10 filtered 1 7.568e-25 scale 2.377e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  17 passes 0 final 0
+ It.:  17 Obj.:  6.14209427e+01 Vol.:4.0000e-01 Sharp.:9.6823e-02 Cons.:-3.83e-07 Ch.:9.78e-02
+ It.: 17 (Time)... Total per-It.: 2.02e+01s; Assemb.: 6.61e-01s; CG: 1.74e+01s; Opti.: 7.81e-01s; Filtering: 1.37e+00s.
+CG solver converged at iteration   45 to a solution with relative residual    9.957554e-04
+ Neg.:  18 energies 0 7.462e-10 filtered 1 1.195e-25 scale 2.562e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  18 passes 0 final 0
+ It.:  18 Obj.:  6.14026645e+01 Vol.:4.0000e-01 Sharp.:9.6242e-02 Cons.:-3.98e-07 Ch.:9.05e-02
+ It.: 18 (Time)... Total per-It.: 2.06e+01s; Assemb.: 6.51e-01s; CG: 1.77e+01s; Opti.: 8.42e-01s; Filtering: 1.38e+00s.
+CG solver converged at iteration   41 to a solution with relative residual    9.889523e-04
+ Neg.:  19 energies 0 1.097e-09 filtered 1 1.979e-26 scale 2.735e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  19 passes 0 final 0
+ It.:  19 Obj.:  6.13878337e+01 Vol.:4.0000e-01 Sharp.:9.5808e-02 Cons.:-3.62e-07 Ch.:8.54e-02
+ It.: 19 (Time)... Total per-It.: 1.90e+01s; Assemb.: 6.51e-01s; CG: 1.61e+01s; Opti.: 8.52e-01s; Filtering: 1.35e+00s.
+CG solver converged at iteration   41 to a solution with relative residual    9.456837e-04
+ Neg.:  20 energies 0 4.779e-09 filtered 1 3.406e-27 scale 2.917e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  20 passes 0 final 0
+ It.:  20 Obj.:  6.13757625e+01 Vol.:4.0000e-01 Sharp.:9.5489e-02 Cons.:-3.15e-07 Ch.:7.85e-02
+ It.: 20 (Time)... Total per-It.: 1.89e+01s; Assemb.: 6.72e-01s; CG: 1.62e+01s; Opti.: 8.03e-01s; Filtering: 1.20e+00s.
+CG solver converged at iteration   39 to a solution with relative residual    9.594116e-04
+ Neg.:  21 energies 0 5.592e-09 filtered 1 6.081e-28 scale 3.092e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  21 passes 0 final 0
+ It.:  21 Obj.:  6.13659905e+01 Vol.:4.0000e-01 Sharp.:9.5256e-02 Cons.:-3.39e-07 Ch.:7.27e-02
+ It.: 21 (Time)... Total per-It.: 1.82e+01s; Assemb.: 6.84e-01s; CG: 1.53e+01s; Opti.: 8.30e-01s; Filtering: 1.33e+00s.
+CG solver converged at iteration   38 to a solution with relative residual    9.949949e-04
+ Neg.:  22 energies 0 5.558e-09 filtered 1 1.124e-28 scale 3.259e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  22 passes 0 final 0
+ It.:  22 Obj.:  6.13580353e+01 Vol.:4.0000e-01 Sharp.:9.5084e-02 Cons.:-3.04e-07 Ch.:7.26e-02
+ It.: 22 (Time)... Total per-It.: 1.80e+01s; Assemb.: 6.74e-01s; CG: 1.51e+01s; Opti.: 8.47e-01s; Filtering: 1.35e+00s.
+CG solver converged at iteration   37 to a solution with relative residual    9.887022e-04
+ Neg.:  23 energies 0 1.093e-09 filtered 1 2.145e-29 scale 3.415e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  23 passes 0 final 0
+ It.:  23 Obj.:  6.13515121e+01 Vol.:4.0000e-01 Sharp.:9.4956e-02 Cons.:-2.64e-07 Ch.:7.11e-02
+ It.: 23 (Time)... Total per-It.: 1.84e+01s; Assemb.: 6.67e-01s; CG: 1.54e+01s; Opti.: 9.99e-01s; Filtering: 1.39e+00s.
+CG solver converged at iteration   37 to a solution with relative residual    9.614169e-04
+ Neg.:  24 energies 0 5.251e-10 filtered 1 4.219e-30 scale 3.563e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  24 passes 0 final 0
+ It.:  24 Obj.:  6.13460917e+01 Vol.:4.0000e-01 Sharp.:9.4855e-02 Cons.:-2.56e-07 Ch.:6.94e-02
+ It.: 24 (Time)... Total per-It.: 2.01e+01s; Assemb.: 7.73e-01s; CG: 1.70e+01s; Opti.: 9.04e-01s; Filtering: 1.40e+00s.
+CG solver converged at iteration   35 to a solution with relative residual    9.606457e-04
+ Neg.:  25 energies 0 7.235e-10 filtered 1 8.533e-31 scale 3.705e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  25 passes 0 final 0
+ It.:  25 Obj.:  6.13414824e+01 Vol.:4.0000e-01 Sharp.:9.4771e-02 Cons.:-2.43e-07 Ch.:6.79e-02
+ It.: 25 (Time)... Total per-It.: 1.70e+01s; Assemb.: 6.84e-01s; CG: 1.42e+01s; Opti.: 7.72e-01s; Filtering: 1.36e+00s.
+CG solver converged at iteration   35 to a solution with relative residual    9.640910e-04
+ Neg.:  26 energies 0 5.930e-10 filtered 1 1.774e-31 scale 3.842e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  26 passes 0 final 0
+ It.:  26 Obj.:  6.13374733e+01 Vol.:4.0000e-01 Sharp.:9.4700e-02 Cons.:-2.41e-07 Ch.:6.53e-02
+ It.: 26 (Time)... Total per-It.: 1.67e+01s; Assemb.: 6.51e-01s; CG: 1.38e+01s; Opti.: 8.26e-01s; Filtering: 1.34e+00s.
+CG solver converged at iteration   33 to a solution with relative residual    9.960739e-04
+ Neg.:  27 energies 0 5.139e-10 filtered 1 3.784e-32 scale 3.975e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  27 passes 0 final 0
+ It.:  27 Obj.:  6.13340117e+01 Vol.:4.0000e-01 Sharp.:9.4640e-02 Cons.:-1.90e-07 Ch.:6.24e-02
+ It.: 27 (Time)... Total per-It.: 1.65e+01s; Assemb.: 7.07e-01s; CG: 1.36e+01s; Opti.: 8.32e-01s; Filtering: 1.38e+00s.
+CG solver converged at iteration   33 to a solution with relative residual    9.434524e-04
+ Neg.:  28 energies 0 5.031e-10 filtered 1 8.274e-33 scale 4.102e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  28 passes 0 final 0
+ It.:  28 Obj.:  6.13310064e+01 Vol.:4.0000e-01 Sharp.:9.4587e-02 Cons.:-2.27e-07 Ch.:6.04e-02
+ It.: 28 (Time)... Total per-It.: 1.77e+01s; Assemb.: 7.04e-01s; CG: 1.41e+01s; Opti.: 9.57e-01s; Filtering: 1.89e+00s.
+CG solver converged at iteration   32 to a solution with relative residual    9.679897e-04
+ Neg.:  29 energies 0 5.202e-10 filtered 1 1.853e-33 scale 4.223e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  29 passes 0 final 0
+ It.:  29 Obj.:  6.13283839e+01 Vol.:4.0000e-01 Sharp.:9.4542e-02 Cons.:-2.52e-07 Ch.:5.80e-02
+ It.: 29 (Time)... Total per-It.: 2.15e+01s; Assemb.: 1.24e+00s; CG: 1.81e+01s; Opti.: 8.11e-01s; Filtering: 1.35e+00s.
+CG solver converged at iteration   32 to a solution with relative residual    9.523473e-04
+ Neg.:  30 energies 0 5.193e-10 filtered 1 4.248e-34 scale 4.325e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  30 passes 0 final 0
+ It.:  30 Obj.:  6.13261009e+01 Vol.:4.0000e-01 Sharp.:9.4501e-02 Cons.:-3.06e-07 Ch.:5.50e-02
+ It.: 30 (Time)... Total per-It.: 1.61e+01s; Assemb.: 6.70e-01s; CG: 1.34e+01s; Opti.: 7.56e-01s; Filtering: 1.35e+00s.
+CG solver converged at iteration   31 to a solution with relative residual    9.767383e-04
+ Neg.:  31 energies 0 5.296e-10 filtered 1 9.963e-35 scale 4.398e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  31 passes 0 final 0
+ It.:  31 Obj.:  6.13241189e+01 Vol.:4.0000e-01 Sharp.:9.4464e-02 Cons.:-3.56e-07 Ch.:5.33e-02
+ It.: 31 (Time)... Total per-It.: 1.58e+01s; Assemb.: 7.05e-01s; CG: 1.29e+01s; Opti.: 8.54e-01s; Filtering: 1.39e+00s.
+CG solver converged at iteration   31 to a solution with relative residual    9.762096e-04
+ Neg.:  32 energies 0 5.219e-10 filtered 1 2.388e-35 scale 4.459e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  32 passes 0 final 0
+ It.:  32 Obj.:  6.13223537e+01 Vol.:4.0000e-01 Sharp.:9.4429e-02 Cons.:-3.64e-07 Ch.:5.12e-02
+ It.: 32 (Time)... Total per-It.: 1.59e+01s; Assemb.: 6.85e-01s; CG: 1.29e+01s; Opti.: 8.67e-01s; Filtering: 1.43e+00s.
+CG solver converged at iteration   30 to a solution with relative residual    9.765526e-04
+ Neg.:  33 energies 0 4.855e-10 filtered 1 5.846e-36 scale 4.510e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  33 passes 0 final 0
+ It.:  33 Obj.:  6.13207886e+01 Vol.:4.0000e-01 Sharp.:9.4396e-02 Cons.:-3.37e-07 Ch.:4.92e-02
+ It.: 33 (Time)... Total per-It.: 1.55e+01s; Assemb.: 6.68e-01s; CG: 1.24e+01s; Opti.: 9.21e-01s; Filtering: 1.44e+00s.
+CG solver converged at iteration   31 to a solution with relative residual    9.713098e-04
+ Neg.:  34 energies 0 5.449e-10 filtered 1 1.461e-36 scale 4.553e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  34 passes 0 final 0
+ It.:  34 Obj.:  6.13193638e+01 Vol.:4.0000e-01 Sharp.:9.4366e-02 Cons.:-2.96e-07 Ch.:4.71e-02
+ It.: 34 (Time)... Total per-It.: 1.56e+01s; Assemb.: 7.07e-01s; CG: 1.27e+01s; Opti.: 8.65e-01s; Filtering: 1.33e+00s.
+CG solver converged at iteration   29 to a solution with relative residual    9.965406e-04
+ Neg.:  35 energies 0 5.113e-10 filtered 1 3.725e-37 scale 4.590e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  35 passes 0 final 0
+ It.:  35 Obj.:  6.13181046e+01 Vol.:4.0000e-01 Sharp.:9.4339e-02 Cons.:-2.83e-07 Ch.:4.54e-02
+ It.: 35 (Time)... Total per-It.: 1.52e+01s; Assemb.: 6.93e-01s; CG: 1.23e+01s; Opti.: 8.50e-01s; Filtering: 1.29e+00s.
+CG solver converged at iteration   31 to a solution with relative residual    9.685218e-04
+ Neg.:  36 energies 0 5.101e-10 filtered 1 9.680e-38 scale 4.622e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  36 passes 0 final 0
+ It.:  36 Obj.:  6.13169884e+01 Vol.:4.0000e-01 Sharp.:9.4314e-02 Cons.:-3.40e-07 Ch.:4.32e-02
+ It.: 36 (Time)... Total per-It.: 1.57e+01s; Assemb.: 6.97e-01s; CG: 1.27e+01s; Opti.: 8.69e-01s; Filtering: 1.39e+00s.
+CG solver converged at iteration   28 to a solution with relative residual    9.715019e-04
+ Neg.:  37 energies 0 5.036e-10 filtered 1 2.565e-38 scale 4.645e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  37 passes 0 final 0
+ It.:  37 Obj.:  6.13160262e+01 Vol.:4.0000e-01 Sharp.:9.4292e-02 Cons.:-2.88e-07 Ch.:4.13e-02
+ It.: 37 (Time)... Total per-It.: 1.69e+01s; Assemb.: 6.99e-01s; CG: 1.33e+01s; Opti.: 1.13e+00s; Filtering: 1.84e+00s.
+CG solver converged at iteration   30 to a solution with relative residual    9.829973e-04
+ Neg.:  38 energies 0 5.048e-10 filtered 1 6.913e-39 scale 4.662e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  38 passes 0 final 0
+ It.:  38 Obj.:  6.13151677e+01 Vol.:4.0000e-01 Sharp.:9.4270e-02 Cons.:-3.27e-07 Ch.:4.03e-02
+ It.: 38 (Time)... Total per-It.: 1.55e+01s; Assemb.: 9.95e-01s; CG: 1.23e+01s; Opti.: 7.69e-01s; Filtering: 1.39e+00s.
+CG solver converged at iteration   28 to a solution with relative residual    9.912907e-04
+ Neg.:  39 energies 0 4.993e-10 filtered 1 1.897e-39 scale 4.678e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  39 passes 0 final 0
+ It.:  39 Obj.:  6.13144016e+01 Vol.:4.0000e-01 Sharp.:9.4251e-02 Cons.:-3.45e-07 Ch.:3.92e-02
+ It.: 39 (Time)... Total per-It.: 1.44e+01s; Assemb.: 6.67e-01s; CG: 1.15e+01s; Opti.: 8.16e-01s; Filtering: 1.42e+00s.
+CG solver converged at iteration   31 to a solution with relative residual    9.620891e-04
+ Neg.:  40 energies 0 5.360e-10 filtered 1 5.293e-40 scale 4.691e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  40 passes 0 final 0
+ It.:  40 Obj.:  6.13137197e+01 Vol.:4.0000e-01 Sharp.:9.4233e-02 Cons.:-3.73e-07 Ch.:3.80e-02
+ It.: 40 (Time)... Total per-It.: 1.56e+01s; Assemb.: 6.94e-01s; CG: 1.26e+01s; Opti.: 8.50e-01s; Filtering: 1.41e+00s.
+CG solver converged at iteration   28 to a solution with relative residual    9.632113e-04
+ Neg.:  41 energies 0 5.047e-10 filtered 1 1.502e-40 scale 4.703e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  41 passes 0 final 0
+ It.:  41 Obj.:  6.13131657e+01 Vol.:4.0000e-01 Sharp.:9.4218e-02 Cons.:-3.93e-07 Ch.:3.69e-02
+ It.: 41 (Time)... Total per-It.: 1.43e+01s; Assemb.: 7.11e-01s; CG: 1.14e+01s; Opti.: 8.11e-01s; Filtering: 1.40e+00s.
+CG solver converged at iteration   29 to a solution with relative residual    9.967509e-04
+ Neg.:  42 energies 0 6.275e-10 filtered 1 4.329e-41 scale 4.714e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  42 passes 0 final 0
+ It.:  42 Obj.:  6.13126800e+01 Vol.:4.0000e-01 Sharp.:9.4203e-02 Cons.:-4.19e-07 Ch.:3.59e-02
+ It.: 42 (Time)... Total per-It.: 1.48e+01s; Assemb.: 6.90e-01s; CG: 1.20e+01s; Opti.: 8.10e-01s; Filtering: 1.39e+00s.
+CG solver converged at iteration   30 to a solution with relative residual    9.768104e-04
+ Neg.:  43 energies 0 5.083e-10 filtered 1 1.267e-41 scale 4.724e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  43 passes 0 final 0
+ It.:  43 Obj.:  6.13122464e+01 Vol.:4.0000e-01 Sharp.:9.4188e-02 Cons.:-4.75e-07 Ch.:3.46e-02
+ It.: 43 (Time)... Total per-It.: 1.52e+01s; Assemb.: 6.84e-01s; CG: 1.23e+01s; Opti.: 8.00e-01s; Filtering: 1.43e+00s.
+CG solver converged at iteration   28 to a solution with relative residual    9.789093e-04
+ Neg.:  44 energies 0 5.446e-10 filtered 1 3.767e-42 scale 4.732e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  44 passes 0 final 0
+ It.:  44 Obj.:  6.13118685e+01 Vol.:4.0000e-01 Sharp.:9.4174e-02 Cons.:-4.96e-07 Ch.:3.35e-02
+ It.: 44 (Time)... Total per-It.: 1.45e+01s; Assemb.: 7.02e-01s; CG: 1.16e+01s; Opti.: 8.24e-01s; Filtering: 1.38e+00s.
+CG solver converged at iteration   30 to a solution with relative residual    9.801806e-04
+ Neg.:  45 energies 0 5.132e-10 filtered 1 1.136e-42 scale 4.740e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  45 passes 0 final 0
+ It.:  45 Obj.:  6.13115188e+01 Vol.:4.0000e-01 Sharp.:9.4160e-02 Cons.:-4.90e-07 Ch.:3.24e-02
+ It.: 45 (Time)... Total per-It.: 1.52e+01s; Assemb.: 7.03e-01s; CG: 1.23e+01s; Opti.: 8.00e-01s; Filtering: 1.33e+00s.
+CG solver converged at iteration   28 to a solution with relative residual    9.763743e-04
+ Neg.:  46 energies 0 5.170e-10 filtered 1 3.473e-43 scale 4.747e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  46 passes 0 final 0
+ It.:  46 Obj.:  6.13112364e+01 Vol.:4.0000e-01 Sharp.:9.4146e-02 Cons.:-4.44e-07 Ch.:3.10e-02
+ It.: 46 (Time)... Total per-It.: 1.45e+01s; Assemb.: 7.07e-01s; CG: 1.16e+01s; Opti.: 7.43e-01s; Filtering: 1.48e+00s.
+CG solver converged at iteration   30 to a solution with relative residual    9.495103e-04
+ Neg.:  47 energies 0 5.150e-10 filtered 1 1.077e-43 scale 4.753e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  47 passes 0 final 0
+ It.:  47 Obj.:  6.13109683e+01 Vol.:4.0000e-01 Sharp.:9.4131e-02 Cons.:-4.69e-07 Ch.:3.10e-02
+ It.: 47 (Time)... Total per-It.: 1.53e+01s; Assemb.: 6.91e-01s; CG: 1.26e+01s; Opti.: 7.76e-01s; Filtering: 1.29e+00s.
+CG solver converged at iteration   29 to a solution with relative residual    9.419101e-04
+ Neg.:  48 energies 0 5.088e-10 filtered 1 3.382e-44 scale 4.759e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  48 passes 0 final 0
+ It.:  48 Obj.:  6.13107165e+01 Vol.:4.0000e-01 Sharp.:9.4114e-02 Cons.:-4.59e-07 Ch.:3.08e-02
+ It.: 48 (Time)... Total per-It.: 1.51e+01s; Assemb.: 7.22e-01s; CG: 1.21e+01s; Opti.: 8.11e-01s; Filtering: 1.43e+00s.
+CG solver converged at iteration   30 to a solution with relative residual    9.584700e-04
+ Neg.:  49 energies 0 5.137e-10 filtered 1 1.076e-44 scale 4.764e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  49 passes 0 final 0
+ It.:  49 Obj.:  6.13104578e+01 Vol.:4.0000e-01 Sharp.:9.4095e-02 Cons.:-4.05e-07 Ch.:3.08e-02
+ It.: 49 (Time)... Total per-It.: 1.53e+01s; Assemb.: 6.97e-01s; CG: 1.24e+01s; Opti.: 8.35e-01s; Filtering: 1.39e+00s.
+CG solver converged at iteration   29 to a solution with relative residual    9.241208e-04
+ Neg.:  50 energies 0 5.154e-10 filtered 1 3.466e-45 scale 4.768e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  50 passes 0 final 0
+ It.:  50 Obj.:  6.13102038e+01 Vol.:4.0000e-01 Sharp.:9.4075e-02 Cons.:-4.43e-07 Ch.:3.09e-02
+ It.: 50 (Time)... Total per-It.: 1.49e+01s; Assemb.: 6.96e-01s; CG: 1.19e+01s; Opti.: 8.24e-01s; Filtering: 1.41e+00s.
+CG solver converged at iteration   30 to a solution with relative residual    9.206065e-04
+ Neg.:  51 energies 0 5.182e-10 filtered 1 1.130e-45 scale 4.772e-03 density 0.000e+00 tight 0 0.000e+00
+ Cpx.:  51 passes 0 final 0
+ It.:  51 Obj.:  6.13099468e+01 Vol.:4.0000e-01 Sharp.:9.4055e-02 Cons.:-4.16e-07 Ch.:3.06e-02
+ It.: 51 (Time)... Total per-It.: 1.52e+01s; Assemb.: 7.16e-01s; CG: 1.25e+01s; Opti.: 7.40e-01s; Filtering: 1.27e+00s.
+fatal: caught signal Terminated -- stopping myself...
+attempting to save variables to 'octave-workspace'...
+save to 'octave-workspace' complete

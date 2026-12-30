@@ -1,0 +1,7 @@
+// Item F on the RTX 3060: the check of src/check.js and a double-precision solution for the final field of every run. Usage: node nvcheck.mjs <fields dir> <prefix> <out.json> <id>...
+import fs from 'node:fs'; import { check } from '../../src/check.js'; import { gpu, problem, BandSimp, setE, modulus, Op64, solve64, f32, json } from './lib.mjs';
+const [dir, prefix, out, ...ids] = process.argv.slice(2), device = await gpu(), res = fs.existsSync(out) ? json(out) : {};
+for (const id of ids) { let prob, o; for (const m of ['full', 'site']) { const key = `${id}_${m}`, base = `${dir}/${prefix}${m}_thingi_${id}`; if (res[key] || !fs.existsSync(base + '.f32')) continue; prob ??= problem(`parts/thingi_${id}.TopVoxel`); o ??= new BandSimp(device, prob, {});
+  const x = f32(base + '.f32'), h = json(base + '.json'), E = modulus(prob, x); setE(o, E, x); await o.solve({ tol: 1e-3, maxit: 300 }); const c = await check(o), [u] = await o.readU(), s = await solve64(o, new Op64(prob, E), prob.f, u), k = h.columns.indexOf('c'), rec = h.hist.at(-1)[k];
+  res[key] = { rec, err_rec: rec / s.c - 1, C64: s.c, relres64: s.relres, check: c, recorded_check: h.check }; fs.writeFileSync(out, JSON.stringify(res, null, 1)); console.log(key, 'reported', (100 * (rec / s.c - 1)).toFixed(4) + '%', 'checked', (100 * (c.compliance / s.c - 1)).toFixed(5) + '%', 'high', (100 * (c.high / s.c - 1)).toFixed(5) + '%'); } o?.destroy(); }
+process.exit(0);

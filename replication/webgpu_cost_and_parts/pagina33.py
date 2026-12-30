@@ -1,0 +1,5 @@
+"""Summary of item Q from the records of the page. Usage: python3 pagina33.py -> pagina33/resumo.json"""
+import json, re; from pathlib import Path
+D = Path('replication/webgpu_cost_and_parts/page'); r = json.loads((D/'d384/runs.json').read_text()); num = lambda q, k: next(s.split(': ', 1)[1] for s in q['numbers'] if s.startswith(k)); o = {'click': [q['click_to_result_s'] for q in r], 'shown': [float(num(q, 'Time').split()[0]) for q in r], 'nAct': int(num(r[0], 'Voxels kept').split('/')[1].replace(',', '')), 'same': all(q['sameDesign'] for q in r), 'numbers': r[0]['numbers'], 'checks': [q['checks'] for q in r], 'errors': [q['errors'] for q in r], 'ring': r[0]['ring'], 'volume': r[0]['volume'], 'detail': re.search(r'[\d,]+ small cubes[^\n]*', r[0]['detail'])[0]}
+o['256'] = [{'click': q['click_to_result_s'], 'numbers': q['numbers']} for q in json.loads((D/'d256/runs.json').read_text())] if (D/'d256/runs.json').exists() else None
+(D/'resumo.json').write_text(json.dumps(o, indent=1, ensure_ascii=False)); print(json.dumps(o, ensure_ascii=False)[:1800])

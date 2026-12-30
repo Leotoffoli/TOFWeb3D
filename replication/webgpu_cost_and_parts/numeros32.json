@@ -1,0 +1,287 @@
+{
+ "page_kb": "250",
+ "page_res": "48 to 384",
+ "xl_grid": "128 million elements",
+ "vol_part": "The bracket",
+ "privacy_text": "The geometry stays on the user's computer. The traffic of the browser was recorded, with a local copy of the page, while a part from the disk was imported, marked, optimized, checked and saved. The page opened with 11 requests and 250~kB, and no request followed the choice of the part. The published page also declares a content security policy that restricts its connections to its own address.",
+ "volume_text": "The volume fraction decides how much stiffness a design keeps (Fig.~\\ref{fig:volume}a, c). With half of the material the structural parts, here on coarser grids, retained 55 to 89\\% of the stiffness of the full part, and with 30\\% between 23 and 64\\%. The preserved material sets a lower limit. In the bell crank it occupies 17\\% of the part, so a fraction of 0.20 left almost nothing for the connection between the bores, and this unusable design is omitted from the figure.\n\nThe compliance logged by the optimizer was too high, and the error grew as the design became lighter (Fig.~\\ref{fig:volume}b). At $V^*=0.40$ the binary design was stiffer than the optimizer reported in all 27 files, by a median of 1.7\\% and up to 11.5\\%. The median gap was 6.7\\% at a fraction of 0.20 and 0.5\\% at 0.60. The structural parts followed the same trend, except the MBB beam between 0.40 and 0.50. At low volumes the binary design also needs inspection. File 43149 lost the material at 46 loaded nodes at a fraction of 0.20 and at one node at 0.30, although every solve had met its tolerance, so its designs at these two fractions do not enter the medians.",
+ "concl_gap": "1.7\\% at a volume fraction of 0.40 and 6.7\\% at 0.20",
+ "voxel_text": "In the 12 smallest designs, voxels of one third of the size were also tested. If the error keeps falling at the rate that they show, its whole size is a median of 5.4\\% in these designs, from 2.6 to 10.0\\%, where the halving alone gave 2.9\\%.",
+ "_voxel": {
+  "37972": 3.1030571418526542,
+  "43149": 8.853701007339987,
+  "60222": 4.983485388899807,
+  "60745": 4.108811719943816,
+  "79828": 2.6451561037790237,
+  "80908": 8.416905146297388,
+  "85116": 7.677781584472364,
+  "100035": 5.900889938984283,
+  "138557": 8.104978461234438,
+  "237738": 3.1439583280843952,
+  "498714": 2.9586908944118147,
+  "1179043": 10.018260276778786
+ },
+ "_triad": [
+  1.0204277657045546,
+  1.0100425295725075,
+  1.02351456002277,
+  1.0085668686223768
+ ],
+ "readback_n": "23",
+ "cuda_text": "The product of the elements, which dominates the solver, was about ten times slower in WebGPU than in CUDA. TOFWeb3D and TOF3D solved the same cantilever fields on the same card, on grids of 65,536 to 1,024,000 elements and to the same tolerance, and their compliances agreed within a relative difference of $10^{-6}$. One product took 9.2 to 10.7 times as long in WebGPU on every grid (Fig.~\\ref{fig:cost}), so a fixed cost per command does not explain the difference. The interface does not explain it either. A triad of vectors, a simple kernel limited by the memory of the card, took at most 2\\% longer in WebGPU. The cost therefore lies in this kernel and in its compilation, and it can fall.\n\nThe time of a complete solve measures more than the interface. It was 0.15 to 1.55 times that of TOF3D, because TOF3D solves its coarsest level on the central processor, which took 6 to 87\\% of the time of its iterations. The largest grid, where this share was 6\\%, gives the clearest comparison: there the iterations took 2.2 to 2.9 times as long in WebGPU. The factor is smaller than that of one product because the two codes divide the work differently. TOF3D evaluates five products on the finest grid in each iteration and TOFWeb3D three, and in TOF3D the products on the second grid took about 39\\% of the time (Section~S4.3). Frequent tests of the residual pay for themselves: with a test every five or ten iterations instead of every two, the runs on this card took medians of 9 and 34\\% longer.",
+ "examples_text": "\n\nOn such a laptop, a user of the page waits seconds for a small part and about a minute for a larger one. There the seven prepared examples, with 64 or 96 voxels along the longest side, took 6.5 to 21.2~s from the click to the checked design. The bell crank with 192 voxels along that side, 0.48 million of them active, took a median of 53~s. Two examples also ran on an iPhone 13 Pro. Each of its designs differed in a single voxel from that of Chrome on the M4 (Section~S4.3).",
+ "devices_table": "\\begin{table}[t]\n\\caption{Devices and browsers tested. Default: WebGPU available without a change of settings. Accuracy: largest error of the filtered compliance on the final fields of the 27 files against double precision.}\\label{tab:devices}\n\\centering\\footnotesize\\setlength{\\tabcolsep}{2.5pt}\n\\begin{tabular*}{\\columnwidth}{@{\\extracolsep{\\fill}}lllll@{}}\n\\toprule\nGPU or device & System & Program & Default & Accuracy \\\\\n\\midrule\nIntel HD 620 & Windows 10 & Chrome 159 & Yes & 0.007\\% \\\\\nIntel UHD 770 & Windows 11 & Chrome 159 & Yes & 0.007\\% \\\\\nApple M4 & macOS 27 & Chrome 159 & Yes & As Node.js$^{\\rm a}$ \\\\\n &  & Safari 27.3 & Yes & 0.007\\% \\\\\n &  & Node.js 26 & -- & 0.007\\% \\\\\nNVIDIA RTX 3060 & Ubuntu 24.04 & Firefox 161 & No & 0.007\\% \\\\\n &  & Node.js 22 & -- & 0.007\\% \\\\\nNVIDIA RTX A4500 & Windows 11 & Chrome 159 & Yes$^{\\rm b}$ & 0.007\\% \\\\\niPhone 13 Pro & iOS 27 & Safari & Yes & Two examples$^{\\rm c}$ \\\\\n\\bottomrule\n\\end{tabular*}\n\\par\\smallskip\\raggedright The Intel laptop is a Dell Inspiron 5566 with a Core i7-7500U and 8~GB; the M4 is a MacBook Air with 16~GB. The GPUs of Intel and Apple are integrated. $^{\\rm a}$Same filtered compliance as in Node.js in the 27 single-grid runs. $^{\\rm b}$Chosen by a command-line switch, because Chrome takes the integrated GPU of this computer by itself. $^{\\rm c}$One voxel of difference from each design of the M4 (Section~\\ref{sec:res-cost}).\\par\n\\end{table}",
+ "other_gpus": "The other GPUs, Safari and Firefox gave the same maximum (Table~\\ref{tab:devices}), and the designs of the other four GPUs overlapped those of the M4 by at least 0.998.",
+ "firefox_access": "On the Ubuntu computer of this study, Firefox 161 offered WebGPU only after a setting was changed. Five GPUs were tested on the 27 files, and one telephone on two examples only. AMD graphics and Android telephones remain to be tested, as does the use of the page by engineers.",
+ "_parts": {
+  "dC": {
+   "cantilever": -2.882793682205309,
+   "mbb": -0.0754123769994397,
+   "lbeam": -4.177349857723334,
+   "bridge": -4.714144406916365,
+   "bracket": -0.6202611097288813,
+   "lug": -0.34353694513019617,
+   "crank": -3.2638776172711825,
+   "lug3": -0.46867862375544744
+  },
+  "ratio": [
+   4.174789774025996,
+   3.473249307041549,
+   4.889365419344315,
+   4.619186894691114,
+   4.298589098131788,
+   3.2621368137106046,
+   3.205579638072829,
+   3.2165195618906868
+  ],
+  "dx": [
+   0.20000001788139343,
+   0.1686440110206604,
+   0.19999998807907104,
+   0.14404094219207764,
+   0.20000001788139343,
+   0.19751858711242676,
+   0.20000001788139343,
+   0.19999998807907104,
+   0.20000001788139343,
+   0.19999998807907104,
+   0.20000001788139343,
+   0.19999998807907104,
+   0.20000001788139343,
+   0.20000001788139343,
+   0.20000001788139343,
+   0.19999998807907104
+  ],
+  "bounds %": 3.0142860651949377e-06
+ },
+ "parts_table": "\\begin{table*}[t]\n\\caption{Structural parts optimized in Chrome on the M4, one run of each schedule in the measurement page: 110 design steps with the coarse start, 60 on the single grid. $n_a$: active voxels in millions; check and stiffness relative to the full part: coarse-start design; $\\Delta C$: compliance of the coarse-start design relative to the single-grid design.}\\label{tab:parts}\n\\centering\\footnotesize\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}llrrrrrrr@{}}\n\\toprule\n & & & & \\multicolumn{2}{c}{Time (s)} & Check & Stiffness & $\\Delta C$ \\\\ \\cmidrule(lr){5-6}\nPart & Padded grid & $n_a$ & $V^*$ & Coarse start & Single grid & (s) & (\\%) & (\\%) \\\\\n\\midrule\nCantilever & 256$\\times$128$\\times$128 & 4.19 & 0.30 & 18.9 & 79.1 & 20.2 & 42 & $-$2.9 \\\\\nMBB beam & 384$\\times$128$\\times$64 & 3.15 & 0.35 & 11.5 & 39.8 & 14.3 & 63 & $-$0.1 \\\\\nL-shaped beam & 256$\\times$256$\\times$64 & 2.72 & 0.35 & 20.3 & 99.1 & 14.5 & 53 & $-$4.2 \\\\\nBridge & 384$\\times$128$\\times$64 & 2.52 & 0.30 & 14.1 & 64.9 & 12.4 & 41 & $-$4.7 \\\\\nBracket & 256$\\times$192$\\times$192 & 3.13 & 0.30 & 20.9 & 89.9 & 18.1 & 65 & $-$0.6 \\\\\nLug & 224$\\times$160$\\times$128 & 1.78 & 0.50 & 14.2 & 46.2 & 14.8 & 86 & $-$0.3 \\\\\nBell crank & 384$\\times$288$\\times$64 & 3.82 & 0.50 & 21.0 & 67.4 & 16.6 & 56 & $-$3.3 \\\\\nLug, finer grid & 336$\\times$240$\\times$192 & 6.00 & 0.50 & 56.4 & 181.5 & 63.8 & 85 & $-$0.5 \\\\\n\\bottomrule\n\\end{tabular*}\n\\end{table*}",
+ "our_grid": "15.5 million voxels$^{\\rm b}$",
+ "fig2_active": "3.8",
+ "fig2_time": "63",
+ "_leituras": [
+  [
+   0.01362787600000081,
+   0.014003374000003533,
+   0.013913623999993434
+  ],
+  [
+   0.08798108770305228,
+   0.08375642758395997,
+   0.08780976158029424
+  ]
+ ],
+ "reads_text": "nine reads with one load case and eleven with two. On the cantilever of Fig.~\\ref{fig:parts} they took 14~ms of a run of 16~s",
+ "smooth": "1.9 to 3.2",
+ "_c200": {
+  "cantilever": 2.1091749895658984,
+  "mbb": -0.00956515971419769,
+  "lbeam": 2.397359409435751,
+  "bridge": 2.721768973640293,
+  "bracket": 0.20213298576109429,
+  "lug": 0.12880890020132707,
+  "crank": 2.135124671292332,
+  "lug3": 0.24409923904294972
+ },
+ "parts_text": "A recent laptop handles structural parts with millions of voxels (Fig.~\\ref{fig:parts} and Table~\\ref{tab:parts}). On the seven parts, with 1.8 to 4.2 million active voxels, the 110 design steps of the coarse start took 11 to 21~s and the 60 steps of the single grid 40 to 99~s. A finer grid of the lug, with 6.0 million active voxels, took 56 and 182~s. The check takes about as long as the coarse-start run, because JavaScript evaluates its products.\n\nThe page itself delivers such a design from an STL file. The bell crank was opened in the page with 384 voxels along its longest side, the finest level offered, and with the marks prepared for this example. From the click to the checked design, the page took 63~s for 3.8 million active voxels, the median of three runs that gave identical designs. The optimization took 40~s of this time, during which the page also draws the part as it changes.\n\nEvery design kept its loads connected and passed the check of the compliance. None had converged by the largest density change, which was 0.14 to 0.20 in the last step, above the warning level of 0.05. This measure is severe on such grids, where one voxel in millions is enough to keep it high. The averaged measures of Section~\\ref{sec:res-scale} show designs that were almost at rest.\n\nThe coarse start was faster and gave stiffer designs on these parts. It was 3.2 to 4.9 times faster than the single grid, and the compliance of its binary designs was 0.1 to 4.7\\% lower. Part of this advantage comes from its larger number of steps. When the single grid was continued to 200 steps, the coarse start remained stiffer in seven of the eight cases, by up to 2.7\\% (Table~@@S:tab:steps@@). The advantage should not be generalized, because on seven refined grids of the test files the coarse start was less stiff in six (Table~@@S:tab:ladder@@).\n\nThe designs can be connected to their neighbours, because the material around the holes is preserved. They remain stiffness designs under illustrative loads, and their strength still has to be verified.",
+ "concl_parts": "Parts with millions of voxels fit a recent laptop. In Chrome on the M4, the fixed schedule of the coarse start took 11 to 21~s on seven structural parts with 1.8 to 4.2 million active voxels, and the check about as long.",
+ "abs_parts": "On an Apple M4 laptop the page took an imported part of 3.8 million active voxels from the click to the checked design in 63~s.",
+ "concl_user": "an imported part with 3.8 million active voxels from its surface mesh to an optimized design with a verified compliance in 63~s",
+ "_mean": [
+  [
+   9.917061048419484e-05,
+   4.4900079838863846e-05,
+   0.00023460965336449366,
+   0.00021256414649258135,
+   8.418415231857523e-05,
+   0.0001405300811064756,
+   0.00019623291640113007,
+   0.00011188432026843458,
+   5.0754353411463155e-05,
+   3.193936377856086e-05,
+   0.0001145888652632071,
+   0.00015226810642515298,
+   6.92633960324744e-05,
+   0.00012507180794464655,
+   0.00016769133551002873,
+   9.307274195780464e-05
+  ],
+  [
+   0.03312477181269985,
+   0.018218383701048554,
+   0.10630105798848266,
+   0.11810363096920035,
+   0.036775994176559273,
+   0.07847999256113815,
+   0.11857847231033283,
+   0.06478920480838285,
+   0.014543805943501829,
+   0.004635065817934614,
+   0.04675876888612927,
+   0.0652550155411133,
+   0.021216919717245732,
+   0.054675634627901926,
+   0.09623256909081841,
+   0.040935915017700976
+  ],
+  [
+   0.016946337552681268,
+   0.0017096163449914492,
+   0.03144549734723778,
+   0.03447091701594962,
+   0.008219995692160253,
+   0.00458326917189833,
+   0.020400745182036495,
+   0.0044162845243778115,
+   0.002837590507309695,
+   0.0005233993780828783,
+   0.006938216126761709,
+   0.01245872992415853,
+   0.0037726018264683248,
+   0.0028503134725132995,
+   0.010152403765506524,
+   0.0019620773279549475
+  ]
+ ],
+ "_conv": {
+  "('cantilever', 1)": [
+   {
+    "cap": false,
+    "stepsBeforeLimit": 143,
+    "steps": 173,
+    "drop10": 0.0002210044232722197,
+    "change": 0.025000005960464478,
+    "mean": 2.087979292792474e-05,
+    "converged": true
+   },
+   0.6843409287909941
+  ],
+  "('cantilever', 2)": [
+   {
+    "cap": false,
+    "stepsBeforeLimit": 117,
+    "steps": 147,
+    "drop10": 9.12101920940156e-05,
+    "change": 0.025000005960464478,
+    "mean": 2.0393696009574308e-05,
+    "converged": true
+   },
+   0.05845814972266217
+  ],
+  "('bridge', 1)": [
+   {
+    "cap": false,
+    "stepsBeforeLimit": 216,
+    "steps": 246,
+    "drop10": 0.00034856326992915854,
+    "change": 0.025000005960464478,
+    "mean": 3.20553117074519e-05,
+    "converged": true
+   },
+   2.264241618095608
+  ],
+  "('bridge', 2)": [
+   {
+    "cap": false,
+    "stepsBeforeLimit": 149,
+    "steps": 179,
+    "drop10": 0.00024354884481225803,
+    "change": 0.025000005960464478,
+    "mean": 4.140662849027319e-05,
+    "converged": true
+   },
+   0.46824824429683165
+  ]
+ },
+ "_adv": [
+  {
+   "cantilever": 2.882793682205309,
+   "bridge": 4.714144406916365
+  },
+  {
+   "cantilever": 2.2707654526795684,
+   "bridge": 2.9631704737810516
+  }
+ ],
+ "convergence_text": "After the fixed schedules the designs were almost at rest, although not converged (Fig.~\\ref{fig:convergence} and Table~@@S:tab:chromeparts@@). In the last step of the 16 runs the density of the free voxels changed by at most 0.0002 on average, and at most 0.1\\% of them changed by more than 0.05. The filtered compliance changed by at most 0.03\\% in that step.\n\nThe cantilever and the bridge were carried further, until the filtered compliance had settled and the move limit had been reduced (Section~S4.1). This took 173 and 246 steps on the single grid, and 147 and 179 with the coarse start. The additional steps lowered the compliance of the binary designs by 0.7 and 2.3\\% on the single grid and by 0.1 and 0.5\\% with the coarse start. The coarse start remained stiffer at the end, by 2.3 and 3.0\\%, so its advantage does not come from the fixed number of steps alone.\n\nThe test files behaved in the same way. On the 27 files, 200 steps instead of 60 changed the compliance of the binary designs by at most 0.23\\%, whereas the cantilever compared with PyTopo3D gained up to 3.7\\%. The page therefore reports a design that is still changing and offers further steps.",
+ "_browser": {
+  "neravox": [
+   11.91779156008504,
+   17.459980167015058
+  ],
+  "parts": [
+   9.201792639617778,
+   13.26862578036391,
+   10.44109963659394
+  ],
+  "parts 1e-5": [
+   5.218560043718744,
+   5.75350377575285,
+   5.900104296851873
+  ],
+  "binary %": 0.04695212059206977,
+  "fea": [
+   0.710718422937023,
+   1.2973763406429406,
+   1.037287270270612,
+   1.290143797032681
+  ],
+  "fea 300": {
+   "64": 0.9116864544079092,
+   "200": 2.0828608700572366,
+   "128": 0.9625230742483257
+  },
+  "realtime": {
+   "64": 2.440342298288509,
+   "128": 10.046505608296718
+  }
+ },
+ "browser_text": "TOFWeb3D was faster than the two projects that reached almost equal stiffness (Fig.~\\ref{fig:browser} and Table~\\ref{tab:browser}). It was 12 and 17 times faster than Neravox on the two grids of its page. The solver of Neravox, CG with a Jacobi preconditioner, stopped at its limit of 2,000 iterations in every step observed, whereas the multigrid solver of TOFWeb3D needed a mean of 20 on the larger grid. Against parts-sim, TOFWeb3D was 9 to 13 times faster, and the compliances of the binary designs differed by less than 0.1\\%.\n\nBecause the two codes reached almost the same compliance, the correction in double precision was not needed for these designs. The difference in time has several other causes. In every step parts-sim builds the multigrid hierarchy, filters the densities and updates the design on the central processor. It also uses an element with incompatible modes and solves each system to a true residual of $10^{-5}$. With a recorded residual of the same value, TOFWeb3D remained 5 to 6 times faster.\n\nThe project fea-t2 took similar times, but its designs were less reliable after 60 steps. Two of its four designs left the load detached from the support, among them that on $200\\times60\\times25$ elements, the largest grid that it lists. The code gives each linear system 80 iterations whatever the residual. After 300 steps all designs were connected, and the compliance of those of fea-t2 was 4 and 9\\% lower than that of TOFWeb3D on two grids and 2.1 times as high on the third (Section~S4.4).\n\nThe code realtime-topopt is faster and serves another purpose. On its scene with four supports, its objective settled in 2.0 and 3.5~s on the two grids tested, whereas a coarse-start run of TOFWeb3D took 2.4 and 10 times as long. It updates the design while the equilibrium is still being solved, whereas TOFWeb3D solves every step to a tolerance. Its page does not export the design, so the stiffness of the two results was not compared.\n\nThe projects also offer functions that TOFWeb3D lacks: parts-sim reads STEP files and performs other types of analysis, and Neravox projects the densities.\n\n\\begin{figure*}[t]\n\\centering\n\\includegraphics[width=\\textwidth]{figs/browser.pdf}\n\\caption{TOFWeb3D and the other browser projects, Chrome on the M4. (a) Time against the number of elements, with the same problem and number of design steps in the two codes of each panel, except realtime-topopt (Table~\\ref{tab:browser}); circles: TOFWeb3D; squares: the other project; open squares: load not joined to the support. (b) Binary designs of the cantilever of $256\\times128\\times128$ elements in TOFWeb3D and in parts-sim.}\\label{fig:browser}\n\\end{figure*}\n\n\\begin{table*}[t]\n\\caption{TOFWeb3D and the other browser projects on the same problems, Chrome on the M4: total time and compliance of the binary designs, with equal numbers of voxels in the two codes, or of the final field$^{\\rm a}$. Medians of three runs; one run on 4.2 million elements in the SIMP projects. The ratios in the text come from times that were not rounded.}\\label{tab:browser}\n\\centering\\footnotesize\n\\begin{tabular*}{\\textwidth}{@{\\extracolsep{\\fill}}llrrrrr@{}}\n\\toprule\n & & & \\multicolumn{2}{c}{Time (s)} & \\multicolumn{2}{c}{Compliance} \\\\ \\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\nProject & Elements & Steps & Project & TOFWeb3D & Project & TOFWeb3D \\\\\n\\midrule\nNeravox$^{\\rm a}$ & $32\\times16\\times16$ & 72 & 19.6 & 1.6 & 8.621 & 8.649 \\\\\n & $48\\times24\\times24$ & 72 & 49.3 & 2.8 & 5.209 & 5.224 \\\\\n\\addlinespace[2pt]\nparts-sim & $64\\times32\\times32$ & 40 & 12.0 & 1.3 & 3.095 & 3.094 \\\\\n & $128\\times64\\times64$ & 40 & 92.8 & 7.0 & 1.553 & 1.552 \\\\\n & $256\\times128\\times128$ & 40 & 811 & 77.7 & 0.786 & 0.786 \\\\\n\\addlinespace[2pt]\nfea-t2 & $64\\times32\\times32$ & 60 & 1.4 & 2.0 & 3.138 & 2.979 \\\\\n & $200\\times60\\times25$ & 60 & 11.0 & 8.5 & --$^{\\rm c}$ & 12.183 \\\\\n & $128\\times64\\times64$ & 60 & 18.4 & 17.7 & 2.856 & 1.461 \\\\\n & $256\\times128\\times128$ & 60 & 148 & 114 & --$^{\\rm c}$ & 0.739 \\\\\n\\addlinespace[2pt]\nrealtime-topopt & $128\\times64\\times64$ & -- & 2.0$^{\\rm b}$ & 5.0$^{\\rm b}$ & -- & -- \\\\\n & $256\\times128\\times128$ & -- & 3.5$^{\\rm b}$ & 34.9$^{\\rm b}$ & -- & -- \\\\\n\\bottomrule\n\\end{tabular*}\n\\par\\smallskip\\raggedright --: not applicable or not available. $^{\\rm a}$Final density field, $E_{\\min}=10^{-6}$. $^{\\rm b}$Time until the objective of the project stayed within 1\\% of its last value, and complete coarse-start run of TOFWeb3D. $^{\\rm c}$Load not joined to the support.\\par\n\\end{table*}",
+ "abs_browser": "At almost equal stiffness, the code was 5 to 17 times faster than two browser projects.",
+ "concl_browser": "At almost equal stiffness, TOFWeb3D was 5 to 17 times faster than two of the four other browser projects. A third took similar times, but it left the load unsupported in two of four designs after 60 steps. A fourth, which updates the design before equilibrium is reached, was faster than TOFWeb3D.",
+ "limit_browser": "one or two problems each, in one browser and on one computer",
+ "highlights": [
+  [
+   "An STL part is marked, optimized",
+   "A web page optimizes imported 3D parts on the graphics processor of a computer"
+  ],
+  [
+   "Two more GPU solves",
+   "An imported part of 3.8 million voxels: from click to checked design in 63 s"
+  ],
+  [
+   "In 120 solutions",
+   "Compliance within 0.02% of double precision on up to 4.7 million active voxels"
+  ],
+  [
+   "Single and double precision",
+   "5 to 17 times faster than two browser projects at almost equal stiffness"
+  ],
+  [
+   "Halving the voxels",
+   "Solver iterations took 2.2 to 2.9 times as long as in CUDA on the largest grid"
+  ]
+ ],
+ "letter1": "WebGPU opens the graphics processor of an ordinary computer to a web page, but only in single precision and with limited memory. The manuscript asks what this new computing environment can deliver in engineering design, and at what cost. It presents TOFWeb3D, an open code that takes a part from its surface mesh to an optimized surface mesh without installation or a compute server. On an Apple M4 laptop, the page took an imported part with 3.8 million active voxels from the click to the checked design in 63 s. The compliance stayed within 0.02% of double precision. The costs are measured against CUDA, against the same code outside the browser and against four open browser projects, including the cases in which those codes were faster.",
+ "letter2": "The work continues a line of this journal on topology optimization with graphics processors (Herrero-Pérez and Martínez Castejón, 2021) and on web applications for structural analysis (Calvo et al., 2017).",
+ "letter3": "A related preprint by the same authors (TOF3D, arXiv:2611.12027) has been submitted to Structural and Multidisciplinary Optimization. The present code takes from it the difference form of the element product, the element energies from relative displacements and the general multigrid scheme. The solver without double precision, the check, the page and the measurements belong to this work. A copy of the preprint can be supplied. A short abstract of this work is being submitted to the congress WCSMO-17."
+}

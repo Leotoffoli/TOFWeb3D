@@ -1,0 +1,15 @@
+{
+ "key": "suporte",
+ "when": "2026-12-28T23:36:17.574Z",
+ "numbers": {
+  "Filtered compliance": "3.8773",
+  "Compliance of the saved part": "3.6938",
+  "Checked by further calculations": "< 0.01%",
+  "Steps": "70",
+  "Largest change (Δx)": "0.113",
+  "Relative residual": "6.0e-4",
+  "Voxels kept": "21,992 / 48,870",
+  "Time": "5.5 s",
+  "Graphics card": "apple · metal-3"
+ }
+}

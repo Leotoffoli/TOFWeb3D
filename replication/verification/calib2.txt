@@ -1,0 +1,22 @@
+calibration 20 fields
+  prod inside 14 of 20 | largest error: f.u 0.0035% (100037_site_70), energy 0.0077%, L1 0.0094%, L2 0.0096% (100037_full_1), U 0.0097% | L2 above C by at most 0.0096% | energy/f.u from 0.999914 to 1.000018 | explicit residual 32 x 64 bits: 2.7e-05 | CG of the check: median 44, max 74
+    OUTSIDE 138557_full_1 L2 0.0011% U 0.0011%
+    OUTSIDE 43149_full_1 L2 0.0017% U 0.0018%
+    OUTSIDE 100037_full_1 L2 0.0096% U 0.0097%
+    OUTSIDE 100037_full_30 L2 0.0026% U 0.0026%
+    OUTSIDE 100037_full_60 L2 0.0026% U 0.0026%
+    OUTSIDE 100037_site_70 L2 0.0026% U 0.0026%
+  colddiff inside 14 of 20 | largest error: f.u 0.0009% (100037_full_1), energy 0.0077%, L1 0.0094%, L2 0.0096% (100037_full_1), U 0.0097% | L2 above C by at most 0.0096% | energy/f.u from 0.999914 to 1.000000 | explicit residual 32 x 64 bits: 8.0e-06 | CG of the check: median 42, max 60
+    OUTSIDE 138557_full_1 L2 0.0011% U 0.0011%
+    OUTSIDE 43149_full_1 L2 0.0017% U 0.0018%
+    OUTSIDE 100037_full_1 L2 0.0096% U 0.0097%
+    OUTSIDE 100037_full_30 L2 0.0026% U 0.0027%
+    OUTSIDE 100037_full_60 L2 0.0026% U 0.0027%
+    OUTSIDE 100037_site_70 L2 0.0027% U 0.0026%
+  colddirect inside 14 of 20 | largest error: f.u 69.3717% (100037_full_1), energy 192.5812%, L1 1.9527%, L2 0.0095% (100037_full_1), U 1.9718% | L2 above C by at most 0.0095% | energy/f.u from 1.005431 to 1.727450 | explicit residual 32 x 64 bits: 7.2e-06 | CG of the check: median 58, max 104
+    OUTSIDE 138557_full_1 L2 0.0012% U 0.0238%
+    OUTSIDE 43149_full_1 L2 0.0017% U 0.1024%
+    OUTSIDE 100037_full_1 L2 0.0095% U 1.9718%
+    OUTSIDE 100037_full_30 L2 0.0027% U 0.1130%
+    OUTSIDE 100037_full_60 L2 0.0026% U 0.1124%
+    OUTSIDE 100037_site_70 L2 0.0027% U 0.1110%

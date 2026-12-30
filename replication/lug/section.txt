@@ -1,0 +1,2 @@
+a50 V .5 C 0.19650 dx 0.146 misses 0 section at 20 voxels: left 1674 right 88 {"loaded":1160,"detached":0,"loose":0,"total":111220}
+ab50 V .5 C 0.23608 dx 0.164 misses 0 section at 20 voxels: left 852 right 914 {"loaded":1160,"detached":0,"loose":0,"total":111220}

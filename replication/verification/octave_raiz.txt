@@ -1,0 +1,2 @@
+negative values: 0  complex: 0  volume before 0.4000 after 0.4000  voxels reduced by the full move limit: 0 of 1000
+negative values: 1  complex: 1  volume before 0.4000 after 0.2000  voxels reduced by the full move limit: 1000 of 1000

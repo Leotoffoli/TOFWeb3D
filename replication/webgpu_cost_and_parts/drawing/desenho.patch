@@ -1,0 +1,29 @@
+--- a/site/src-app/app.js
++++ b/site/src-app/app.js
+@@ -391,11 +391,13 @@
+ }
+ let lastFrame=0,frameCost=20;
+ const LEAST=4;   // steps of a layout that a newer request waits for
++window.__m={draws:0,preview:0,design:0};
+ async function preview({prob,opt,level},crop,must=false){
++  if(localStorage.getItem('draw')==='off')return;
+   const now=performance.now();if(!must&&now-lastFrame<2.5*frameCost)return;
+   const x=await opt.readX('xPhys');if((want&&!must)||halt)return;
+   const t=performance.now(),m=shell(x,prob,crop,2**level,levelOf(prob,x));views[1].malha(m,frame,afterColor());if(view===0&&step==='result')show(1);
+-  lastFrame=performance.now();frameCost=lastFrame-t+5;
++  lastFrame=performance.now();frameCost=lastFrame-t+5;window.__m.draws++;window.__m.preview+=lastFrame-now;
+ }
+ async function work(){
+   if(working)return;working=true;refresh();
+@@ -413,9 +415,9 @@
+       if(w.refine&&job&&!dirty)r=await studio.refine(w.refine,{onStep,stale});
+       else{
+         if(!done){$('bar').value=0;set('phase',T().prep);await wait(20)}
+-        job={...setup(),time:0};dirty=false;
++        job={...setup(),time:0};dirty=false;const t1=performance.now();window.__m={draws:0,preview:0,design:0,before:t1-t0};
+         r=await studio.design(job.p,{coarse:w.fresh?40:30,fine:effort||60,most:effort||live?undefined:0,keep:live?.6:0,least:LEAST,   // a mark in motion follows the current design; once released, a new one is calculated
+-          onStep,stale,hold:()=>!!drag?.moved||sliding});
++          onStep,stale,hold:()=>!!drag?.moved||sliding});window.__m.design=performance.now()-t1;
+       }
+       if(!r){if(!want)dirty=true;continue}
+       const x=await r.opt.readX('xPhys');if(fail||!x.every(Number.isFinite))throw Error(fail?'gpu':'nan');if(stale())continue;

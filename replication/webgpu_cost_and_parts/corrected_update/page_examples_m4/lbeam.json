@@ -1,0 +1,15 @@
+{
+ "key": "lbeam",
+ "when": "2026-12-28T23:35:43.173Z",
+ "numbers": {
+  "Filtered compliance": "15.867",
+  "Compliance of the saved part": "13.533",
+  "Checked by further calculations": "< 0.01%",
+  "Steps": "70",
+  "Largest change (Δx)": "0.162",
+  "Relative residual": "5.8e-4",
+  "Voxels kept": "14,851 / 42,432",
+  "Time": "2.5 s",
+  "Graphics card": "apple · metal-3"
+ }
+}

@@ -1,0 +1,304 @@
+[
+ {
+  "code": "neravox",
+  "grid": [
+   32,
+   16,
+   16
+  ],
+  "run": 1,
+  "when": "2026-12-28T15:20:05.440Z",
+  "seconds": 19.5,
+  "field": true,
+  "ui": {
+   "sel": [
+    [
+     "32 × 16 × 16 (gate size)",
+     "16 × 8 × 8 (quick)",
+     "48 × 24 × 24 (slow)"
+    ]
+   ],
+   "chk": [
+    [
+     "Heaviside projection (β 1 → 32)",
+     true
+    ]
+   ],
+   "btn": [
+    "Run optimization",
+    "Download STL",
+    "Copy report JSON",
+    "Download report JSON"
+   ]
+  },
+  "text": "TOPOLOGY OPTIMIZATION · WEBGPU\n\nNeravox\n\nFind the stiffest material layout inside a box.\n\nDefine a design space, supports and loads. Neravox searches for the stiffest layout of material that fits a volume budget, then hands you an STL. No install, no server, no upload.\n\nmilestone 6 of 6\nship — v1\ncommercial use? get a licence\nDESIGN SPACE\ndone in 19.5 s\n\ndrag to orbit · scroll to zoom\n\nGrid\n32 × 16 × 16 (gate size)\n16 × 8 × 8 (quick)\n48 × 24 × 24 (slow)\nDesign iterations\nVolume fraction\nHeaviside projection (β 1 → 32)\n\nCantilever clamped at x = 0, loaded at x = L. The objective is compliance; the constraint is volume.\n\nRun optimization\nDownload STL\ncompliance\n8.6244\nvolume\n0.3000\nCG iterations\n2000\ngrayness\n34.56%\nsolver\nWebGPU\nworst CG residual\n2.34e-1\nwall time\n19.5 s\ntriangles\n23440\nwatertight\nyes\nSTL volume error\n-4.24%\n#68 c=8.6267 vol=0.3000 change=0.0487 CG=2000\n#69 c=8.6249 vol=0.3000 change=0.0497 CG=2000\n#70 c=8.6256 vol=0.3000 change=0.0442 CG=2000\n#71 c=8.6243 vol=0.3000 change=0.0483 CG=2000\n#72 c=8.6244 vol=0.3000 change=0.0503 CG=2000\n23440 triangles, volume error -4.24%, boundary edges 0\nDEVICE PROBE\nWebGPU ready\nAdapter\napple · metal-3\nFallback adapter\nno\nFeatures\ncore-features-and-limits\nLargest storage binding\n4.00 GiB\nLargest single buffer\n4.00 GiB\nDesign-space capacity\n≈ 710³ elements\nWorkgroup\n256 invocations\n\nCapacity is a ceiling: the largest cube whose nodal field fits in one storage binding. A solve needs four or five fields that size, so the practical limit is lower. Milestone 4 targets one million elements.\n\nGPU compute round-trip OK — 65,536 f32 in 579.2 ms.\n\nCopy report JSON\nDownload report JSON\n\nDownload this and drop it in bench/results/, then run npm run bench. That is how the benchmark report stays tied to real hardware.\n\nAll 14 recorded limits\nWHAT THIS WILL DO\nVoxel SIMP\n\nHex8 elements, one shared 24×24 stiffness matrix, K never assembled. That is what keeps a million elements inside GPU memory.\n\nPCG + multigrid\n\nConjugate gradients with a geometric multigrid preconditioner — the part that decides whether a browser can solve this at a useful resolution.\n\nPrintable output\n\nDensity filter, Heaviside projection, marching tetrahedra at 0.5, binary STL. The surface is watertight by construction, not by repair.\n\nLICENCE\n\nNeravox is free for personal, hobby, research, educational and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use — including commercial engineering projects and internal co"
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   32,
+   16,
+   16
+  ],
+  "run": 1,
+  "when": "2026-12-28T15:20:08.507Z",
+  "seconds": 1.5565,
+  "c": 8.648611068725586,
+  "cg": 1072,
+  "worst": 0.0009987124419779199
+ },
+ {
+  "code": "neravox",
+  "grid": [
+   48,
+   24,
+   24
+  ],
+  "run": 1,
+  "when": "2026-12-28T15:21:01.658Z",
+  "seconds": 46.4,
+  "field": true,
+  "ui": {
+   "sel": [
+    [
+     "32 × 16 × 16 (gate size)",
+     "16 × 8 × 8 (quick)",
+     "48 × 24 × 24 (slow)"
+    ]
+   ],
+   "chk": [
+    [
+     "Heaviside projection (β 1 → 32)",
+     true
+    ]
+   ],
+   "btn": [
+    "Run optimization",
+    "Download STL",
+    "Copy report JSON",
+    "Download report JSON"
+   ]
+  },
+  "text": "TOPOLOGY OPTIMIZATION · WEBGPU\n\nNeravox\n\nFind the stiffest material layout inside a box.\n\nDefine a design space, supports and loads. Neravox searches for the stiffest layout of material that fits a volume budget, then hands you an STL. No install, no server, no upload.\n\nmilestone 6 of 6\nship — v1\ncommercial use? get a licence\nDESIGN SPACE\ndone in 46.4 s\n\ndrag to orbit · scroll to zoom\n\nGrid\n32 × 16 × 16 (gate size)\n16 × 8 × 8 (quick)\n48 × 24 × 24 (slow)\nDesign iterations\nVolume fraction\nHeaviside projection (β 1 → 32)\n\nCantilever clamped at x = 0, loaded at x = L. The objective is compliance; the constraint is volume.\n\nRun optimization\nDownload STL\ncompliance\n5.2114\nvolume\n0.3000\nCG iterations\n2000\ngrayness\n25.73%\nsolver\nWebGPU\nworst CG residual\n4.61e-1\nwall time\n46.4 s\ntriangles\n61840\nwatertight\nyes\nSTL volume error\n-3.46%\n#68 c=5.2182 vol=0.3000 change=0.1383 CG=2000\n#69 c=5.2162 vol=0.3000 change=0.1749 CG=2000\n#70 c=5.2142 vol=0.3000 change=0.1874 CG=2000\n#71 c=5.2128 vol=0.3000 change=0.1291 CG=2000\n#72 c=5.2114 vol=0.3000 change=0.1627 CG=2000\n61840 triangles, volume error -3.46%, boundary edges 0\nDEVICE PROBE\nWebGPU ready\nAdapter\napple · metal-3\nFallback adapter\nno\nFeatures\ncore-features-and-limits\nLargest storage binding\n4.00 GiB\nLargest single buffer\n4.00 GiB\nDesign-space capacity\n≈ 710³ elements\nWorkgroup\n256 invocations\n\nCapacity is a ceiling: the largest cube whose nodal field fits in one storage binding. A solve needs four or five fields that size, so the practical limit is lower. Milestone 4 targets one million elements.\n\nGPU compute round-trip OK — 65,536 f32 in 4 ms.\n\nCopy report JSON\nDownload report JSON\n\nDownload this and drop it in bench/results/, then run npm run bench. That is how the benchmark report stays tied to real hardware.\n\nAll 14 recorded limits\nWHAT THIS WILL DO\nVoxel SIMP\n\nHex8 elements, one shared 24×24 stiffness matrix, K never assembled. That is what keeps a million elements inside GPU memory.\n\nPCG + multigrid\n\nConjugate gradients with a geometric multigrid preconditioner — the part that decides whether a browser can solve this at a useful resolution.\n\nPrintable output\n\nDensity filter, Heaviside projection, marching tetrahedra at 0.5, binary STL. The surface is watertight by construction, not by repair.\n\nLICENCE\n\nNeravox is free for personal, hobby, research, educational and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use — including commercial engineering projects and internal compan"
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   48,
+   24,
+   24
+  ],
+  "run": 1,
+  "when": "2026-12-28T15:21:06.684Z",
+  "seconds": 3.508100000023842,
+  "c": 5.224226951599121,
+  "cg": 1426,
+  "worst": 0.000995935108072697
+ },
+ {
+  "code": "neravox",
+  "grid": [
+   32,
+   16,
+   16
+  ],
+  "run": 2,
+  "when": "2026-12-28T15:21:33.494Z",
+  "seconds": 20.1,
+  "field": true,
+  "text": "TOPOLOGY OPTIMIZATION · WEBGPU\n\nNeravox\n\nFind the stiffest material layout inside a box.\n\nDefine a design space, supports and loads. Neravox searches for the stiffest layout of material that fits a volume budget, then hands you an STL. No install, no server, no upload.\n\nmilestone 6 of 6\nship — v1\ncommercial use? get a licence\nDESIGN SPACE\ndone in 20.1 s\n\ndrag to orbit · scroll to zoom\n\nGrid\n32 × 16 × 16 (gate size)\n16 × 8 × 8 (quick)\n48 × 24 × 24 (slow)\nDesign iterations\nVolume fraction\nHeaviside projection (β 1 → 32)\n\nCantilever clamped at x = 0, loaded at x = L. The objective is compliance; the constraint is volume.\n\nRun optimization\nDownload STL\ncompliance\n8.6244\nvolume\n0.3000\nCG iterations\n2000\ngrayness\n34.56%\nsolver\nWebGPU\nworst CG residual\n2.34e-1\nwall time\n20.1 s\ntriangles\n23440\nwatertight\nyes\nSTL volume error\n-4.24%\n#68 c=8.6267 vol=0.3000 change=0.0487 CG=2000\n#69 c=8.6249 vol=0.3000 change=0.0497 CG=2000\n#70 c=8.6256 vol=0.3000 change=0.0442 CG=2000\n#71 c=8.6243 vol=0.3000 change=0.0483 CG=2000\n#72 c=8.6244 vol=0.3000 change=0.0503 CG=2000\n23440 triangles, volume error -4.24%, boundary edges 0\nDEVICE PROBE\nWebGPU ready\nAdapter\napple · metal-3\nFallback adapter\nno\nFeatures\ncore-features-and-limits\nLargest storage binding\n4.00 GiB\nLargest single buffer\n4.00 GiB\nDesign-space capacity\n≈ 710³ elements\nWorkgroup\n256 invocations\n\nCapacity is a ceiling: the largest cube whose nodal field fits in one storage binding. A solve needs four or five fields that size, so the practical limit is lower. Milestone 4 targets one million elements.\n\nGPU compute round-trip OK — 65,536 f32 in 6.7 ms.\n\nCopy report JSON\nDownload report JSON\n\nDownload this and drop it in bench/results/, then run npm run bench. That is how the benchmark report stays tied to real hardware.\n\nAll 14 recorded limits\nWHAT THIS WILL DO\nVoxel SIMP\n\nHex8 elements, one shared 24×24 stiffness matrix, K never assembled. That is what keeps a million elements inside GPU memory.\n\nPCG + multigrid\n\nConjugate gradients with a geometric multigrid preconditioner — the part that decides whether a browser can solve this at a useful resolution.\n\nPrintable output\n\nDensity filter, Heaviside projection, marching tetrahedra at 0.5, binary STL. The surface is watertight by construction, not by repair.\n\nLICENCE\n\nNeravox is free for personal, hobby, research, educational and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use — including commercial engineering projects and internal comp"
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   32,
+   16,
+   16
+  ],
+  "run": 2,
+  "when": "2026-12-28T15:21:40.030Z",
+  "seconds": 5.027300000071525,
+  "c": 8.648611068725586,
+  "cg": 1072,
+  "worst": 0.0009987124419779199
+ },
+ {
+  "code": "neravox",
+  "grid": [
+   48,
+   24,
+   24
+  ],
+  "run": 2,
+  "when": "2026-12-28T15:22:37.184Z",
+  "seconds": 50.2,
+  "field": true,
+  "text": "TOPOLOGY OPTIMIZATION · WEBGPU\n\nNeravox\n\nFind the stiffest material layout inside a box.\n\nDefine a design space, supports and loads. Neravox searches for the stiffest layout of material that fits a volume budget, then hands you an STL. No install, no server, no upload.\n\nmilestone 6 of 6\nship — v1\ncommercial use? get a licence\nDESIGN SPACE\ndone in 50.2 s\n\ndrag to orbit · scroll to zoom\n\nGrid\n32 × 16 × 16 (gate size)\n16 × 8 × 8 (quick)\n48 × 24 × 24 (slow)\nDesign iterations\nVolume fraction\nHeaviside projection (β 1 → 32)\n\nCantilever clamped at x = 0, loaded at x = L. The objective is compliance; the constraint is volume.\n\nRun optimization\nDownload STL\ncompliance\n5.2114\nvolume\n0.3000\nCG iterations\n2000\ngrayness\n25.73%\nsolver\nWebGPU\nworst CG residual\n4.61e-1\nwall time\n50.2 s\ntriangles\n61840\nwatertight\nyes\nSTL volume error\n-3.46%\n#68 c=5.2182 vol=0.3000 change=0.1383 CG=2000\n#69 c=5.2162 vol=0.3000 change=0.1749 CG=2000\n#70 c=5.2142 vol=0.3000 change=0.1874 CG=2000\n#71 c=5.2128 vol=0.3000 change=0.1291 CG=2000\n#72 c=5.2114 vol=0.3000 change=0.1627 CG=2000\n61840 triangles, volume error -3.46%, boundary edges 0\nDEVICE PROBE\nWebGPU ready\nAdapter\napple · metal-3\nFallback adapter\nno\nFeatures\ncore-features-and-limits\nLargest storage binding\n4.00 GiB\nLargest single buffer\n4.00 GiB\nDesign-space capacity\n≈ 710³ elements\nWorkgroup\n256 invocations\n\nCapacity is a ceiling: the largest cube whose nodal field fits in one storage binding. A solve needs four or five fields that size, so the practical limit is lower. Milestone 4 targets one million elements.\n\nGPU compute round-trip OK — 65,536 f32 in 6.6 ms.\n\nCopy report JSON\nDownload report JSON\n\nDownload this and drop it in bench/results/, then run npm run bench. That is how the benchmark report stays tied to real hardware.\n\nAll 14 recorded limits\nWHAT THIS WILL DO\nVoxel SIMP\n\nHex8 elements, one shared 24×24 stiffness matrix, K never assembled. That is what keeps a million elements inside GPU memory.\n\nPCG + multigrid\n\nConjugate gradients with a geometric multigrid preconditioner — the part that decides whether a browser can solve this at a useful resolution.\n\nPrintable output\n\nDensity filter, Heaviside projection, marching tetrahedra at 0.5, binary STL. The surface is watertight by construction, not by repair.\n\nLICENCE\n\nNeravox is free for personal, hobby, research, educational and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use — including commercial engineering projects and internal comp"
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   48,
+   24,
+   24
+  ],
+  "run": 2,
+  "when": "2026-12-28T15:22:41.488Z",
+  "seconds": 2.792,
+  "c": 5.224226951599121,
+  "cg": 1426,
+  "worst": 0.000995935108072697
+ },
+ {
+  "code": "neravox",
+  "grid": [
+   32,
+   16,
+   16
+  ],
+  "run": 3,
+  "when": "2026-12-28T15:23:07.725Z",
+  "seconds": 19.6,
+  "field": true,
+  "text": "TOPOLOGY OPTIMIZATION · WEBGPU\n\nNeravox\n\nFind the stiffest material layout inside a box.\n\nDefine a design space, supports and loads. Neravox searches for the stiffest layout of material that fits a volume budget, then hands you an STL. No install, no server, no upload.\n\nmilestone 6 of 6\nship — v1\ncommercial use? get a licence\nDESIGN SPACE\ndone in 19.6 s\n\ndrag to orbit · scroll to zoom\n\nGrid\n32 × 16 × 16 (gate size)\n16 × 8 × 8 (quick)\n48 × 24 × 24 (slow)\nDesign iterations\nVolume fraction\nHeaviside projection (β 1 → 32)\n\nCantilever clamped at x = 0, loaded at x = L. The objective is compliance; the constraint is volume.\n\nRun optimization\nDownload STL\ncompliance\n8.6244\nvolume\n0.3000\nCG iterations\n2000\ngrayness\n34.56%\nsolver\nWebGPU\nworst CG residual\n2.34e-1\nwall time\n19.6 s\ntriangles\n23440\nwatertight\nyes\nSTL volume error\n-4.24%\n#68 c=8.6267 vol=0.3000 change=0.0487 CG=2000\n#69 c=8.6249 vol=0.3000 change=0.0497 CG=2000\n#70 c=8.6256 vol=0.3000 change=0.0442 CG=2000\n#71 c=8.6243 vol=0.3000 change=0.0483 CG=2000\n#72 c=8.6244 vol=0.3000 change=0.0503 CG=2000\n23440 triangles, volume error -4.24%, boundary edges 0\nDEVICE PROBE\nWebGPU ready\nAdapter\napple · metal-3\nFallback adapter\nno\nFeatures\ncore-features-and-limits\nLargest storage binding\n4.00 GiB\nLargest single buffer\n4.00 GiB\nDesign-space capacity\n≈ 710³ elements\nWorkgroup\n256 invocations\n\nCapacity is a ceiling: the largest cube whose nodal field fits in one storage binding. A solve needs four or five fields that size, so the practical limit is lower. Milestone 4 targets one million elements.\n\nGPU compute round-trip OK — 65,536 f32 in 3.5 ms.\n\nCopy report JSON\nDownload report JSON\n\nDownload this and drop it in bench/results/, then run npm run bench. That is how the benchmark report stays tied to real hardware.\n\nAll 14 recorded limits\nWHAT THIS WILL DO\nVoxel SIMP\n\nHex8 elements, one shared 24×24 stiffness matrix, K never assembled. That is what keeps a million elements inside GPU memory.\n\nPCG + multigrid\n\nConjugate gradients with a geometric multigrid preconditioner — the part that decides whether a browser can solve this at a useful resolution.\n\nPrintable output\n\nDensity filter, Heaviside projection, marching tetrahedra at 0.5, binary STL. The surface is watertight by construction, not by repair.\n\nLICENCE\n\nNeravox is free for personal, hobby, research, educational and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use — including commercial engineering projects and internal comp"
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   32,
+   16,
+   16
+  ],
+  "run": 3,
+  "when": "2026-12-28T15:23:10.878Z",
+  "seconds": 1.6446000000238419,
+  "c": 8.648611068725586,
+  "cg": 1072,
+  "worst": 0.0009987124419779199
+ },
+ {
+  "code": "neravox",
+  "grid": [
+   48,
+   24,
+   24
+  ],
+  "run": 3,
+  "when": "2026-12-28T15:24:06.945Z",
+  "seconds": 49.3,
+  "field": true,
+  "text": "TOPOLOGY OPTIMIZATION · WEBGPU\n\nNeravox\n\nFind the stiffest material layout inside a box.\n\nDefine a design space, supports and loads. Neravox searches for the stiffest layout of material that fits a volume budget, then hands you an STL. No install, no server, no upload.\n\nmilestone 6 of 6\nship — v1\ncommercial use? get a licence\nDESIGN SPACE\ndone in 49.3 s\n\ndrag to orbit · scroll to zoom\n\nGrid\n32 × 16 × 16 (gate size)\n16 × 8 × 8 (quick)\n48 × 24 × 24 (slow)\nDesign iterations\nVolume fraction\nHeaviside projection (β 1 → 32)\n\nCantilever clamped at x = 0, loaded at x = L. The objective is compliance; the constraint is volume.\n\nRun optimization\nDownload STL\ncompliance\n5.2114\nvolume\n0.3000\nCG iterations\n2000\ngrayness\n25.73%\nsolver\nWebGPU\nworst CG residual\n4.61e-1\nwall time\n49.3 s\ntriangles\n61840\nwatertight\nyes\nSTL volume error\n-3.46%\n#68 c=5.2182 vol=0.3000 change=0.1383 CG=2000\n#69 c=5.2162 vol=0.3000 change=0.1749 CG=2000\n#70 c=5.2142 vol=0.3000 change=0.1874 CG=2000\n#71 c=5.2128 vol=0.3000 change=0.1291 CG=2000\n#72 c=5.2114 vol=0.3000 change=0.1627 CG=2000\n61840 triangles, volume error -3.46%, boundary edges 0\nDEVICE PROBE\nWebGPU ready\nAdapter\napple · metal-3\nFallback adapter\nno\nFeatures\ncore-features-and-limits\nLargest storage binding\n4.00 GiB\nLargest single buffer\n4.00 GiB\nDesign-space capacity\n≈ 710³ elements\nWorkgroup\n256 invocations\n\nCapacity is a ceiling: the largest cube whose nodal field fits in one storage binding. A solve needs four or five fields that size, so the practical limit is lower. Milestone 4 targets one million elements.\n\nGPU compute round-trip OK — 65,536 f32 in 3.3 ms.\n\nCopy report JSON\nDownload report JSON\n\nDownload this and drop it in bench/results/, then run npm run bench. That is how the benchmark report stays tied to real hardware.\n\nAll 14 recorded limits\nWHAT THIS WILL DO\nVoxel SIMP\n\nHex8 elements, one shared 24×24 stiffness matrix, K never assembled. That is what keeps a million elements inside GPU memory.\n\nPCG + multigrid\n\nConjugate gradients with a geometric multigrid preconditioner — the part that decides whether a browser can solve this at a useful resolution.\n\nPrintable output\n\nDensity filter, Heaviside projection, marching tetrahedra at 0.5, binary STL. The surface is watertight by construction, not by repair.\n\nLICENCE\n\nNeravox is free for personal, hobby, research, educational and other noncommercial use under the PolyForm Noncommercial License 1.0.0. Commercial use — including commercial engineering projects and internal comp"
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   48,
+   24,
+   24
+  ],
+  "run": 3,
+  "when": "2026-12-28T15:24:11.279Z",
+  "seconds": 2.8236000000238417,
+  "c": 5.224226951599121,
+  "cg": 1426,
+  "worst": 0.000995935108072697
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   64,
+   32,
+   32
+  ],
+  "run": 1,
+  "when": "2026-12-28T15:24:16.949Z",
+  "seconds": 4.157600000023842,
+  "c": 3.763890504837036,
+  "cg": 1594,
+  "worst": 0.0009813408243008626
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   128,
+   64,
+   64
+  ],
+  "run": 1,
+  "when": "2026-12-28T15:24:49.998Z",
+  "seconds": 31.528599999904632,
+  "c": 1.681593894958496,
+  "cg": 1800,
+  "worst": 0.0009918270492299383
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   64,
+   32,
+   32
+  ],
+  "run": 2,
+  "when": "2026-12-28T15:24:55.971Z",
+  "seconds": 4.457799999952316,
+  "c": 3.763890504837036,
+  "cg": 1594,
+  "worst": 0.0009813408243008626
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   128,
+   64,
+   64
+  ],
+  "run": 2,
+  "when": "2026-12-28T15:25:31.504Z",
+  "seconds": 34.01720000004769,
+  "c": 1.681593894958496,
+  "cg": 1800,
+  "worst": 0.0009918270492299383
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   64,
+   32,
+   32
+  ],
+  "run": 3,
+  "when": "2026-12-28T15:25:37.722Z",
+  "seconds": 4.705199999928475,
+  "c": 3.763890504837036,
+  "cg": 1594,
+  "worst": 0.0009813408243008626
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   128,
+   64,
+   64
+  ],
+  "run": 3,
+  "when": "2026-12-28T15:26:13.935Z",
+  "seconds": 34.69979999995232,
+  "c": 1.681593894958496,
+  "cg": 1800,
+  "worst": 0.0009918270492299383
+ },
+ {
+  "code": "tofweb3d",
+  "grid": [
+   256,
+   128,
+   128
+  ],
+  "run": 1,
+  "when": "2026-12-28T15:30:49.557Z",
+  "seconds": 274.0672000000477,
+  "c": 0.8126106262207031,
+  "cg": 1866,
+  "worst": 0.0009998117714917416
+ }
+]

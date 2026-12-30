@@ -1,0 +1,4 @@
+calibration 20 fields
+  prod inside 20 of 20 | largest error: f.u 0.0035% (100037_site_70), energy 0.0077%, L1 0.0008%, L2 0.0007% (100037_full_1), U 0.0006% | L2 above C by at most 0.0007% | energy/f.u from 0.999914 to 1.000018 | explicit residual 32 x 64 bits: 2.7e-05 | CG of the check: median 38, max 74
+  colddiff inside 20 of 20 | largest error: f.u 0.0009% (100037_full_1), energy 0.0077%, L1 0.0008%, L2 0.0007% (100037_full_1), U 0.0006% | L2 above C by at most 0.0007% | energy/f.u from 0.999914 to 1.000000 | explicit residual 32 x 64 bits: 8.0e-06 | CG of the check: median 36, max 60
+  colddirect inside 20 of 20 | largest error: f.u 69.3717% (100037_full_1), energy 192.5812%, L1 1.9591%, L2 0.0009% (100037_full_1), U 1.9608% | L2 above C by at most 0.0009% | energy/f.u from 1.005431 to 1.727450 | explicit residual 32 x 64 bits: 7.2e-06 | CG of the check: median 58, max 104

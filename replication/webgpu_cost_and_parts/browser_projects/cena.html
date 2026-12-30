@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>cena E3</title><pre id="now">pronto</pre>
+<script type="module">
+// Item E3 of PROTOCOL.md: box of 2n x n x n, four square supports on the wall x = 0, downward load on a patch near the other end, 4% of the material (scene "Four supports" of realtime-topopt, read from its source).
+import { run } from '/replication/webgpu_cost_and_parts/corrida.mjs';
+function cena(n) { const nx = 2 * n, ny = n, nz = n, nel = nx * ny * nz, nn = (nx + 1) * (ny + 1) * (nz + 1), type = new Uint8Array(nel).fill(1), fixed = new Uint8Array(3 * nn), f = new Float32Array(3 * nn), e = 1e-9, id = (x, y, z) => (x * (ny + 1) + y) * (nz + 1) + z, L = [], edge = (v) => v / n <= .18 + e || v / n >= .82 - e; let s = 0;
+  for (let y = 0; y <= n; y++) for (let z = 0; z <= n; z++) if (edge(y) && edge(z)) { s++; for (let c = 0; c < 3; c++) fixed[3 * id(0, y, z) + c] = 1; }
+  const y = Math.round(.54 * n); for (let x = 0; x <= nx; x++) for (let z = 0; z <= n; z++) if (Math.abs(x / nx - .9) <= .0375 + e && Math.abs(z / n - .5) <= .125 + e) L.push(id(x, y, z)); for (const m of L) f[3 * m + 1] = -1 / L.length;
+  return { name: 'four supports', q: n, V: .04, nx, ny, nz, nel, nn, type, fixed, f, nAct: nel, nPas: 0, nFree: nel, vfFree: .04, nSup: s, nLoad: L.length }; }
+const ad = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), l = ad.limits, device = await ad.requestDevice({ requiredLimits: { maxStorageBufferBindingSize: l.maxStorageBufferBindingSize, maxBufferSize: l.maxBufferSize } }), now = document.getElementById('now');
+window.run = async (name, n, mode) => { now.textContent = 'rodando ' + name; const { r, occ } = await run(device, cena(n), mode, {}); await fetch('/record?name=' + name + '.occ', { method: 'POST', body: occ }); await fetch('/record?name=' + name + '.json', { method: 'POST', body: JSON.stringify(r) }); now.textContent = 'fim ' + name; return { seconds: r.seconds, C: r.C, change: r.change, cg: r.cg, misses: r.misses, binary: r.binary, design: r.design }; };
+</script>

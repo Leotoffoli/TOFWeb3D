@@ -3,6 +3,7 @@
 // current design within a few steps.
 
 import { BandSimp } from "./band.js";
+import { check } from "./check.js";
 import { coarsenProblem, prolongDensity, prolongDisplacement } from "./multires.js";
 
 // Problems from the target grid (first) to the coarsest grid that still represents the part. One coarse grid is the
@@ -91,11 +92,11 @@ export class Studio {
     return s;
   }
 
-  // stiffness of a design of zeros and ones as a share of the stiffness of the solid part, for the same loads
+  // stiffness of a design of zeros and ones as a share of the stiffness of the solid part, for the same loads, and its checked compliance
   async stiffness(occ, stale = () => false) {
     const { opt, prob } = this.last, full = await opt.analyse(Float32Array.from(prob.type, (t) => +!!t)); if (stale()) return null;
     const own = await opt.analyse(Float32Array.from(occ, (o, e) => +(!!o && !!prob.type[e])));
-    return { share: full.c / own.c, solid: full, design: own };
+    if (stale()) return null; const checked = await check(opt, { rest: () => new Promise((r) => setTimeout(r)) }); return { share: full.c / checked.compliance, solid: full, design: own, checked };
   }
   destroy() { for (const { opt } of this.kept.values()) opt.destroy(); this.kept.clear(); this.last = null; }
 }

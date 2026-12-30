@@ -18,7 +18,7 @@ There are two schedules:
 
 ## The application
 
-`site/` holds the application. It leads the user through three steps: choose a part (an STL file or a ready-made example), mark supports and loads on its surface, and inspect the result. The STL file is converted to voxels on the device, with 48, 64, 96 or 128 voxels along the longest side; a voxel is solid when its centre lies inside the surface. The design is saved as STL, in the position and unit of the original file, or as TopVoxel. Stress is not computed.
+`site/` holds the application. It leads the user through three steps: choose a part (an STL file or a ready-made example), mark supports and loads on its surface, and inspect the result. The STL file is converted to voxels on the device, with 48, 64, 96, 128, 192, 256 or 384 voxels along the longest side; a voxel is solid when its centre lies inside the surface. The design is saved as STL, in the position and unit of the original file, or as TopVoxel. Stress is not computed.
 
 ```bash
 cd site && npm install && npm run build && npm test
@@ -39,6 +39,31 @@ The same JavaScript and WGSL code runs in Node.js through Dawn, the WebGPU imple
 npm ci
 node test/series.mjs site 1 out/series parts/thingi_100035.TopVoxel
 node replication/scripts/converte.mjs out/series out/designs 1
+```
+
+### Use it from a program
+
+A single-grid optimization takes a few lines, in Node.js or in a page. Every design step returns the relative residual of its linear solve (`relres`), the filtered compliance (`c`) and the largest density change (`change`), so a program can flag a solve that missed its tolerance:
+
+```js
+import fs from 'node:fs';
+import { create, globals } from 'webgpu';            // not needed in a page
+import { parseTopVoxel, topVoxelProblem } from './src/topvoxel.js';
+import { BandSimp } from './src/band.js';
+
+Object.assign(globalThis, globals);
+const gpu = create([]), adapter = await gpu.requestAdapter(), { maxStorageBufferBindingSize, maxBufferSize } = adapter.limits;
+const device = await adapter.requestDevice({ requiredLimits: { maxStorageBufferBindingSize, maxBufferSize } });
+const problem = topVoxelProblem(parseTopVoxel(fs.readFileSync('parts/thingi_100035.TopVoxel', 'utf8')));
+
+const tol = 1e-3, maxit = 300, opt = new BandSimp(device, problem);
+for (let k = 1; k <= 60; k++) {
+  const r = await opt.step({ tol, maxit }), solved = r.relres <= tol;   // false for NaN as well
+  if (!solved) console.warn(k, r.cg, r.relres);
+  console.log(k, r.c, r.change);
+}
+const density = await opt.readX('xPhys');
+process.exit(0);
 ```
 
 The arguments of `test/series.mjs` are the schedule (`full`, `site`, or `full` with one change: `direct`, `emin1e-3`, `emin1e-5`, `emin1e-6`), the number of the run, the output folder and the parts. Each run writes the physical densities (`.f32`) and a record with the time, the history of the design steps and the GPU memory (`.json`). `converte.mjs` turns the densities of one run number into binary designs, `out/designs/<part>/<schedule>.TopVoxel`.
@@ -79,9 +104,9 @@ Python scripts need NumPy and SciPy; the precision study also needs pyamg.
 
 | Folder | Content |
 |---|---|
-| `src/` | optimizer: `band.js` (operator, multigrid, filter and optimality criteria on the lists of active nodes and voxels), `estudio.js` (two-grid schedule), `multires.js` (transfer between grids), `hex8.js` (element matrix), `topvoxel.js` (file format), `malha.js` (surface for display); `simp.js`, `solver.js`, `galerkin.js` and `mg.js` are the first version of the optimizer, kept for comparison |
+| `src/` | optimizer: `band.js` (operator, multigrid, filter and optimality criteria on the lists of active nodes and voxels), `estudio.js` (two-grid schedule), `multires.js` (transfer between grids), `hex8.js` (element matrix), `topvoxel.js` (file format), `check.js` (bounds of the compliance in double precision), `malha.js` (surface for display); `simp.js`, `solver.js`, `galerkin.js` and `mg.js` are the first version of the optimizer, kept for comparison |
 | `site/` | application, its tests and the password gate of the hosted copy |
-| `test/` | Node.js scripts: `series.mjs` (timed runs), `igual.mjs` (the current optimizer against the first version, step by step), `estudio.mjs` (two-grid schedule on the ready-made parts); `run_simp.mjs`, `memoria.mjs`, `lote.sh` and `ablacao.sh` run the first version |
+| `test/` | Node.js scripts: `series.mjs` (timed runs), `igual.mjs` (the current optimizer against the first version, step by step), `estudio.mjs` (two-grid schedule on the ready-made parts), `check.test.mjs` (the check against a double-precision solution, `double.mjs`); `run_simp.mjs`, `memoria.mjs`, `lote.sh` and `ablacao.sh` run the first version |
 | `web/` | measurement pages, local server, 3D viewer |
 | `tools/` | refinement of TopVoxel files |
 | `verify/` | verification with TOP3D_XL |

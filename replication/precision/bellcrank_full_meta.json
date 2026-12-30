@@ -1,5 +1,5 @@
 {
- "file": "out/pecas_extra/bellcrank.TopVoxel",
+ "file": "bellcrank75.TopVoxel",
  "mode": "full",
  "shape": [
   128,
@@ -14,42 +14,42 @@
  "maxit": 300,
  "steps": {
   "1": {
-   "c_logged": 2.7741310596466064,
-   "cg": 24,
-   "relres_logged": 0.0004630271186146781,
+   "c_logged": 1.91593337059021,
+   "cg": 18,
+   "relres_logged": 0.0006471293790135903,
    "cold_diff": {
-    "cg": 24,
-    "relres_logged": 0.0004630271186146781
+    "cg": 18,
+    "relres_logged": 0.0006471293790135903
    },
    "cold_direct": {
-    "cg": 24,
-    "relres_logged": 0.00046303433325944833
+    "cg": 18,
+    "relres_logged": 0.000658368298052891
    }
   },
   "30": {
-   "c_logged": 0.3917022943496704,
-   "cg": 12,
-   "relres_logged": 0.0007688805790128923,
+   "c_logged": 0.3326789140701294,
+   "cg": 10,
+   "relres_logged": 0.0008466349173137061,
    "cold_diff": {
-    "cg": 26,
-    "relres_logged": 0.0008337262495706555
+    "cg": 24,
+    "relres_logged": 0.0009469104382230215
    },
    "cold_direct": {
-    "cg": 26,
-    "relres_logged": 0.0008377350453582081
+    "cg": 24,
+    "relres_logged": 0.000770965470365395
    }
   },
   "60": {
-   "c_logged": 0.3872600197792053,
-   "cg": 10,
-   "relres_logged": 0.0005083085648762348,
+   "c_logged": 0.32829850912094116,
+   "cg": 8,
+   "relres_logged": 0.00042909798475002683,
    "cold_diff": {
-    "cg": 26,
-    "relres_logged": 0.0008492084619767663
+    "cg": 24,
+    "relres_logged": 0.0007937754144361629
    },
    "cold_direct": {
-    "cg": 26,
-    "relres_logged": 0.0008564852271212625
+    "cg": 24,
+    "relres_logged": 0.0006354531393652099
    }
   }
  }

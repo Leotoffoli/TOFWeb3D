@@ -1,0 +1,15 @@
+{
+ "key": "balancim",
+ "when": "2026-12-28T23:36:30.645Z",
+ "numbers": {
+  "Filtered compliance": "0.67541",
+  "Compliance of the saved part": "0.61101",
+  "Checked by further calculations": "< 0.01%",
+  "Steps": "70",
+  "Largest change (Δx)": "0.107",
+  "Relative residual": "9.9e-4",
+  "Voxels kept": "9,125 / 18,250",
+  "Time": "5.5 s",
+  "Graphics card": "apple · metal-3"
+ }
+}

@@ -1,0 +1,15 @@
+// Item AA of PROTOCOL.md: accuracy and designs of the complete optimizations of round 1. Usage: node julga36.mjs <dir of the runs> <out json> <files|parts> [i n]: share i of n of the problems
+// files: filtered compliance of the last step and binary design against double precision (residual of at most 1e-10); parts: check on the device, as in the page
+import fs from 'node:fs'; import { gpu, BandSimp, parseTopVoxel, topVoxelProblem, Op64, solve64, setE, modulus, f32, json } from '../../../verification/lib.mjs'; import { check } from '../../../../src/check.js'; import { binaryDesign } from '../../../../site/src-app/src/voxel.js';
+const [dir, out, kind, i = 0, n = 1] = process.argv.slice(2), device = await gpu(), res = fs.existsSync(out) ? json(out) : {}, recs = fs.readdirSync(dir).filter((q) => /_r1\.json$/.test(q)).map((q) => [q.slice(0, -5), json(`${dir}/${q}`)]).filter(([, r]) => (kind === 'files') === /^thingi_/.test(r.name));
+const names = [...new Set(recs.map(([, r]) => r.name))].sort().filter((_, k) => k % +n === +i), fam = kind === 'parts' ? (await import('../../familia.mjs')).part : null;
+const problem = (name) => { if (!fam) return topVoxelProblem(parseTopVoxel(fs.readFileSync(`parts/${name}.TopVoxel`, 'utf8')), { v0Active: .4 }); const [p, q, V] = name.split('_'), b = fs.readFileSync('site/src-app/exemplo-balancim.stl'); return fam(p, +q, +V, b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
+for (const name of names) { const prob = problem(name), o = new BandSimp(device, prob, {});
+  const c64 = async (x, u0) => { const E = modulus(prob, x); setE(o, E, x); let u = u0; if (!u) { await o.solve({ tol: 1e-3, maxit: 900 }); [u] = await o.readU(); } return solve64(o, new Op64(prob, E), prob.f, u); };
+  for (const mode of ['one', 'two']) { const occ = {}; for (const k of ['K0', 'K1']) { const id = `${name}_${mode}_${k}_r1`, r = recs.find(([q]) => q === id)?.[1]; if (!r || res[id]?.done) continue; const x = f32(`${dir}/${id}.f32`), b = occ[k] = binaryDesign(prob, x), R = res[id] = { C: r.C };
+      if (kind === 'files') { const s = await c64(x); R.C64 = s.c; R.relres64 = s.relres; R.error = 100 * (r.C / s.c - 1); const z = await c64(Float32Array.from(b)); R.binary = z.c; R.binaryRelres = z.relres; }
+      else { for (const [q, f] of [['filtered', x], ['binary', Float32Array.from(b)]]) { if (q === 'filtered' && k === 'K0') continue; await o.analyse(f); const c = await check(o); R[q] = c.compliance; R[q + 'Met'] = c.met; R[q + 'Holds'] = c.holds; } if (R.filtered) R.error = 100 * (r.C / R.filtered - 1); }
+      R.done = true; console.log(id, JSON.stringify(R)); }
+    if (occ.K0 && occ.K1) { let a = 0, u = 0; for (let e = 0; e < occ.K0.length; e++) { a += occ.K0[e] & occ.K1[e]; u += occ.K0[e] | occ.K1[e]; } res[`${name}_${mode}`] = { overlap: a / u, exchanged: u - a, ratio: res[`${name}_${mode}_K1_r1`].binary / res[`${name}_${mode}_K0_r1`].binary }; } fs.writeFileSync(out, JSON.stringify(res)); }
+  o.destroy(); }
+console.log('DONE', names.length); process.exit(0);

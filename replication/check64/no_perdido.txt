@@ -1,0 +1,2 @@
+full threshold 0.52444 loaded nodes 2477 lost [{"node":[212,34,0],"voxels":[0.13243,0.52351,0.13259,0.52368],"load":0.0004037141625303775}] lowest best densities 0.524 0.617 0.788 0.800 0.805 0.826 median 1.000
+site threshold 0.52232 loaded nodes 2477 lost [] lowest best densities 0.630 0.632 0.686 0.711 0.715 0.741 median 1.000

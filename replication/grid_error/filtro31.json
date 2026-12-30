@@ -1,0 +1,97 @@
+{
+ "60745": {
+  "voxels": 173761,
+  "fewest_neighbours": [
+   6,
+   11
+  ],
+  "fewest": {
+   "sources": 300,
+   "negative": 3,
+   "lowest": -3.684619795401206e-05,
+   "residual": 5.375006810425547e-14
+  },
+  "random": {
+   "sources": 300,
+   "negative": 0,
+   "lowest": -6.426987153668832e-16,
+   "residual": 9.488119654953372e-14
+  }
+ },
+ "39202": {
+  "voxels": 185943,
+  "fewest_neighbours": [
+   5,
+   9
+  ],
+  "fewest": {
+   "sources": 300,
+   "negative": 29,
+   "lowest": -0.0035087210506681856,
+   "residual": 6.314798009644356e-14
+  },
+  "random": {
+   "sources": 300,
+   "negative": 0,
+   "lowest": -1.1070638349757254e-15,
+   "residual": 9.596209031196932e-14
+  }
+ },
+ "100037": {
+  "voxels": 260195,
+  "fewest_neighbours": [
+   4,
+   9
+  ],
+  "fewest": {
+   "sources": 300,
+   "negative": 2,
+   "lowest": -0.00043898640310955506,
+   "residual": 9.443605457164285e-14
+  },
+  "random": {
+   "sources": 300,
+   "negative": 0,
+   "lowest": -4.784269660582902e-16,
+   "residual": 8.18762180454107e-14
+  }
+ },
+ "150242": {
+  "voxels": 261961,
+  "fewest_neighbours": [
+   5,
+   9
+  ],
+  "fewest": {
+   "sources": 300,
+   "negative": 0,
+   "lowest": -2.977514773634338e-16,
+   "residual": 8.848949224556935e-14
+  },
+  "random": {
+   "sources": 300,
+   "negative": 0,
+   "lowest": -3.7688742272858124e-16,
+   "residual": 6.515822490149212e-14
+  }
+ },
+ "43149": {
+  "voxels": 198077,
+  "fewest_neighbours": [
+   5,
+   9
+  ],
+  "fewest": {
+   "sources": 300,
+   "negative": 1,
+   "lowest": -2.7414056077422866e-08,
+   "residual": 6.04225280316536e-14
+  },
+  "random": {
+   "sources": 300,
+   "negative": 0,
+   "lowest": -8.625764482643105e-16,
+   "residual": 9.307087976633523e-14
+  }
+ }
+}

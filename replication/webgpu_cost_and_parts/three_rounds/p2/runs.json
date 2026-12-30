@@ -1,0 +1,50 @@
+[
+ {
+  "draw": "on",
+  "run": 1,
+  "clocks": {
+   "draws": 64,
+   "preview": 5828.900000095367,
+   "design": 28995.5,
+   "before": 2775.1999999284744,
+   "surface": 1333.8999999761581,
+   "check": 18700.600000023842
+  },
+  "when": "2026-12-29T20:59:26.671Z",
+  "click_to_result_s": 51.82,
+  "volume": "50%",
+  "ring": "7.5",
+  "detail": "More options\nDetail of the part\nQuick\nNormal\nFine\nVery fine\nExtra fine\nSuperfine\nMaximum\n\n3,818,024 small cubes of 0.417, about 2.7 GB of graphics memory.\n\nCalculation effort\nNormal\nLong\nFull\n\n“Full” does the whole calculation at the final level of detail. It takes longer on large parts and can keep a little more stiffness where walls are thin.\n\nAlways keep some material at supports and forces\nThickness of this material\n7.5",
+  "marks": "Support\nForce 1\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward\nForce 2\nDown\nUp\nX axis, backward\nX axis, forward\nY axis, backward\nY axis, forward",
+  "gpu": [
+   "apple",
+   "metal-3"
+  ],
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "lighter": "50%",
+  "stiff": "56%",
+  "numbers": [
+   "Filtered compliance: 0.10165",
+   "Compliance of the saved part: 0.099126",
+   "Checked by further calculations: < 0.01%",
+   "Steps: 110",
+   "Largest change (Δx): 0.200",
+   "Relative residual: 6.1e-4",
+   "Voxels kept: 1,909,012 / 3,818,024",
+   "Time: 33.1 s",
+   "Graphics card: apple · metal-3"
+  ],
+  "checks": [
+   "ok: The forces reach the supports through the material.",
+   "ok: There are no loose pieces.",
+   "ok: The calculation reached the required precision.",
+   "info: The shape was still changing at the end. “Refine more” continues the calculation."
+  ],
+  "files": [
+   26587684,
+   21093629
+  ],
+  "sameDesign": true,
+  "errors": []
+ }
+]
