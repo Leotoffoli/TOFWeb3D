@@ -2,7 +2,7 @@
 
 The 27 files in this folder are voxelized versions (longest side 128 voxels, largest 6-connected component) of models from the Thingi10K collection (Q. Zhou and A. Jacobson, 2016), which were published on Thingiverse by the authors listed below. Supports and loads were added by the authors of this repository.
 
-**These files are not covered by the MIT licence of the code.** Each file is an adaptation of the original model and is distributed under the licence of that model, listed below. Files marked NC may not be used for commercial purposes; files marked SA must be shared under the same licence.
+**These files are not covered by the MIT licence of the code.** Each file is an adaptation of the original model and is distributed under the licence of that model, listed below. The same holds for every file of this repository derived from these parts: the binary designs in `replication/designs.zip` and `replication/checks/steps200/designs_200.zip`, the density fields in `replication/fields.zip`, and any design, surface or refined grid computed from a file of this folder. Files marked NC may not be used for commercial purposes; files marked SA must be shared under the same licence.
 
 | File | Thingiverse thing | Original name | Author | Licence |
 |---|---|---|---|---|

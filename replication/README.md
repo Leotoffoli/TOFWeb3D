@@ -63,7 +63,7 @@ tools/make_ladder.sh                            # refined inputs, only for the r
 | Captures of Fig. 2 | with `site/` built (`npm ci` and `npm run build` there) and served by `node replication/bellcrank/local.mjs site/dist`, and Chrome started with `--remote-debugging-port=9377`: `RUNS=6 node replication/bellcrank/captura.mjs 9377 out`, then `python3 replication/bellcrank/figura.py out fig2.png` |
 | Numbers of Section S2.3 | `python3 replication/check/numeros29.py`, then `python3 replication/voxel_design/numeros30.py` (rows of Tables S6 and S8 in the final rounding); `python3 replication/grid_error/numeros31.py` (numbers of the last review) |
 
-The programs that computed the other tables from the records (`scripts/`, `numeros27.py`, `numeros28.py`) are included as they were used; some of them also read files that are not in this folder.
+The programs that computed the other tables from the records (`scripts/`, `numeros27.py`, `numeros28.py`) are included as they were used; some of them also read files that are not in this folder, such as the source of the article, or folders of the computers of the measurements (`webgpu_cost_and_parts/confere39.py`, `scripts/julga.sh`, `top3dxl/run.sh`, `top3dxl/runA.sh`).
 
 ## Records
 

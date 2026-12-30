@@ -14,7 +14,7 @@ There are two schedules:
 | Schedule | Design steps | Tolerance of the linear solves |
 |---|---|---|
 | single grid (`full`) | 60 on the target grid | 10⁻³ |
-| two grids (`site`), the default of the application | 40 on voxels twice as large, then 30 on the target grid; above one million active voxels, 40 more come first on voxels four times as large | 3×10⁻², and 10⁻³ in the last five steps |
+| coarse start (`site`), the default of the application | 40 on voxels twice as large, then 30 on the target grid; above one million active voxels, 40 more come first on voxels four times as large | 3×10⁻², and 10⁻³ in the last five steps |
 
 ## The application
 
@@ -25,7 +25,7 @@ cd site && npm install && npm run build && npm test
 python3 -m http.server 8000 --directory dist
 ```
 
-and open `http://localhost:8000/`. The browser needs WebGPU (recent Chrome or Edge, or Safari 26), and WebGPU needs a secure context: `localhost` qualifies; another computer on the network needs HTTPS.
+and open `http://localhost:8000/`. The browser needs WebGPU (recent Chrome, Edge or Firefox, or Safari 26), and WebGPU needs a secure context: `localhost` qualifies; another computer on the network needs HTTPS.
 
 ### Memory
 
@@ -116,6 +116,6 @@ Python scripts need NumPy and SciPy; the precision study also needs pyamg.
 
 ## Licence and citation
 
-The code, including the application in `site/`, is under the MIT licence (see `LICENSE`). The example parts in `parts/` are not covered by it: each keeps the licence of its original model, listed in `parts/CREDITS.md`; they are voxelized models of the Thingi10K collection (Q. Zhou and A. Jacobson, 2016). The TopVoxel format is the one read by TOP3D_XL.
+The code, including the application in `site/`, is under the MIT licence (see `LICENSE`). The example parts in `parts/`, voxelized models of the Thingi10K collection (Q. Zhou and A. Jacobson, 2016), are not covered by it, nor are the designs and density fields computed from them in `replication/`: each keeps the licence of its original model, listed in `parts/CREDITS.md`. Some of these licences forbid commercial use or require sharing under the same terms. `NOTICE` states which files are concerned. The TopVoxel format is the one read by TOP3D_XL.
 
 Citation data are in `CITATION.cff`. The version of the article is archived on Zenodo: https://doi.org/10.5281/zenodo.25684376

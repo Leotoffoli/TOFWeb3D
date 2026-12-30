@@ -22,6 +22,5 @@ authors:
 keywords:
   - topology optimization
   - WebGPU
-  - multigrid
   - single precision
-  - education
+  - geometric multigrid

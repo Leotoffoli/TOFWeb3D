@@ -2,7 +2,7 @@
   "title": "TOFWeb3D: three-dimensional topology optimization in the web browser",
   "upload_type": "software",
   "license": "MIT",
-  "description": "Code, input files and replication records of an article on three-dimensional topology optimization in single precision with WebGPU. The optimizer runs in the web browser on the graphics processor of the device. The deposit holds the optimizer, the application, 27 voxelized parts with their boundary conditions, the binary designs, the records of the runs and the scripts that computed the tables and figures. The code is under the MIT licence. The example parts are adaptations of models of the Thingi10K collection, and each keeps the licence of its original model, listed in parts/CREDITS.md.",
+  "description": "Code, input files and replication records of an article on three-dimensional topology optimization in single precision with WebGPU. The optimizer runs in the web browser on the graphics processor of the device. The deposit holds the optimizer, the application, 27 voxelized parts with their boundary conditions, the binary designs, the records of the runs and the scripts that computed the tables and figures. The code is under the MIT licence. The example parts are adaptations of models of the Thingi10K collection. They are not under the MIT licence, nor are the designs and density fields computed from them in replication/: each keeps the Creative Commons licence of its original model (CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA 3.0), listed in parts/CREDITS.md.",
   "creators": [
     {
       "name": "Pedrini, Leonilson Toffoli",

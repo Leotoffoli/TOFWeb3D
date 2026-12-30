@@ -1,0 +1,19 @@
+TOFWeb3D
+Copyright (c) 2026 Leonilson Toffoli Pedrini, Rodolfo G. M. Andrade, Rafael M. Ferro
+
+The MIT licence in LICENSE covers the code of this repository, the parts that
+the authors drew and the records of the runs.
+
+It does not cover the files derived from models of the Thingi10K collection:
+
+  parts/*.TopVoxel                             27 voxelized models
+  replication/designs.zip                      binary designs of these models
+  replication/checks/steps200/designs_200.zip  binary designs of these models
+  replication/fields.zip                       density fields of these models
+
+Each of these files is an adaptation of a model published by its author on
+Thingiverse and is distributed under the licence of that model: CC BY 3.0,
+CC BY-SA 3.0, CC BY-NC 3.0 or CC BY-NC-SA 3.0. The number in the name of the
+file or folder identifies the model. Authors, links and licences are listed in
+parts/CREDITS.md. Files under an NC licence may not be used for commercial
+purposes, and files under an SA licence must be shared under the same licence.
