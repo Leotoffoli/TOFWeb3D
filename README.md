@@ -2,6 +2,8 @@
 
 Three-dimensional topology optimization of real parts in the web browser, on the graphics processor of an everyday computer. Nothing is installed and nothing is sent to a server.
 
+The application is at https://tofweb3d.vercel.app. If that address does not answer, the same page is at https://leotoffoli.github.io/TOFWeb3D/.
+
 The code solves the minimum-compliance problem with the SIMP model on a voxel grid:
 
 - eight-node hexahedra, matrix-free operator in difference form, single precision (WGSL compute shaders), computed only on the active nodes and voxels of the part;
